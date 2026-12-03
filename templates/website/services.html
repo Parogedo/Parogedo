@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Services | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Websites, app development, business software, and AI automation — clear packages for how your business actually runs.{% endblock %}
+{% block og_title %}Services | {{ SITE_NAME }}{% endblock %}
+{% block og_description %}Websites, app development, business software, and AI automation — clear packages for how your business actually runs.{% endblock %}
+{% block twitter_title %}Services | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}Websites, app development, business software, and AI automation — clear packages for how your business actually runs.{% endblock %}
+{% block body_class %}page-service page-services{% endblock %}
+
+{% block content %}
+<article class="service services-hub">
+  <header class="service__hero">
+    <div class="shell">
+      <h1 class="service__title">Services</h1>
+      <div class="service__hero-row">
+        <p class="service__lede">
+          Clear packages for how your business actually runs. Four paths:
+          websites, app development, business software, and AI automation.
+        </p>
+        <a class="btn btn--light service__cta" href="{% url 'website:contact' %}?mode=brief">
+          Start a project
+          <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h12.5M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="services-hub__paths" aria-label="Service paths">
+    <div class="shell">
+      <ul class="services-hub__list">
+        {% for service in service_verticals %}
+          <li class="services-hub__item">
+            <div class="services-hub__main{% if service.feature_project %} services-hub__main--with-project{% endif %}">
+              <div class="services-hub__copy">
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.problem }}</p>
+                <p class="services-hub__price">From {{ service.starting_price }}</p>
+
+                {% if service.offerings %}
+                  <ul class="services-hub__offerings">
+                    {% for offering in service.offerings %}
+                      <li>{{ offering }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+
+                <a class="btn btn--light services-hub__cta" href="{% url service.url_name %}">
+                  Explore {{ service.title }}
+                  <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5 12h12.5M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+
+              {% if service.feature_project %}
+                <aside class="services-hub__aside">
+                  <a
+                    class="services-hub__project"
+                    href="{% url 'website:work_detail' service.feature_project.slug %}"
+                    aria-label="View {{ service.feature_project.title }}"
+                  >
+                    {% if service.feature_project.hero_image %}
+                      <img
+                        class="services-hub__project-media"
+                        src="{% static service.feature_project.hero_image %}"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    {% else %}
+                      <span
+                        class="services-hub__project-fallback"
+                        {% if service.feature_project.card_color %}style="background: {{ service.feature_project.card_color }}"{% endif %}
+                      ></span>
+                    {% endif %}
+                    <span class="project-card-chip">Case study</span>
+                    <span class="services-hub__project-title">{{ service.feature_project.title }}</span>
+                    <span class="services-hub__project-view" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" focusable="false">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18L6 6m2 12h10V8" />
+                      </svg>
+                    </span>
+                  </a>
+                </aside>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="services-hub__venture-band">
+      <div class="shell">
+        <p class="services-hub__venture">
+          Looking for an equity technical partner?
+          <a href="{% url 'website:ventures' %}">See Venture Partnerships</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-process" aria-labelledby="rules-heading">
+    <div class="shell">
+      <header class="about-process__head">
+        <h2 id="rules-heading">How we work with you</h2>
+        <p>From first conversation to handover — clear scopes, no lock-in.</p>
+      </header>
+      <ol class="about-process__list">
+        <li>
+          <span class="about-process__num" aria-hidden="true">01</span>
+          <div class="about-process__body">
+            <h3>Brief</h3>
+            <p>We read the problem properly — goals, constraints, and what your team already uses.</p>
+          </div>
+        </li>
+        <li>
+          <span class="about-process__num" aria-hidden="true">02</span>
+          <div class="about-process__body">
+            <h3>Scope</h3>
+            <p>We reply with a package, quote, or clear next step — nothing bundled you did not ask for.</p>
+          </div>
+        </li>
+        <li>
+          <span class="about-process__num" aria-hidden="true">03</span>
+          <div class="about-process__body">
+            <h3>Build</h3>
+            <p>Websites, business software, or AI automation — shipped to earn its place in day-to-day work.</p>
+          </div>
+        </li>
+        <li>
+          <span class="about-process__num" aria-hidden="true">04</span>
+          <div class="about-process__body">
+            <h3>Handover</h3>
+            <p>You own the files, accounts, and credentials. No lock-in games, no surprise handoffs.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="services-hub__care-section" id="retainers" aria-labelledby="care-heading">
+    <div class="shell">
+      <h2 id="care-heading">Hosting &amp; care</h2>
+      <p class="services-hub__care-lede">
+        Hosting and care plans are billed separately — so nothing is bundled or confusing.
+      </p>
+      <div class="services-hub__care" data-care-carousel>
+        <div class="services-hub__care-track" data-care-track>
+          <div class="services-hub__care-panel is-active" data-care-panel>
+            <h3>Hosting</h3>
+            <ul class="services-hub__rates">
+              {% for item in retainers.hosting %}
+                <li>
+                  <div>
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.scope }}</span>
+                  </div>
+                  <em>{{ item.price }}</em>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="services-hub__care-panel" data-care-panel>
+            <h3>Care plans</h3>
+            <ul class="services-hub__rates">
+              {% for item in retainers.maintenance %}
+                <li>
+                  <div>
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.scope }}</span>
+                  </div>
+                  <em>{{ item.price }}</em>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="services-hub__care-nav" data-care-nav>
+          <button type="button" class="services-hub__care-nav-btn" data-care-prev aria-label="Previous plan group">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="services-hub__care-nav-btn" data-care-next aria-label="Next plan group">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/cta_band.html" %}
+</article>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% load static site_extras %}
+
+{% block title %}{{ SITE_NAME }} | Websites, Software &amp; AI{% endblock %}
+{% block meta_description %}Websites, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
+{% block og_title %}Parogedo | Websites, Software &amp; AI{% endblock %}
+{% block og_description %}Websites, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
+{% block twitter_title %}Parogedo | Websites, Software &amp; AI{% endblock %}
+{% block twitter_description %}Websites, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="hero" aria-label="Hero">
+  <div class="shell hero__inner">
+    <div class="hero__media">
+      <video
+        class="hero__video"
+        data-hero-video
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="{% static 'img/hero-typing.webp' %}"
+        aria-label="Parogedo studio reel"
+      >
+        <source data-src="{% static 'img/hero/parogedo_hero.webm' %}" type="video/webm">
+      </video>
+    </div>
+
+    <div class="hero__top">
+      <h1 class="hero__title">Technology that earns its place in the business</h1>
+      <a class="btn btn--dark hero__cta" href="{% url 'website:contact' %}">
+        Let's get started
+        <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 12h12.5M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="disciplines" id="services">
+  <div class="disciplines__grid shell">
+    {% for service in service_verticals %}
+      <article class="discipline">
+        <h3><a href="{% url service.url_name %}">{{ service.title }}</a></h3>
+        <p>{{ service.problem }}</p>
+        <p class="discipline__price">From {{ service.starting_price }}</p>
+        <a class="discipline__link" href="{% url service.url_name %}">Explore {{ service.title }}</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="clients" aria-label="Selected clients" data-clients-carousel>
+  <div class="shell clients__frame">
+    <ul class="clients__source" data-clients-source hidden>
+      {% for logo in client_logos %}
+        <li
+          data-clients-item
+          data-name="{{ logo.name }}"
+          data-src="{% asset_url logo.image %}"
+        ></li>
+      {% endfor %}
+    </ul>
+    <div
+      class="clients__stage"
+      data-clients-stage
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+  </div>
+</section>
+
+<section class="studio" id="selected-work">
+  <div class="shell studio__layout">
+    <aside class="studio__statement">
+      <div class="studio__statement-inner">
+        <h2>
+          <span>Work we</span>
+          <span>shipped</span>
+        </h2>
+        <a class="studio__explore" href="{% url 'website:work' %}" data-studio-explore>Explore more</a>
+      </div>
+    </aside>
+
+    <div class="studio__cards">
+      {% for project in featured_work %}
+        <article class="studio-card" data-studio-card>
+          <a
+            class="studio-card__media"
+            href="{% url 'website:work_detail' project.slug %}"
+            {% if project.card_color %}style="background: {{ project.card_color }}"{% endif %}
+            aria-label="{{ project.title }}"
+          >
+            {% if project.hero_image %}
+              <img
+                src="{% asset_url project.hero_image %}"
+                alt="{{ project.title }}"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            {% endif %}
+          </a>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.outcome|default:project.problem }}</p>
+          <a class="studio-card__link" href="{% url 'website:work_detail' project.slug %}">Learn more</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-labelledby="proof-heading" data-proof-carousel>
+  <div class="shell proof__inner">
+    <header class="proof__head">
+      <h2 id="proof-heading">What clients say</h2>
+      <p>
+        Operators and founders we’ve built with — short notes on the work,
+        the partnership, and what changed after launch.
+      </p>
+    </header>
+
+    <div class="proof__stage">
+      {% for item in testimonials %}
+        <div
+          class="proof__slide{% if forloop.first %} is-active{% endif %}"
+          data-proof-slide
+          {% if not forloop.first %}hidden{% endif %}
+        >
+          {% if item.project %}
+            <a
+              class="proof__project"
+              href="{% url 'website:work_detail' item.project.slug %}"
+              aria-label="View {{ item.project.title }}"
+            >
+              {% if item.project.hero_image %}
+                <img
+                  class="proof__project-media"
+                  src="{% asset_url item.project.hero_image %}"
+                  alt="{{ item.project.title }}"
+                  width="320"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {% else %}
+                <span
+                  class="proof__project-fallback"
+                  {% if item.project.card_color %}style="background: {{ item.project.card_color }}"{% endif %}
+                ></span>
+              {% endif %}
+              <span class="project-card-chip">Case study</span>
+              <span class="proof__project-title">{{ item.project.title }}</span>
+              <span class="proof__project-view" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" focusable="false">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 18L6 6m2 12h10V8" />
+                </svg>
+              </span>
+            </a>
+          {% endif %}
+
+          <article class="proof__card">
+            <div class="proof__card-top">
+              <div class="proof__person">
+                <img
+                  class="proof__avatar"
+                  src="{{ item.avatar_url }}"
+                  alt="{{ item.name }}"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="proof__person-copy">
+                  <strong>{{ item.name }}</strong>
+                  <span>{{ item.role }}{% if item.company %}, {{ item.company }}{% endif %}</span>
+                </div>
+              </div>
+              {% if item.logo %}
+                <img
+                  class="proof__company-logo"
+                  src="{% asset_url item.logo %}"
+                  alt="{{ item.company }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {% elif item.company %}
+                <span class="proof__company-name">{{ item.company }}</span>
+              {% endif %}
+            </div>
+
+            <blockquote class="proof__quote">
+              <p>“{{ item.quote }}”</p>
+            </blockquote>
+
+            <div class="proof__card-bottom">
+              <dl class="proof__metrics">
+                {% for metric in item.metrics %}
+                  <div class="proof__metric">
+                    <dt>
+                      <span class="proof__metric-value">{{ metric.value }}</span>
+                      {% if metric.suffix %}<span class="proof__metric-suffix">{{ metric.suffix }}</span>{% endif %}
+                    </dt>
+                    <dd>{{ metric.label }}</dd>
+                  </div>
+                {% endfor %}
+              </dl>
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+
+      <div class="proof__nav" data-proof-nav>
+        <button type="button" class="proof__nav-btn" data-proof-prev aria-label="Previous testimonial">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="proof__nav-btn" data-proof-next aria-label="Next testimonial">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="venture-band" aria-labelledby="venture-band-heading">
+  <div class="shell venture-band__inner">
+    <div class="venture-band__copy">
+      <h2 id="venture-band-heading">Building with founders</h2>
+      <p>
+        For selected startups we contribute technology for an agreed stake —
+        not a vendor quote. Different path from paid project work.
+      </p>
+    </div>
+    <a class="btn btn--light" href="{% url 'website:ventures' %}">
+      Explore Ventures
+      <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5 12h12.5M13 6l6 6-6 6" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+{% include "partials/faq.html" %}
+{% include "partials/cta_band.html" %}
+{% endblock %}

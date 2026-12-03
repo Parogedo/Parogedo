@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Apply | Venture Partnerships | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Apply for a selective venture partnership with Parogedo. We review applications and reply within {{ venture.reply_sla }}.{% endblock %}
+{% block body_class %}page-contact page-apply{% endblock %}
+
+{% block content %}
+<section class="contact-hero" aria-label="Venture application">
+  <div class="shell contact-hero__inner">
+    <p class="apply-crumb">
+      <a href="{% url 'website:ventures' %}">Ventures</a>
+      <span aria-hidden="true">/</span>
+      <span>Apply</span>
+    </p>
+    <h1 class="contact-hero__title">Apply for a<br>venture partnership</h1>
+    <p class="contact-hero__lede">
+      Tell us about the problem, the business, and what you need built.
+      We review selectively and reply within {{ venture.reply_sla }}.
+      Submitting does not create a partnership.
+    </p>
+  </div>
+</section>
+
+<section class="contact-main" aria-labelledby="apply-form-heading">
+  <div class="shell contact-main__layout">
+    <div class="contact-main__form-wrap apply-form-wrap">
+      <h2 id="apply-form-heading" class="visually-hidden">Venture application form</h2>
+
+      {% if messages %}
+        <ul class="contact-alerts" aria-live="polite">
+          {% for message in messages %}
+            <li class="contact-alerts__item{% if message.tags %} contact-alerts__item--{{ message.tags }}{% endif %}">
+              {{ message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <form class="contact-form apply-form" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="contact-alerts__item contact-alerts__item--error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">Founder</legend>
+
+          <div class="contact-form__row">
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ form.full_name.label }} *</span>
+              {{ form.full_name }}
+              {% if form.full_name.errors %}<span class="contact-field-error">{{ form.full_name.errors|striptags }}</span>{% endif %}
+            </label>
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ form.email.label }} *</span>
+              {{ form.email }}
+              {% if form.email.errors %}<span class="contact-field-error">{{ form.email.errors|striptags }}</span>{% endif %}
+            </label>
+          </div>
+
+          <div class="contact-form__row">
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ form.phone.label }} *</span>
+              {{ form.phone }}
+              {% if form.phone.errors %}<span class="contact-field-error">{{ form.phone.errors|striptags }}</span>{% endif %}
+            </label>
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ form.location.label }} *</span>
+              {{ form.location }}
+              {% if form.location.errors %}<span class="contact-field-error">{{ form.location.errors|striptags }}</span>{% endif %}
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">Startup</legend>
+
+          <div class="contact-form__row">
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ form.startup_name.label }} *</span>
+              {{ form.startup_name }}
+              {% if form.startup_name.errors %}<span class="contact-field-error">{{ form.startup_name.errors|striptags }}</span>{% endif %}
+            </label>
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ form.industry.label }} *</span>
+              {{ form.industry }}
+              {% if form.industry.errors %}<span class="contact-field-error">{{ form.industry.errors|striptags }}</span>{% endif %}
+            </label>
+          </div>
+
+          <fieldset class="contact-fieldset">
+            <legend class="cta-band__label">{{ form.stage.label }} *</legend>
+            {% if form.stage.errors %}
+              <span class="contact-field-error">{{ form.stage.errors|striptags }}</span>
+            {% endif %}
+            <div class="contact-pills">
+              {% for value, label in form.fields.stage.choices %}
+                {% if value %}
+                  <label class="contact-pill">
+                    <input type="radio" name="{{ form.stage.html_name }}" value="{{ value }}" {% if form.stage.value == value %}checked{% endif %}>
+                    <span>{{ label }}</span>
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">The opportunity</legend>
+
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ form.problem.label }} *</span>
+            {{ form.problem }}
+            {% if form.problem.errors %}<span class="contact-field-error">{{ form.problem.errors|striptags }}</span>{% endif %}
+          </label>
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ form.who_has_problem.label }} *</span>
+            {{ form.who_has_problem }}
+            {% if form.who_has_problem.errors %}<span class="contact-field-error">{{ form.who_has_problem.errors|striptags }}</span>{% endif %}
+          </label>
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ form.proposed_solution.label }} *</span>
+            {{ form.proposed_solution }}
+            {% if form.proposed_solution.errors %}<span class="contact-field-error">{{ form.proposed_solution.errors|striptags }}</span>{% endif %}
+          </label>
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ form.intended_customers.label }} *</span>
+            {{ form.intended_customers }}
+            {% if form.intended_customers.errors %}<span class="contact-field-error">{{ form.intended_customers.errors|striptags }}</span>{% endif %}
+          </label>
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ form.revenue_idea.label }} *</span>
+            {{ form.revenue_idea }}
+            {% if form.revenue_idea.errors %}<span class="contact-field-error">{{ form.revenue_idea.errors|striptags }}</span>{% endif %}
+          </label>
+        </fieldset>
+
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">Commitment</legend>
+
+          <label class="cta-band__field">
+            <span class="cta-band__label">{{ form.founder_role.label }} *</span>
+            {{ form.founder_role }}
+            {% if form.founder_role.errors %}<span class="contact-field-error">{{ form.founder_role.errors|striptags }}</span>{% endif %}
+          </label>
+
+          <fieldset class="contact-fieldset">
+            <legend class="cta-band__label">{{ form.time_commitment.label }} *</legend>
+            {% if form.time_commitment.errors %}
+              <span class="contact-field-error">{{ form.time_commitment.errors|striptags }}</span>
+            {% endif %}
+            <div class="contact-pills">
+              {% for value, label in form.fields.time_commitment.choices %}
+                {% if value %}
+                  <label class="contact-pill">
+                    <input type="radio" name="{{ form.time_commitment.html_name }}" value="{{ value }}" {% if form.time_commitment.value == value %}checked{% endif %}>
+                    <span>{{ label }}</span>
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">Why us</legend>
+
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ form.why_partner.label }} *</span>
+            {{ form.why_partner }}
+            {% if form.why_partner.errors %}<span class="contact-field-error">{{ form.why_partner.errors|striptags }}</span>{% endif %}
+          </label>
+          <label class="cta-band__field">
+            <span class="cta-band__label">{{ form.pitch_deck.label }}</span>
+            {{ form.pitch_deck }}
+            {% if form.pitch_deck.errors %}<span class="contact-field-error">{{ form.pitch_deck.errors|striptags }}</span>{% endif %}
+          </label>
+        </fieldset>
+
+        <div class="apply-submit">
+          <label class="contact-form__consent">
+            {{ form.consent_acknowledged }}
+            <span>{{ form.consent_acknowledged.label }} *</span>
+          </label>
+          {% if form.consent_acknowledged.errors %}
+            <span class="contact-field-error">{{ form.consent_acknowledged.errors|striptags }}</span>
+          {% endif %}
+          <p class="apply-legal">
+            By submitting, you agree to our
+            <a href="{% url 'website:privacy' %}">Privacy Policy</a>.
+            We treat applications as confidential for evaluation.
+          </p>
+          <button class="btn btn--light cta-band__submit" type="submit">Submit application</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="contact-aside" aria-label="Application details">
+      <div class="contact-aside__block">
+        <h2>Response time</h2>
+        <p>{{ venture.reply_sla }}</p>
+      </div>
+
+      <div class="contact-aside__block">
+        <h2>What happens next</h2>
+        <ol class="apply-next">
+          {% for step in venture.process|slice:":3" %}
+            <li>
+              <span class="apply-next__num" aria-hidden="true">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+              <div>
+                <strong>{{ step.title }}</strong>
+                <p>{{ step.body }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+
+      <div class="contact-aside__block">
+        <h2>Learn more</h2>
+        <a href="{% url 'website:ventures' %}">How partnerships work</a>
+      </div>
+
+      <div class="contact-aside__block">
+        <h2>Paid projects</h2>
+        <p>Need a website, software system, or AI automation instead?</p>
+        <a href="{% url 'website:contact' %}">Start a project brief</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

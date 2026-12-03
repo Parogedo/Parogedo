@@ -1,0 +1,38 @@
+<section class="cta-band" id="start-a-project" aria-labelledby="cta-heading">
+  <div class="shell cta-band__layout">
+    <div class="cta-band__copy">
+      <h2 id="cta-heading">Have something to build?</h2>
+      <p>
+        Whether it’s a website, business software, or AI automation — send a brief
+        and we’ll reply with a package, quote, or clear next step.
+      </p>
+    </div>
+
+    <form class="cta-band__form" method="post" action="{% url 'website:contact' %}">
+      {% csrf_token %}
+      <input type="hidden" name="intake_mode" value="quick">
+
+      <label class="cta-band__field">
+        <span class="visually-hidden">Name</span>
+        <input type="text" name="quick-full_name" placeholder="Name" required autocomplete="name">
+      </label>
+
+      <label class="cta-band__field">
+        <span class="visually-hidden">Email</span>
+        <input type="email" name="quick-email" placeholder="Email" required autocomplete="email">
+      </label>
+
+      <label class="cta-band__field">
+        <span class="visually-hidden">Phone</span>
+        <input type="tel" name="quick-phone" placeholder="Phone" autocomplete="tel">
+      </label>
+
+      <label class="cta-band__field cta-band__field--message">
+        <span class="cta-band__label">How can we help? *</span>
+        <textarea name="quick-problem_scope" rows="5" placeholder="Tell us about your project" required></textarea>
+      </label>
+
+      <button class="btn btn--light cta-band__submit" type="submit">Submit</button>
+    </form>
+  </div>
+</section>

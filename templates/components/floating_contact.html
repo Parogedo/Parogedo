@@ -1,0 +1,53 @@
+{% if SITE_EMAIL or SITE_PHONE_TEL or SITE_WHATSAPP_URL %}
+  <div
+    class="float-contact"
+    data-float-contact
+    aria-label="Quick contact"
+    aria-hidden="true"
+  >
+    {% if SITE_EMAIL %}
+      <a
+        href="mailto:{{ SITE_EMAIL }}"
+        class="float-contact-btn float-contact-circle"
+        aria-label="Email {{ SITE_EMAIL }}"
+      >
+        <svg class="float-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    {% endif %}
+
+    {% if SITE_PHONE_TEL %}
+      <a
+        href="{{ SITE_PHONE_TEL }}"
+        class="float-contact-btn float-contact-phone"
+        aria-label="Call {{ SITE_PHONE }}"
+      >
+        <svg class="float-contact-icon float-contact-icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M8.5 4.5h2.2l1 3.2-1.6 1.1a12.5 12.5 0 0 0 5.1 5.1l1.1-1.6 3.2 1v2.2c0 .8-.5 1.5-1.3 1.7A14.8 14.8 0 0 1 4.8 5.8c.2-.8.9-1.3 1.7-1.3Z"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="float-contact-number">{{ SITE_PHONE }}</span>
+      </a>
+    {% endif %}
+
+    {% if SITE_WHATSAPP_URL %}
+      <a
+        href="{{ SITE_WHATSAPP_URL }}"
+        class="float-contact-btn float-contact-circle float-contact-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Parogedo"
+      >
+        <svg class="float-contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.8 12.5 8.1 8.1 0 0 1-9.9 2.05l-.45-.26-3.11.82.83-3.03-.28-.48A8.1 8.1 0 0 1 12.04 3.8Zm4.66 11.5c-.2.56-1.16 1.07-1.6 1.14-.41.06-.93.09-1.5-.09-.34-.11-.79-.26-1.36-.5-2.4-1.04-3.96-3.46-4.08-3.62-.12-.16-1-1.33-1-2.54 0-1.2.63-1.79.86-2.04.22-.24.49-.3.65-.3h.47c.15 0 .35-.06.55.42.2.5.69 1.68.75 1.8.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.31-.36.42-.12.12-.24.24-.1.47.14.24.62 1.02 1.33 1.65.92.82 1.69 1.07 1.93 1.19.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.14 1.14Z"/>
+        </svg>
+      </a>
+    {% endif %}
+  </div>
+{% endif %}

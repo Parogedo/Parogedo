@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}How Parogedo collects, uses, and protects information submitted through project enquiries and venture partnership applications.{% endblock %}
+{% block body_class %}page-legal{% endblock %}
+
+{% block content %}
+<section class="contact-hero legal-hero" aria-label="Privacy Policy">
+  <div class="shell contact-hero__inner">
+    <h1 class="contact-hero__title">Privacy Policy</h1>
+    <p class="contact-hero__lede">
+      Last updated: {% now "F j, Y" %}{% if SITE_LOCATION %} · {{ SITE_LOCATION }}{% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="legal-main">
+  <div class="shell legal-prose">
+    <div class="legal-block">
+      <h2>1. Who we are</h2>
+      <p>
+        Parogedo (“we”, “us”) operates this website and provides websites, business software,
+        AI automation services, and selective venture partnerships.
+        Contact: {% if SITE_EMAIL %}<a href="mailto:{{ SITE_EMAIL }}">{{ SITE_EMAIL }}</a>{% else %}via the contact form{% endif %}.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>2. Information we collect</h2>
+      <p>When you submit a quick message, project brief, or venture partnership application, we collect the details you provide, which may include:</p>
+      <ul>
+        <li>Name, business or startup name, email address, phone / WhatsApp number, and location</li>
+        <li>Service interests, problem description, budget bracket, and timeline (paid enquiries)</li>
+        <li>Startup stage, market and product details, founder commitment answers, and optional pitch materials (venture applications)</li>
+        <li>Technical metadata such as submission time (no third-party advertising trackers)</li>
+      </ul>
+    </div>
+
+    <div class="legal-block">
+      <h2>3. How we use information</h2>
+      <p>We use intake data solely to:</p>
+      <ul>
+        <li>Respond to your enquiry or application and outline clear next steps</li>
+        <li>Scope packages, quotes, project delivery, or evaluate selective partnership fit</li>
+        <li>Maintain internal records of client and founder communications</li>
+      </ul>
+      <p>
+        Venture applications are treated as confidential for evaluation purposes. Submitting an application does not
+        create a partnership or obligation to provide services. We do not sell personal data. We do not use third-party
+        advertising pixels or behavioural tracking on this site.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>4. Storage and retention</h2>
+      <p>
+        Enquiries and venture applications are stored in our project systems and may be retained for as long as needed
+        to manage the relationship, meet legal obligations, or resolve disputes. You may request deletion of an unused
+        enquiry or application by emailing us.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>5. Sharing</h2>
+      <p>
+        We may share information with infrastructure providers that host our systems (for example cloud hosting)
+        under confidentiality obligations, or when required by applicable Kenyan law.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>6. Your choices</h2>
+      <p>
+        You may request access to, correction of, or deletion of personal data we hold about you by contacting
+        {% if SITE_EMAIL %}<a href="mailto:{{ SITE_EMAIL }}">{{ SITE_EMAIL }}</a>{% else %}us through the contact form{% endif %}.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>7. Changes</h2>
+      <p>We may update this policy as our practices evolve. The date above reflects the latest revision.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+{% load static site_extras %}
+
+{% block title %}{{ study.title }} | Work | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ study.outcome|truncatechars:160 }}{% endblock %}
+{% block og_title %}{{ study.title }} | Work | {{ SITE_NAME }}{% endblock %}
+{% block og_description %}{{ study.outcome|truncatechars:160 }}{% endblock %}
+{% block twitter_title %}{{ study.title }} | Work | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}{{ study.outcome|truncatechars:160 }}{% endblock %}
+{% block og_image %}{% if study.hero_image %}{{ SITE_URL }}{% asset_url study.hero_image %}{% else %}{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}{% endif %}{% endblock %}
+{% block og_image_alt %}{{ study.title }}{% endblock %}
+{% block twitter_image %}{% if study.hero_image %}{{ SITE_URL }}{% asset_url study.hero_image %}{% else %}{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}{% endif %}{% endblock %}
+{% block body_class %}page-work page-project-detail{% endblock %}
+
+{% block extra_head %}
+<script>document.documentElement.classList.add("has-skeleton");</script>
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "{{ study.title|escapejs }}",
+    "description": "{{ study.outcome|escapejs }}",
+    "url": "{{ SITE_URL }}{% url 'website:work_detail' study.slug %}",
+    "creator": {
+      "@type": "Organization",
+      "name": "Parogedo"
+    }{% if study.hero_image %},
+    "image": "{{ SITE_URL }}{% asset_url study.hero_image %}"{% endif %}
+  }
+</script>
+{% endblock %}
+
+{% block content %}
+{% include "partials/skeletons/work_detail.html" %}
+
+<div data-page-content>
+<article class="project-detail">
+  <header class="project-detail__hero">
+    <div class="shell project-detail__hero-inner">
+      <a class="project-detail__back-link" href="{% url 'website:work' %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to work
+      </a>
+
+      <h1 class="project-detail__title">{{ study.title }}</h1>
+      <p class="project-detail__summary">{{ study.outcome }}</p>
+
+      <div class="project-detail__chips">
+        <a class="project-detail__chip" href="{% url 'website:work' %}#{{ study.category_id }}">{{ study.category }}</a>
+        {% if study.is_demo %}
+          <span class="project-detail__chip">Demo product</span>
+        {% elif study.venture %}
+          <span class="project-detail__chip">Venture</span>
+        {% endif %}
+        {% for service in study.services_delivered|slice:":3" %}
+          <span class="project-detail__chip">{{ service }}</span>
+        {% endfor %}
+      </div>
+
+      {% if study.external_url %}
+        <p class="project-detail__actions">
+          <a
+            class="btn btn--light project-detail__external"
+            href="{{ study.external_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ study.external_label }}
+            <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 12h12.5M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </p>
+      {% endif %}
+
+      {% if study.partnership and study.partnership.name %}
+        <p class="project-detail__partner">
+          In partnership with
+          {% if study.partnership.url %}
+            <a href="{{ study.partnership.url }}" target="_blank" rel="noopener noreferrer">
+              <strong>{{ study.partnership.name }}</strong>
+            </a>
+          {% else %}
+            <strong>{{ study.partnership.name }}</strong>
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+
+    <div
+      class="project-detail__cover shell{% if not study.hero_video and not study.hero_image %} project-detail__cover--empty{% endif %}"
+      {% if not study.hero_video and not study.hero_image and study.card_color %}style="background: {{ study.card_color }}"{% endif %}
+    >
+      {% if study.hero_video %}
+        <video
+          class="project-detail__cover-media"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="{{ study.title }} project video"
+        >
+          <source src="{% asset_url study.hero_video %}" type="video/mp4">
+        </video>
+      {% elif study.hero_image %}
+        <img
+          class="project-detail__cover-media"
+          src="{% asset_url study.hero_image %}"
+          alt=""
+          width="1600"
+          height="900"
+          decoding="async"
+        >
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="shell project-detail__body">
+    {% if study.industry or study.location or study.delivery_sla %}
+      <dl class="project-detail__facts">
+        {% if study.industry %}
+          <div>
+            <dt>Industry</dt>
+            <dd>{{ study.industry }}</dd>
+          </div>
+        {% endif %}
+        {% if study.location %}
+          <div>
+            <dt>Location</dt>
+            <dd>{{ study.location }}</dd>
+          </div>
+        {% endif %}
+        {% if study.delivery_sla %}
+          <div>
+            <dt>Timeline</dt>
+            <dd>{{ study.delivery_sla }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+    {% endif %}
+
+    {% if study.challenge or study.architecture or study.impact %}
+      <section class="project-detail__story" aria-label="Case study">
+        {% if study.challenge %}
+          <div class="project-detail__story-block">
+            <h2>Challenge</h2>
+            <p>{{ study.challenge }}</p>
+            {% if study.challenge_points %}
+              <ul class="project-detail__points">
+                {% for point in study.challenge_points %}
+                  <li>{{ point }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if study.architecture %}
+          <div class="project-detail__story-block">
+            <h2>Approach</h2>
+            <p>{{ study.architecture }}</p>
+            {% if study.approach_points %}
+              <ul class="project-detail__points">
+                {% for point in study.approach_points %}
+                  <li>{{ point }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if study.impact %}
+          <div class="project-detail__story-block">
+            <h2>Impact</h2>
+            <ul class="project-detail__points project-detail__points--impact">
+              {% for point in study.impact %}
+                <li>{{ point }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {% if study.deliverables %}
+      <section class="project-detail__section project-detail__deliverables" aria-labelledby="shipped-heading">
+        <h2 id="shipped-heading">What shipped</h2>
+        <ol class="project-detail__deliverables-list">
+          {% for item in study.deliverables %}
+            <li>
+              <span class="project-detail__deliverables-index">{{ forloop.counter|stringformat:"02d" }}</span>
+              <span class="project-detail__deliverables-text">{{ item }}</span>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+
+    {% if study.stack %}
+      <section class="project-detail__section project-detail__stack" aria-labelledby="stack-heading">
+        <h2 id="stack-heading">Stack</h2>
+        <div class="project-detail__stack-chips">
+          {% for item in study.stack %}
+            <span class="project-detail__chip project-detail__chip--muted">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if study.gallery %}
+      <section class="project-detail__gallery" aria-label="Project gallery">
+        <ul class="project-detail__gallery-grid">
+          {% for item in study.gallery %}
+            <li>
+              <figure class="project-detail__shot">
+                <img
+                  src="{% asset_url item.image %}"
+                  alt="{{ item.caption|default:study.title }}"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                >
+                {% if item.caption %}
+                  <figcaption>{{ item.caption }}</figcaption>
+                {% endif %}
+              </figure>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </div>
+
+  {% if related_projects %}
+    <aside class="project-detail__more" aria-labelledby="related-work-heading">
+      <div class="shell project-detail__more-inner">
+        <div class="project-detail__more-head">
+          <h2 id="related-work-heading" class="project-detail__more-heading">Related work</h2>
+          <a class="project-detail__view-all" href="{% url 'website:work' %}">View all</a>
+        </div>
+
+        <ul class="work-grid project-detail__more-grid">
+          {% for project in related_projects %}
+            <li class="work-card">
+              <a
+                class="work-card__media{% if not project.hero_image %} work-card__media--empty{% endif %}"
+                href="{% url 'website:work_detail' project.slug %}"
+                {% if project.card_color and not project.hero_image %}style="background: {{ project.card_color }}"{% endif %}
+                aria-label="{{ project.title }}"
+              >
+                {% if project.hero_image %}
+                  <img
+                    src="{% asset_url project.hero_image %}"
+                    alt=""
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {% endif %}
+              </a>
+              <a class="work-card__link" href="{% url 'website:work_detail' project.slug %}">
+                <div class="work-card__meta">
+                  <div class="work-card__tags">
+                    <span class="work-card__chip">{{ project.category }}</span>
+                    {% if project.is_demo %}
+                      <span class="work-card__chip">Demo</span>
+                    {% elif project.venture %}
+                      <span class="work-card__chip">Venture</span>
+                    {% endif %}
+                  </div>
+                  <h3>{{ project.title }}</h3>
+                  {% if project.partnership and project.partnership.name %}
+                    <p class="work-card__partner">In partnership with {{ project.partnership.name }}</p>
+                  {% endif %}
+                  <p>{{ project.outcome|default:project.problem }}</p>
+                </div>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  {% else %}
+    <aside class="project-detail__more">
+      <div class="shell">
+        <div class="empty-state">
+          <p class="empty-state__title">No related projects yet</p>
+          <p class="empty-state__copy">Browse the full work index for more case studies.</p>
+          <a class="empty-state__action" href="{% url 'website:work' %}">View all</a>
+        </div>
+      </div>
+    </aside>
+  {% endif %}
+</article>
+
+{% include "partials/cta_band.html" %}
+</div>
+{% endblock %}

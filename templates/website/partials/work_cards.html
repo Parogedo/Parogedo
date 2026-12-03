@@ -1,0 +1,56 @@
+{% load static site_extras %}
+{% for project in projects %}
+  <li
+    class="work-card"
+    data-work-card
+    data-reveal
+    style="--reveal-delay: {{ forloop.counter0|add:start_index }}40ms"
+    data-work-category="{{ project.category_id }}"
+    data-venture="{% if project.venture %}true{% else %}false{% endif %}"
+  >
+    <a
+      class="work-card__media{% if not project.hero_image %} work-card__media--empty{% endif %}"
+      href="{% url 'website:work_detail' project.slug %}"
+      {% if project.card_color and not project.hero_image %}style="background: {{ project.card_color }}"{% endif %}
+      aria-label="{{ project.title }}"
+    >
+      {% if project.hero_image %}
+        <img
+          src="{% asset_url project.hero_image %}"
+          alt="{{ project.title }}"
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
+        >
+      {% endif %}
+    </a>
+    <a class="work-card__link" href="{% url 'website:work_detail' project.slug %}">
+      <div class="work-card__meta">
+        <div class="work-card__tags">
+          <span class="work-card__chip">{{ project.category }}</span>
+          {% if project.is_demo %}
+            <span class="work-card__chip">Demo</span>
+          {% elif project.venture %}
+            <span class="work-card__chip">Venture</span>
+          {% endif %}
+        </div>
+        <h3>{{ project.title }}</h3>
+        {% if project.partnership and project.partnership.name %}
+          <p class="work-card__partner">In partnership with {{ project.partnership.name }}</p>
+        {% endif %}
+        <p>{{ project.outcome|default:project.problem }}</p>
+      </div>
+    </a>
+    {% if project.external_url %}
+      <a
+        class="work-card__external"
+        href="{{ project.external_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ project.external_label }}
+      </a>
+    {% endif %}
+  </li>
+{% endfor %}

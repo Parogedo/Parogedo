@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Start a project with Parogedo. Send a brief or a quick message — we reply within 24 business hours.{% endblock %}
+{% block og_title %}Contact | {{ SITE_NAME }}{% endblock %}
+{% block og_description %}Start a project with Parogedo. Send a brief or a quick message — we reply within 24 business hours.{% endblock %}
+{% block twitter_title %}Contact | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}Start a project with Parogedo. Send a brief or a quick message — we reply within 24 business hours.{% endblock %}
+{% block body_class %}page-contact{% endblock %}
+
+{% block content %}
+<section class="contact-hero" aria-label="Contact">
+  <div class="shell contact-hero__inner">
+    <h1 class="contact-hero__title">Let’s make<br>something together</h1>
+    <p class="contact-hero__lede">
+      Websites, business software, and AI automation from Nairobi.
+      We reply within 24 business hours.
+    </p>
+  </div>
+</section>
+
+<section class="contact-main" aria-labelledby="contact-form-heading" data-intake>
+  <div class="shell contact-main__layout">
+    <div class="contact-main__form-wrap">
+      <h2 id="contact-form-heading" class="visually-hidden">Contact form</h2>
+
+      {% if messages %}
+        <ul class="contact-alerts" aria-live="polite">
+          {% for message in messages %}
+            <li class="contact-alerts__item{% if message.tags %} contact-alerts__item--{{ message.tags }}{% endif %}">
+              {{ message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <div class="contact-tabs" role="tablist" aria-label="How to reach us">
+        <button
+          type="button"
+          class="contact-tabs__btn{% if active_mode == 'brief' %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if active_mode == 'brief' %}true{% else %}false{% endif %}"
+          data-intake-tab="brief"
+        >
+          Project brief
+        </button>
+        <button
+          type="button"
+          class="contact-tabs__btn{% if active_mode == 'quick' %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if active_mode == 'quick' %}true{% else %}false{% endif %}"
+          data-intake-tab="quick"
+        >
+          Quick message
+        </button>
+      </div>
+
+      <div
+        class="contact-panel{% if active_mode != 'brief' %} is-hidden{% endif %}"
+        data-intake-panel="brief"
+        {% if active_mode != 'brief' %}hidden{% endif %}
+      >
+        <p class="contact-panel__hint">Recommended if you already know what you need built.</p>
+        <form class="contact-form" method="post" novalidate data-brief-form>
+          {% csrf_token %}
+          <input type="hidden" name="intake_mode" value="brief">
+
+          {% if brief_form.non_field_errors %}
+            <div class="contact-alerts__item contact-alerts__item--error">{{ brief_form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="contact-form__row">
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ brief_form.full_name.label }}{% if brief_form.full_name.field.required %} *{% endif %}</span>
+              {{ brief_form.full_name }}
+              {% if brief_form.full_name.errors %}<span class="contact-field-error">{{ brief_form.full_name.errors|striptags }}</span>{% endif %}
+            </label>
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ brief_form.company_name.label }}{% if brief_form.company_name.field.required %} *{% endif %}</span>
+              {{ brief_form.company_name }}
+              {% if brief_form.company_name.errors %}<span class="contact-field-error">{{ brief_form.company_name.errors|striptags }}</span>{% endif %}
+            </label>
+          </div>
+
+          <div class="contact-form__row">
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ brief_form.email.label }} *</span>
+              {{ brief_form.email }}
+              {% if brief_form.email.errors %}<span class="contact-field-error">{{ brief_form.email.errors|striptags }}</span>{% endif %}
+            </label>
+            <label class="cta-band__field">
+              <span class="cta-band__label">{{ brief_form.phone.label }}{% if brief_form.phone.field.required %} *{% endif %}</span>
+              {{ brief_form.phone }}
+              {% if brief_form.phone.errors %}<span class="contact-field-error">{{ brief_form.phone.errors|striptags }}</span>{% endif %}
+            </label>
+          </div>
+
+          <fieldset class="contact-fieldset">
+            <legend class="cta-band__label">{{ brief_form.services.label }} *</legend>
+            {% if brief_form.services.errors %}
+              <span class="contact-field-error">{{ brief_form.services.errors|striptags }}</span>
+            {% endif %}
+            <div class="contact-pills" data-service-pills>
+              {% for value, label in brief_form.fields.services.choices %}
+                <label class="contact-pill">
+                  <input
+                    type="checkbox"
+                    name="{{ brief_form.services.html_name }}"
+                    value="{{ value }}"
+                    {% if brief_form.services.value and value in brief_form.services.value %}checked{% endif %}
+                  >
+                  <span>{{ label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ brief_form.problem_scope.label }} *</span>
+            {{ brief_form.problem_scope }}
+            {% if brief_form.problem_scope.errors %}<span class="contact-field-error">{{ brief_form.problem_scope.errors|striptags }}</span>{% endif %}
+          </label>
+
+          <label class="cta-band__field">
+            <span class="cta-band__label">{{ brief_form.investment_bracket.label }} *</span>
+            {{ brief_form.investment_bracket }}
+            {% if brief_form.investment_bracket.errors %}<span class="contact-field-error">{{ brief_form.investment_bracket.errors|striptags }}</span>{% endif %}
+          </label>
+
+          <fieldset class="contact-fieldset">
+            <legend class="cta-band__label">{{ brief_form.timeline.label }} *</legend>
+            {% if brief_form.timeline.errors %}
+              <span class="contact-field-error">{{ brief_form.timeline.errors|striptags }}</span>
+            {% endif %}
+            <div class="contact-pills">
+              {% for value, label in brief_form.fields.timeline.choices %}
+                <label class="contact-pill">
+                  <input
+                    type="radio"
+                    name="{{ brief_form.timeline.html_name }}"
+                    value="{{ value }}"
+                    {% if brief_form.timeline.value == value %}checked{% endif %}
+                  >
+                  <span>{{ label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <button class="btn btn--light cta-band__submit" type="submit">Submit project brief</button>
+        </form>
+      </div>
+
+      <div
+        class="contact-panel{% if active_mode != 'quick' %} is-hidden{% endif %}"
+        data-intake-panel="quick"
+        {% if active_mode != 'quick' %}hidden{% endif %}
+      >
+        <p class="contact-panel__hint">For a short question or intro — we’ll still get back within a day.</p>
+        <form class="contact-form contact-form--quick" method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="intake_mode" value="quick">
+
+          {% if quick_form.non_field_errors %}
+            <div class="contact-alerts__item contact-alerts__item--error">{{ quick_form.non_field_errors }}</div>
+          {% endif %}
+
+          <label class="cta-band__field">
+            <span class="visually-hidden">{{ quick_form.full_name.label }}</span>
+            {{ quick_form.full_name }}
+            {% if quick_form.full_name.errors %}<span class="contact-field-error">{{ quick_form.full_name.errors|striptags }}</span>{% endif %}
+          </label>
+
+          <label class="cta-band__field">
+            <span class="visually-hidden">{{ quick_form.email.label }}</span>
+            {{ quick_form.email }}
+            {% if quick_form.email.errors %}<span class="contact-field-error">{{ quick_form.email.errors|striptags }}</span>{% endif %}
+          </label>
+
+          <label class="cta-band__field">
+            <span class="visually-hidden">{{ quick_form.phone.label }}</span>
+            {{ quick_form.phone }}
+            {% if quick_form.phone.errors %}<span class="contact-field-error">{{ quick_form.phone.errors|striptags }}</span>{% endif %}
+          </label>
+
+          <label class="cta-band__field cta-band__field--message">
+            <span class="cta-band__label">{{ quick_form.problem_scope.label }} *</span>
+            {{ quick_form.problem_scope }}
+            {% if quick_form.problem_scope.errors %}<span class="contact-field-error">{{ quick_form.problem_scope.errors|striptags }}</span>{% endif %}
+          </label>
+
+          <button class="btn btn--light cta-band__submit" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="contact-aside" aria-label="Contact details">
+      {% if SITE_LOCATION %}
+        <div class="contact-aside__block">
+          <h2>Location</h2>
+          <p>{{ SITE_LOCATION }}</p>
+        </div>
+      {% endif %}
+
+      {% if SITE_EMAIL %}
+        <div class="contact-aside__block">
+          <h2>Email</h2>
+          <a href="mailto:{{ SITE_EMAIL }}">{{ SITE_EMAIL }}</a>
+        </div>
+      {% endif %}
+
+      {% if SITE_PHONE_TEL %}
+        <div class="contact-aside__block">
+          <h2>Phone</h2>
+          <a href="{{ SITE_PHONE_TEL }}">{{ SITE_PHONE }}</a>
+        </div>
+      {% endif %}
+
+      {% if SITE_WHATSAPP_URL %}
+        <div class="contact-aside__block">
+          <h2>WhatsApp</h2>
+          <a href="{{ SITE_WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer">Message us</a>
+        </div>
+      {% endif %}
+
+      <div class="contact-aside__block">
+        <h2>Response time</h2>
+        <p>24 business hours</p>
+      </div>
+
+      <div class="contact-aside__block">
+        <h2>Founders</h2>
+        <p>Seeking an equity technical partnership?</p>
+        <a href="{% url 'website:venture_apply' %}">Apply for Ventures</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% include "partials/faq.html" %}
+{% endblock %}

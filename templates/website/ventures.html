@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static site_extras %}
+
+{% block title %}Venture Partnerships | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ venture.subheadline|truncatechars:160 }}{% endblock %}
+{% block og_title %}Venture Partnerships | {{ SITE_NAME }}{% endblock %}
+{% block og_description %}{{ venture.subheadline|truncatechars:160 }}{% endblock %}
+{% block twitter_title %}Venture Partnerships | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}{{ venture.subheadline|truncatechars:160 }}{% endblock %}
+{% block body_class %}page-service page-work page-venture{% endblock %}
+
+{% block content %}
+<article class="service venture">
+  <header class="service__hero">
+    <div class="shell">
+      <h1 class="service__title">Ventures</h1>
+      <div class="service__hero-row">
+        <p class="service__lede">{{ venture.subheadline }}</p>
+        <a class="btn btn--light service__cta" href="{% url 'website:venture_apply' %}">
+          Apply for a partnership
+          <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h12.5M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about-process venture__process" aria-labelledby="process-heading">
+    <div class="shell">
+      <header class="about-process__head">
+        <h2 id="process-heading">How it works</h2>
+        <p>From application to launch — six clear steps. Reply within {{ venture.reply_sla }}.</p>
+      </header>
+
+      <ol class="about-process__list">
+        {% for step in venture.process %}
+          <li>
+            <span class="about-process__num" aria-hidden="true">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+            <div class="about-process__body">
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.body }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="venture__pair" aria-label="Model and delivery">
+    <div class="shell service__notes">
+      <div>
+        <h2 id="bring-heading">Why this model</h2>
+        <ul class="service__exclusions">
+          {% for item in venture.what_we_bring %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2 id="contribute-heading">What we deliver</h2>
+        <ul class="service__exclusions">
+          {% for item in venture.contribution %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="venture__pair venture__pair--fit" aria-labelledby="fit-heading">
+    <h2 id="fit-heading" class="visually-hidden">Fit</h2>
+    <div class="shell service__notes">
+      <div>
+        <h3>What we look for</h3>
+        <ul class="venture__checklist">
+          {% for item in venture.what_we_look_for %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>What we expect from founders</h3>
+        <ul class="venture__checklist">
+          {% for item in venture.what_we_expect %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {% if projects %}
+    <section class="service__work" id="selected-work" aria-labelledby="venture-work-heading">
+      <div class="shell">
+        <div class="service__work-head">
+          <h2 id="venture-work-heading">Selected partnerships</h2>
+          <a href="{% url 'website:work' %}#venture">View all work</a>
+        </div>
+        <ul class="work-grid">
+          {% for project in projects %}
+            <li class="work-card">
+              <a
+                class="work-card__media{% if not project.hero_image %} work-card__media--empty{% endif %}"
+                href="{% url 'website:work_detail' project.slug %}"
+                {% if project.card_color and not project.hero_image %}style="background: {{ project.card_color }}"{% endif %}
+                aria-label="{{ project.title }}"
+              >
+                {% if project.hero_image %}
+                  <img
+                    src="{% asset_url project.hero_image %}"
+                    alt=""
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {% endif %}
+              </a>
+              <a class="work-card__link" href="{% url 'website:work_detail' project.slug %}">
+                <div class="work-card__meta">
+                  <p class="work-card__category">{{ project.category }} · Venture</p>
+                  <h3>{{ project.title }}</h3>
+                  <p>{{ project.outcome|default:project.problem }}</p>
+                </div>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  {% endif %}
+
+  <section
+    class="faq venture__faq"
+    id="faq"
+    aria-labelledby="venture-faq-heading"
+    data-faq-list
+    data-faq-scope="venture"
+    data-faq-endpoint="{% url 'website:api_faq' %}"
+  >
+    <div class="shell faq__inner">
+      <header class="faq__head">
+        <h2 id="venture-faq-heading">Frequently Asked Questions</h2>
+      </header>
+      <div class="faq__list" data-faq-items>
+        {% include "website/partials/faq_items.html" with faqs=venture_faqs.items open_first=True %}
+      </div>
+      <div class="content-status" data-faq-status hidden>
+        <p class="content-status__copy" data-faq-status-copy></p>
+      </div>
+      {% if venture_faqs.has_next %}
+        <div class="load-more" data-faq-more-wrap>
+          <button
+            type="button"
+            class="btn btn--light load-more__btn"
+            data-faq-more
+            data-next-page="{{ venture_faqs.next_page }}"
+          >
+            Load more questions
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="service__block shell venture__legal" aria-labelledby="legal-heading">
+    <h2 id="legal-heading">Clear expectations</h2>
+    <p class="service__note">{{ venture.legal_note }}</p>
+    <div class="venture__legal-actions">
+      <a class="btn btn--light" href="{% url 'website:venture_apply' %}">Apply for a partnership</a>
+      <a class="venture__paid-link" href="{% url 'website:contact' %}">Need a paid project instead?</a>
+    </div>
+  </section>
+</article>
+{% endblock %}

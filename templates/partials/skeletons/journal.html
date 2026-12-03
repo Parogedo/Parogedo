@@ -1,0 +1,25 @@
+<div class="page-skeleton" data-page-skeleton aria-hidden="true">
+  <div class="shell page-skeleton__hero">
+    <span class="sk sk--title"></span>
+    <span class="sk sk--lede"></span>
+    <span class="sk sk--lede sk--lede-short"></span>
+  </div>
+  <div class="shell page-skeleton__main">
+    <div class="page-skeleton__filters">
+      <span class="sk sk--filter"></span>
+      <span class="sk sk--filter"></span>
+      <span class="sk sk--filter"></span>
+      <span class="sk sk--filter"></span>
+      <span class="sk sk--filter"></span>
+    </div>
+    <ul class="page-skeleton__journal-grid">
+      {% for i in "123456" %}
+        <li class="page-skeleton__journal-card">
+          <span class="sk sk--media sk--media-square"></span>
+          <span class="sk sk--chip"></span>
+          <span class="sk sk--card-title"></span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

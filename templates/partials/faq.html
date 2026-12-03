@@ -1,0 +1,46 @@
+{% load static %}
+<section
+  class="faq"
+  id="faq"
+  aria-labelledby="faq-heading"
+  data-faq-list
+  data-faq-scope="site"
+  data-faq-endpoint="{% url 'website:api_faq' %}"
+>
+  <div class="shell faq__inner">
+    <header class="faq__head">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+    </header>
+
+    <div class="faq__list" data-faq-items>
+      {% if faqs.items %}
+        {% include "website/partials/faq_items.html" with faqs=faqs.items open_first=True %}
+      {% endif %}
+    </div>
+
+    <div class="content-status" data-faq-status hidden>
+      <p class="content-status__copy" data-faq-status-copy></p>
+    </div>
+
+    {% if not faqs.total %}
+      <div class="empty-state" data-faq-empty>
+        <p class="empty-state__title">No questions published yet</p>
+        <p class="empty-state__copy">Check back soon, or contact us if you need an answer now.</p>
+        <a class="empty-state__action" href="{% url 'website:contact' %}">Contact us</a>
+      </div>
+    {% endif %}
+
+    {% if faqs.has_next %}
+      <div class="load-more" data-faq-more-wrap>
+        <button
+          type="button"
+          class="btn btn--dark load-more__btn"
+          data-faq-more
+          data-next-page="{{ faqs.next_page|default:2 }}"
+        >
+          Load more questions
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static site_extras %}
+
+{% block title %}Journal | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Notes from building websites, business software, and AI automation that earn their place.{% endblock %}
+{% block og_title %}Journal | {{ SITE_NAME }}{% endblock %}
+{% block og_description %}Notes from building websites, business software, and AI automation that earn their place.{% endblock %}
+{% block twitter_title %}Journal | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}Notes from building websites, business software, and AI automation that earn their place.{% endblock %}
+{% block body_class %}page-work page-journal{% endblock %}
+
+{% block extra_head %}
+<script>document.documentElement.classList.add("has-skeleton");</script>
+{% endblock %}
+
+{% block content %}
+{% include "partials/skeletons/journal.html" %}
+
+<div data-page-content>
+  <section class="work-hero" aria-label="Journal">
+    <div class="shell work-hero__inner">
+      <h1 class="work-hero__title">Journal</h1>
+      <p class="work-hero__lede">
+        Notes from shipping websites, systems, and automation — practical writing from the work.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="work-main journal-main"
+    aria-labelledby="journal-grid-heading"
+    data-journal-filters
+    data-journal-endpoint="{% url 'website:api_journal' %}"
+    data-active-category="{{ active_category|default:'all' }}"
+    data-total-count="{{ total_count|default:0 }}"
+  >
+    <div class="shell">
+      <div class="work-filters" role="tablist" aria-label="Journal categories">
+        {% for filter in journal_filters %}
+          <button
+            type="button"
+            class="work-filters__btn{% if filter.id == active_category or not active_category and filter.id == 'all' %} is-active{% endif %}"
+            role="tab"
+            aria-selected="{% if filter.id == active_category or not active_category and filter.id == 'all' %}true{% else %}false{% endif %}"
+            data-journal-filter="{{ filter.id }}"
+          >
+            {{ filter.label }}
+          </button>
+        {% endfor %}
+      </div>
+
+      <h2 id="journal-grid-heading" class="visually-hidden">All journal posts</h2>
+
+      <div class="content-status" data-journal-status hidden>
+        <p class="content-status__copy" data-journal-status-copy></p>
+      </div>
+
+      <ul class="journal-grid" data-journal-grid>
+        {% include "website/partials/journal_cards.html" with posts=posts start_index=0 %}
+      </ul>
+
+      <div class="empty-state" data-journal-empty {% if total_count %}hidden{% endif %}>
+        <p class="empty-state__title">No posts in this category yet</p>
+        <p class="empty-state__copy">Try another filter, or browse everything in the journal.</p>
+        <button type="button" class="empty-state__action" data-journal-empty-reset>View all</button>
+      </div>
+
+      {% if page_data.has_next %}
+        <div class="load-more" data-journal-more-wrap>
+          <button
+            type="button"
+            class="btn btn--dark load-more__btn"
+            data-journal-more
+            data-next-page="{{ page_data.next_page }}"
+          >
+            Load more articles
+          </button>
+        </div>
+      {% else %}
+        <div class="load-more" data-journal-more-wrap hidden>
+          <button
+            type="button"
+            class="btn btn--dark load-more__btn"
+            data-journal-more
+            data-next-page="2"
+          >
+            Load more articles
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% include "partials/cta_band.html" %}
+</div>
+{% endblock %}

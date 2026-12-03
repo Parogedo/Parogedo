@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static site_extras %}
+
+{% block title %}App Development | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ service.subheadline|truncatechars:160 }}{% endblock %}
+{% block body_class %}page-service page-work{% endblock %}
+
+{% block content %}
+<article class="service">
+  <header class="service__hero">
+    <div class="shell">
+      <h1 class="service__title">App Development</h1>
+      <div class="service__hero-row">
+        <p class="service__lede">{{ service.subheadline }}</p>
+        <a class="btn btn--light service__cta" href="{% url 'website:contact' %}?mode=brief">
+          {{ service.cta_label }}
+          <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h12.5M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="service__block shell" aria-labelledby="offerings-heading">
+    <h2 id="offerings-heading">What we build</h2>
+    <ul class="service__offerings">
+      {% for item in service.offerings %}
+        <li>
+          <h3>{% if item.title %}{{ item.title }}{% else %}{{ item }}{% endif %}</h3>
+          {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="service__block shell" aria-labelledby="packages-heading">
+    <h2 id="packages-heading">{{ service.packages_heading }}</h2>
+    <ul class="service__packages">
+      {% for package in service.packages %}
+        <li class="service__package{% if package.featured %} is-featured{% endif %}">
+          <div class="service__package-top">
+            <h3>{{ package.name }}</h3>
+            <p class="service__package-price">{{ package.price }}</p>
+          </div>
+          {% if package.target %}<p class="service__package-target">{{ package.target }}</p>{% endif %}
+          {% if package.pages %}<p class="service__package-pages">{{ package.pages }}</p>{% endif %}
+          {% if package.scope %}<p class="service__package-target">{{ package.scope }}</p>{% endif %}
+          {% if package.features %}
+            <ul class="service__package-features">
+              {% for feature in package.features %}
+                <li>{{ feature }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if package.sla or package.warranty or package.revisions %}
+            <p class="service__package-meta">
+              {% if package.sla %}{{ package.sla }}{% endif %}
+              {% if package.warranty %}{% if package.sla %} · {% endif %}{{ package.warranty }}{% endif %}
+              {% if package.revisions %}{% if package.sla or package.warranty %} · {% endif %}{{ package.revisions }}{% endif %}
+            </p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="service__block shell" aria-labelledby="notes-heading">
+    <h2 id="notes-heading" class="visually-hidden">Scope notes</h2>
+    <div class="service__notes">
+      <div>
+        <h3>{{ service.boundary_title }}</h3>
+        <p>{{ service.boundary_body }}</p>
+      </div>
+      <div>
+        <h3>{{ service.policy_title }}</h3>
+        <p>{{ service.policy_body }}</p>
+      </div>
+    </div>
+  </section>
+
+  {% if service.addons %}
+    <section class="service__block shell" aria-labelledby="addons-heading">
+      <h2 id="addons-heading">Add-ons</h2>
+      <ul class="service__addons">
+        {% for addon in service.addons %}
+          <li>
+            <div>
+              <h3>{{ addon.name }}</h3>
+              <p>{{ addon.scope }}</p>
+            </div>
+            <p class="service__addon-price">{{ addon.price }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="service__work" id="selected-work" aria-labelledby="service-work-heading">
+    <div class="shell">
+      <div class="service__work-head">
+        <h2 id="service-work-heading">Selected work</h2>
+        <a href="{% url 'website:work' %}#apps">View all work</a>
+      </div>
+
+      {% if projects %}
+        <ul class="work-grid">
+          {% for project in projects %}
+            <li class="work-card">
+              <a
+                class="work-card__media{% if not project.hero_image %} work-card__media--empty{% endif %}"
+                href="{% url 'website:work_detail' project.slug %}"
+                {% if project.card_color and not project.hero_image %}style="background: {{ project.card_color }}"{% endif %}
+                aria-label="{{ project.title }}"
+              >
+                {% if project.hero_image %}
+                  <img
+                    src="{% asset_url project.hero_image %}"
+                    alt=""
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {% endif %}
+              </a>
+              <a class="work-card__link" href="{% url 'website:work_detail' project.slug %}">
+                <div class="work-card__meta">
+                  <div class="work-card__tags">
+                    <span class="work-card__chip">{{ project.category }}</span>
+                    {% if project.is_demo %}
+                      <span class="work-card__chip">Demo</span>
+                    {% endif %}
+                  </div>
+                  <h3>{{ project.title }}</h3>
+                  <p>{{ project.outcome|default:project.problem }}</p>
+                </div>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="service__empty">No published app projects yet.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <nav class="service__siblings shell" aria-label="Other services">
+    <p class="service__siblings-label">Other services</p>
+    <ul>
+      {% for item in sibling_services %}
+        <li><a href="{% url item.url_name %}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</article>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

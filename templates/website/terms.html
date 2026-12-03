@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Terms for using the Parogedo website, paid project enquiries, and venture partnership applications.{% endblock %}
+{% block body_class %}page-legal{% endblock %}
+
+{% block content %}
+<section class="contact-hero legal-hero" aria-label="Terms of Service">
+  <div class="shell contact-hero__inner">
+    <h1 class="contact-hero__title">Terms of Service</h1>
+    <p class="contact-hero__lede">
+      Last updated: {% now "F j, Y" %}{% if SITE_LOCATION %} · {{ SITE_LOCATION }}{% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="legal-main">
+  <div class="shell legal-prose">
+    <div class="legal-block">
+      <h2>1. Website use</h2>
+      <p>
+        This website provides information about Parogedo services and a channel to submit project enquiries.
+        Content is for general information and does not itself form a binding contract for delivery until a written
+        agreement or statement of work is signed.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>2. Package pricing</h2>
+      <p>
+        Published package prices and add-on schedules are starting references for standard scopes.
+        Complex requirements are quoted after we map the work. Third-party costs (hosting, domains, AI tokens,
+        WhatsApp conversation fees, SMS, payment gateway fees) are billed to the client as described in our commercial framework.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>3. Project intake</h2>
+      <p>
+        Submitting a brief authorises us to store and review the information for the purpose of responding with an
+        assessment. A submission does not reserve delivery capacity or create a delivery obligation.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>4. Venture partnership applications</h2>
+      <p>
+        Venture Partnerships are selective. Submitting an application does not create a partnership, shareholder
+        relationship, or obligation to provide services. Equity, intellectual property, milestones, maintenance, and
+        exit terms are agreed only in a signed written agreement. Third-party costs such as hosting, domains, and paid
+        APIs are typically the company’s responsibility unless otherwise agreed. Website content is not a substitute
+        for legal advice — we recommend founders have their own adviser review any partnership documents.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>5. Intellectual property</h2>
+      <p>
+        Website copy, design system, and branding remain Parogedo property.
+        Client project code and credentials are governed by the signed engagement terms; our standard practice is
+        client ownership of delivered source and production accounts.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>6. Warranties and scope</h2>
+      <p>
+        Post-launch bug-fix warranties cover defects against the signed technical specification during the stated window.
+        New features, redesigns, and integrations after sign-off are scope expansion and are quoted separately.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>7. Limitation</h2>
+      <p>
+        To the extent permitted by law, Parogedo is not liable for indirect or consequential losses arising from use of
+        this website. Engagement liability caps are defined in individual contracts.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>8. Governing law</h2>
+      <p>
+        These terms are governed by the laws of Kenya. Disputes are subject to the courts of Kenya unless a signed
+        contract specifies otherwise.
+      </p>
+    </div>
+
+    <div class="legal-block">
+      <h2>9. Contact</h2>
+      <p>
+        Questions about these terms:
+        {% if SITE_EMAIL %}<a href="mailto:{{ SITE_EMAIL }}">{{ SITE_EMAIL }}</a>{% else %}use the contact form{% endif %}.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

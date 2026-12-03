@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static site_extras %}
+
+{% block title %}{{ post.title }} | Journal | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ post.excerpt|truncatechars:160 }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.title }} | Journal | {{ SITE_NAME }}{% endblock %}
+{% block og_description %}{{ post.excerpt|truncatechars:160 }}{% endblock %}
+{% block twitter_title %}{{ post.title }} | Journal | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}{{ post.excerpt|truncatechars:160 }}{% endblock %}
+{% block twitter_card %}summary_large_image{% endblock %}
+{% block og_image %}{% if post.image %}{{ SITE_URL }}{% asset_url post.image %}{% else %}{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}{% endif %}{% endblock %}
+{% block og_image_alt %}{{ post.title }}{% endblock %}
+{% block twitter_image %}{% if post.image %}{{ SITE_URL }}{% asset_url post.image %}{% else %}{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}{% endif %}{% endblock %}
+{% block body_class %}page-work page-journal page-journal-detail{% endblock %}
+
+{% block extra_head %}
+<script>document.documentElement.classList.add("has-skeleton");</script>
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{ post.title|escapejs }}",
+    "description": "{{ post.excerpt|escapejs }}",
+    "datePublished": "{{ post.date }}",
+    "mainEntityOfPage": "{{ SITE_URL }}{% url 'website:journal_detail' post.slug %}",
+    "author": {
+      "@type": "Organization",
+      "name": "Parogedo"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Parogedo",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}"
+      }
+    }{% if post.image %},
+    "image": "{{ SITE_URL }}{% asset_url post.image %}"{% endif %}
+  }
+</script>
+{% endblock %}
+
+{% block content %}
+{% include "partials/skeletons/journal_detail.html" %}
+
+<div data-page-content>
+<article class="project-detail journal-detail">
+  <header class="project-detail__hero journal-detail__hero">
+    <div class="shell journal-detail__top">
+      <div class="project-detail__eyebrow-row">
+        <a
+          class="project-detail__back-icon"
+          href="{% url 'website:journal' %}"
+          aria-label="Back to journal"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <p class="project-detail__eyebrow">
+          <a href="{% url 'website:journal' %}">Journal</a>
+          · <time datetime="{{ post.date }}">{{ post.date }}</time>
+          {% if post.categories %}
+            · {% for cat in post.categories %}{{ cat.label }}{% if not forloop.last %}, {% endif %}{% endfor %}
+          {% endif %}
+        </p>
+      </div>
+
+      <div
+        class="journal-detail__cover{% if not post.image %} journal-detail__cover--empty{% endif %}"
+        {% if not post.image and post.card_color %}style="background: {{ post.card_color }}"{% endif %}
+      >
+        {% if post.image %}
+          <img
+            class="journal-detail__cover-media"
+            src="{% asset_url post.image %}"
+            alt="{{ post.title }}"
+            width="1600"
+            height="900"
+            decoding="async"
+            fetchpriority="high"
+          >
+        {% endif %}
+      </div>
+
+      <h1 class="journal-detail__title">{{ post.title }}</h1>
+      <p class="journal-detail__summary">{{ post.excerpt }}</p>
+    </div>
+  </header>
+
+  <div class="shell journal-detail__body">
+    <div class="journal-prose">
+      {{ post.body_html|safe }}
+    </div>
+  </div>
+
+  {% if related_posts %}
+    <aside class="journal-detail__more" aria-labelledby="journal-more-heading">
+      <div class="shell journal-detail__more-inner">
+        <div class="journal-detail__more-head">
+          <h2 id="journal-more-heading" class="journal-detail__more-heading">Other articles</h2>
+          <a class="journal-detail__view-all" href="{% url 'website:journal' %}">View all</a>
+        </div>
+
+        <ul class="journal-grid journal-detail__more-grid">
+          {% for item in related_posts %}
+            <li class="journal-card">
+              <a
+                class="journal-card__media{% if not item.image %} journal-card__media--empty{% endif %}"
+                href="{% url 'website:journal_detail' item.slug %}"
+                {% if not item.image and item.card_color %}style="background: {{ item.card_color }}"{% endif %}
+                aria-label="{{ item.title }}"
+              >
+                {% if item.image %}
+                  <img
+                    src="{% asset_url item.image %}"
+                    alt=""
+                    width="640"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {% endif %}
+                <span class="journal-card__open" aria-hidden="true">
+                  <span class="journal-card__open-label">
+                    <span>Read Article</span>
+                  </span>
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M5 12h12.5M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                  </svg>
+                </span>
+              </a>
+              <a class="journal-card__link" href="{% url 'website:journal_detail' item.slug %}">
+                <div class="journal-card__meta">
+                  <div class="journal-card__tags">
+                    {% for cat in item.categories %}
+                      <span class="journal-card__chip">{{ cat.label }}</span>
+                    {% endfor %}
+                  </div>
+                  <h3>{{ item.title }}</h3>
+                </div>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  {% else %}
+    <aside class="journal-detail__more">
+      <div class="shell">
+        <div class="empty-state">
+          <p class="empty-state__title">No other articles yet</p>
+          <p class="empty-state__copy">Check back soon, or browse the full journal.</p>
+          <a class="empty-state__action" href="{% url 'website:journal' %}">View all</a>
+        </div>
+      </div>
+    </aside>
+  {% endif %}
+</article>
+
+{% include "partials/cta_band.html" %}
+</div>
+{% endblock %}

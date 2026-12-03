@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static site_extras %}
+
+{% block title %}Work | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Selected work across websites, apps, business software, AI automation, and venture partnerships.{% endblock %}
+{% block og_title %}Work | {{ SITE_NAME }}{% endblock %}
+{% block og_description %}Selected work across websites, apps, business software, AI automation, and venture partnerships.{% endblock %}
+{% block twitter_title %}Work | {{ SITE_NAME }}{% endblock %}
+{% block twitter_description %}Selected work across websites, apps, business software, AI automation, and venture partnerships.{% endblock %}
+{% block body_class %}page-work{% endblock %}
+
+{% block extra_head %}
+<script>document.documentElement.classList.add("has-skeleton");</script>
+{% endblock %}
+
+{% block content %}
+{% for filter in work_filters %}
+  {% if filter.id != 'all' %}
+    <span id="{{ filter.id }}" class="work-hash" aria-hidden="true"></span>
+  {% endif %}
+{% endfor %}
+
+{% include "partials/skeletons/work.html" %}
+
+<div data-page-content>
+  <section class="work-hero" aria-label="Work">
+    <div class="shell work-hero__inner">
+      <h1 class="work-hero__title">Work</h1>
+      <p class="work-hero__lede">
+        Selected websites, apps, business software, and AI automation —
+        including client projects, demo products you can explore, and venture partnerships.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="work-main"
+    aria-labelledby="work-grid-heading"
+    data-work-board
+    data-work-endpoint="{% url 'website:api_work' %}"
+    data-active-category="{{ active_category|default:'all' }}"
+    data-total-count="{{ total_count|default:0 }}"
+  >
+    <div class="shell">
+      <div class="work-filters" data-work-filters role="tablist" aria-label="Filter work by category">
+        {% for filter in work_filters %}
+          <button
+            type="button"
+            class="work-filters__btn{% if filter.id == active_category or not active_category and filter.id == 'all' %} is-active{% endif %}"
+            data-work-filter="{{ filter.id }}"
+            aria-pressed="{% if filter.id == active_category or not active_category and filter.id == 'all' %}true{% else %}false{% endif %}"
+          >
+            {{ filter.label }}
+          </button>
+        {% endfor %}
+      </div>
+
+      <h2 id="work-grid-heading" class="visually-hidden">All work</h2>
+
+      <div class="content-status" data-work-status hidden>
+        <p class="content-status__copy" data-work-status-copy></p>
+      </div>
+
+      <ul class="work-grid" data-work-grid>
+        {% include "website/partials/work_cards.html" with projects=projects start_index=0 %}
+      </ul>
+
+      <div class="empty-state" data-work-empty {% if total_count %}hidden{% endif %}>
+        <p class="empty-state__title">No projects in this category yet</p>
+        <p class="empty-state__copy">Try another filter, or browse the full work index.</p>
+        <button type="button" class="empty-state__action" data-work-empty-reset>View all</button>
+      </div>
+
+      {% if page_data.has_next %}
+        <div class="load-more" data-work-more-wrap>
+          <button
+            type="button"
+            class="btn btn--dark load-more__btn"
+            data-work-more
+            data-next-page="{{ page_data.next_page }}"
+          >
+            Load more projects
+          </button>
+        </div>
+      {% else %}
+        <div class="load-more" data-work-more-wrap hidden>
+          <button
+            type="button"
+            class="btn btn--dark load-more__btn"
+            data-work-more
+            data-next-page="2"
+          >
+            Load more projects
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% include "partials/cta_band.html" %}
+</div>
+{% endblock %}
