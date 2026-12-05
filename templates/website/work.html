@@ -10,16 +10,15 @@
 {% block body_class %}page-work{% endblock %}
 
 {% block extra_head %}
+<style>
+  /* Critical: show skeleton before first paint if main CSS is cached mid-parse */
+  html.has-skeleton [data-page-skeleton]{display:block}
+  html.has-skeleton [data-page-content]{position:absolute;width:100%;opacity:0;pointer-events:none}
+</style>
 <script>document.documentElement.classList.add("has-skeleton");</script>
 {% endblock %}
 
 {% block content %}
-{% for filter in work_filters %}
-  {% if filter.id != 'all' %}
-    <span id="{{ filter.id }}" class="work-hash" aria-hidden="true"></span>
-  {% endif %}
-{% endfor %}
-
 {% include "partials/skeletons/work.html" %}
 
 <div data-page-content>

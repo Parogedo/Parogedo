@@ -34,21 +34,43 @@
     }
   }
 
-  // Lightweight page skeletons → reveal real content
+  // Lightweight page skeletons → hold briefly, then swap without layout jump
   if (document.documentElement.classList.contains("has-skeleton")) {
     const reduceSkeletonMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const revealAboveFoldCards = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      document
+        .querySelectorAll("[data-page-content] [data-reveal]")
+        .forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh + 48 && rect.bottom > -48) {
+            el.classList.add("is-visible");
+          }
+        });
+    };
     const revealPage = () => {
-      document.documentElement.classList.add("is-page-ready");
-      document.documentElement.classList.remove("has-skeleton");
+      revealAboveFoldCards();
+      window.requestAnimationFrame(() => {
+        document.documentElement.classList.add("is-page-ready");
+        document.documentElement.classList.remove("has-skeleton");
+      });
     };
     if (reduceSkeletonMotion) {
       revealPage();
     } else {
-      window.requestAnimationFrame(() => {
-        window.setTimeout(revealPage, 160);
-      });
+      const started = performance.now();
+      const minHoldMs = 340;
+      const finish = () => {
+        const wait = Math.max(0, minHoldMs - (performance.now() - started));
+        window.setTimeout(revealPage, wait);
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", finish, { once: true });
+      } else {
+        finish();
+      }
     }
   }
 
@@ -522,10 +544,6 @@
     sync();
   }
 
-  // Soft pulse on the live terminal caret line
-  const caretLine = document.querySelector("[data-terminal-caret]");
-  caretLine?.classList.add("terminal-live-line");
-
   // Studio section: scroll-scrub cards + explore CTA (DGICOLLEKTIVE pattern)
   const studioCards = [...document.querySelectorAll("[data-studio-card]")];
   const studioExplore = document.querySelector("[data-studio-explore]");
@@ -686,15 +704,20 @@
       });
     };
 
-    const setActiveFilter = (filter) => {
+    const scrollWorkFilterChip = (button) => {
+      if (!button || !workFilters) return;
+      const target =
+        button.offsetLeft - (workFilters.clientWidth - button.offsetWidth) / 2;
+      workFilters.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+    };
+
+    const setActiveFilter = (filter, { scrollChip = true } = {}) => {
       activeCategory = validWorkFilters.has(filter) ? filter : "all";
       workFilterButtons.forEach((button) => {
         const active = button.getAttribute("data-work-filter") === activeCategory;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
-        if (active) {
-          button.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-        }
+        if (active && scrollChip) scrollWorkFilterChip(button);
       });
       workBoard.setAttribute("data-active-category", activeCategory);
     };
@@ -741,8 +764,8 @@
       }
     };
 
-    const applyWorkFilter = (filter, { updateHash = true } = {}) => {
-      setActiveFilter(filter);
+    const applyWorkFilter = (filter, { updateHash = true, scrollChip = true } = {}) => {
+      setActiveFilter(filter, { scrollChip });
       if (updateHash) {
         const nextHash = activeCategory === "all" ? "" : `#${activeCategory}`;
         if (nextHash !== window.location.hash) {
@@ -764,16 +787,24 @@
 
     const hashFilter = window.location.hash.replace(/^#/, "");
     if (validWorkFilters.has(hashFilter) && hashFilter !== activeCategory) {
-      applyWorkFilter(hashFilter, { updateHash: false });
+      // Keep the page at the top; hash is only used for filter state.
+      applyWorkFilter(hashFilter, { updateHash: false, scrollChip: false });
     } else {
-      setActiveFilter(activeCategory);
+      setActiveFilter(activeCategory, { scrollChip: false });
       syncEmpty(workBoard.getAttribute("data-total-count") || 0);
       revealNewCards();
+    }
+    if (hashFilter) {
+      window.scrollTo(0, 0);
     }
 
     window.addEventListener("hashchange", () => {
       const next = window.location.hash.replace(/^#/, "");
-      applyWorkFilter(validWorkFilters.has(next) ? next : "all", { updateHash: false });
+      applyWorkFilter(validWorkFilters.has(next) ? next : "all", {
+        updateHash: false,
+        scrollChip: false,
+      });
+      window.scrollTo(0, 0);
     });
   }
 
@@ -817,15 +848,22 @@
       );
     };
 
-    const setActiveFilter = (id) => {
+    const journalFiltersEl = journalRoot.querySelector("[data-journal-filter]")?.parentElement;
+
+    const scrollJournalFilterChip = (button) => {
+      if (!button || !journalFiltersEl) return;
+      const target =
+        button.offsetLeft - (journalFiltersEl.clientWidth - button.offsetWidth) / 2;
+      journalFiltersEl.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+    };
+
+    const setActiveFilter = (id, { scrollChip = true } = {}) => {
       filterId = id || "all";
       filters.forEach((btn) => {
         const active = btn.getAttribute("data-journal-filter") === filterId;
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        if (active) {
-          btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-        }
+        if (active && scrollChip) scrollJournalFilterChip(btn);
       });
       journalRoot.setAttribute("data-active-category", filterId);
     };
@@ -896,7 +934,7 @@
       wideMq.addListener(updateCardRhythm);
     }
 
-    setActiveFilter(filterId);
+    setActiveFilter(filterId, { scrollChip: false });
     syncEmpty(journalRoot.getAttribute("data-total-count") || 0);
     updateCardRhythm();
   }

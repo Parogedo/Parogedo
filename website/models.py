@@ -142,6 +142,12 @@ def project_hero_upload_to(instance, filename):
     return f'projects/{instance.slug}/{safe_name}'
 
 
+def project_gallery_upload_to(instance, filename):
+    safe_name = filename.replace(' ', '_')
+    slug = instance.project.slug if getattr(instance, 'project_id', None) else 'draft'
+    return f'projects/{slug}/gallery/{safe_name}'
+
+
 def journal_image_upload_to(instance, filename):
     safe_name = filename.replace(' ', '_')
     return f'journal/{instance.slug}/{safe_name}'
@@ -186,10 +192,21 @@ class Project(models.Model):
         CLIENT = 'client', 'Client project'
         DEMO = 'demo', 'Demo product'
 
+    class Category(models.TextChoices):
+        WEB = 'web', 'Websites'
+        APPS = 'apps', 'Apps'
+        SOFTWARE = 'software', 'Software'
+        AUTOMATION = 'automation', 'Automation'
+
     slug = models.SlugField(max_length=160, unique=True)
     title = models.CharField(max_length=200)
     category = models.CharField(max_length=80)
-    category_id = models.CharField(max_length=40, db_index=True)
+    category_id = models.CharField(
+        max_length=40,
+        db_index=True,
+        choices=Category.choices,
+        default=Category.WEB,
+    )
     problem = models.TextField()
     outcome = models.TextField()
     card_color = models.CharField(max_length=20, blank=True, default='#1e3a8a')
@@ -252,12 +269,47 @@ class Project(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['sort_order', 'title']
+        ordering = ['-is_featured', '-updated_at', 'title']
         verbose_name = 'Project'
         verbose_name_plural = 'Projects & demos'
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        # Keep the visible label in sync with the selected filter id.
+        label = dict(self.Category.choices).get(self.category_id)
+        if label:
+            self.category = label
+        super().save(*args, **kwargs)
+
+
+class ProjectGalleryImage(models.Model):
+    project = models.ForeignKey(
+        Project,
+        on_delete=models.CASCADE,
+        related_name='gallery_images',
+    )
+    image = models.ImageField(
+        upload_to=project_gallery_upload_to,
+        blank=True,
+        null=True,
+    )
+    image_path = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text='Optional static path fallback, e.g. img/work/project/frame.jpg',
+    )
+    caption = models.CharField(max_length=240, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+        verbose_name = 'Gallery image'
+        verbose_name_plural = 'Gallery images'
+
+    def __str__(self):
+        return self.caption or f'Gallery image #{self.pk or "new"}'
 
 
 class JournalCategory(models.Model):
@@ -292,13 +344,17 @@ class JournalPost(models.Model):
         blank=True,
         related_name='posts',
     )
+    is_featured = models.BooleanField(
+        default=False,
+        help_text='Featured posts appear first within each journal category.',
+    )
     sort_order = models.PositiveIntegerField(default=0)
     is_published = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['-published_at', 'sort_order', 'title']
+        ordering = ['-is_featured', '-published_at', 'title']
         verbose_name = 'Journal article'
         verbose_name_plural = 'Journal articles'
 

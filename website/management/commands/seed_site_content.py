@@ -17,6 +17,7 @@ from website.models import (
     JournalCategory,
     JournalPost,
     Project,
+    ProjectGalleryImage,
     ServiceVertical,
     SitePageContent,
     Testimonial,
@@ -194,12 +195,17 @@ class Command(BaseCommand):
             if gallery is None:
                 gallery = []
 
-            Project.objects.update_or_create(
+            category_id = study.get('category_id') or Project.Category.WEB
+            if category_id not in Project.Category.values:
+                category_id = Project.Category.WEB
+
+            project, _created = Project.objects.update_or_create(
                 slug=slug,
                 defaults={
                     'title': study['title'],
-                    'category': study.get('category') or '',
-                    'category_id': study.get('category_id') or '',
+                    'category': study.get('category')
+                    or dict(Project.Category.choices).get(category_id, ''),
+                    'category_id': category_id,
                     'problem': study.get('problem') or '',
                     'outcome': study.get('outcome') or '',
                     'card_color': study.get('card_color') or '#1e3a8a',
@@ -236,6 +242,26 @@ class Command(BaseCommand):
                     'external_label': study.get('external_label') or '',
                 },
             )
+
+            # Prefer structured gallery rows over legacy JSON for admin UX.
+            if gallery and not project.gallery_images.exists():
+                for order, item in enumerate(gallery):
+                    if not isinstance(item, dict):
+                        continue
+                    image_path = (item.get('image') or '').strip()
+                    if not image_path:
+                        continue
+                    ProjectGalleryImage.objects.create(
+                        project=project,
+                        image_path=image_path,
+                        caption=(
+                            item.get('caption')
+                            or item.get('detail')
+                            or item.get('label')
+                            or ''
+                        ),
+                        sort_order=order,
+                    )
             count += 1
         return count
 
@@ -275,6 +301,7 @@ class Command(BaseCommand):
                     'excerpt': post.get('excerpt') or '',
                     'body': post.get('body') or '',
                     'card_color': post.get('card_color') or '',
+                    'is_featured': bool(post.get('featured')) or index == 0,
                     'sort_order': index,
                     'is_published': True,
                 },

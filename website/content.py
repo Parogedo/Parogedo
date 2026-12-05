@@ -1,19 +1,5 @@
 """Static content for the marketing site (v1)."""
 
-from pathlib import Path
-
-import markdown
-
-_STATIC_ROOT = Path(__file__).resolve().parent.parent / 'static'
-
-
-def _static_media(path):
-    """Return path under static/ only when the file exists; else None (black placeholder)."""
-    if not path:
-        return None
-    return path if (_STATIC_ROOT / path).is_file() else None
-
-
 # Homepage client / partner logos for the logo carousel.
 CLIENT_LOGOS = [
     {
@@ -82,6 +68,7 @@ WORK_FILTERS = [
     {'id': 'web', 'label': 'Websites'},
     {'id': 'apps', 'label': 'Apps'},
     {'id': 'software', 'label': 'Software'},
+    {'id': 'automation', 'label': 'Automation'},
     {'id': 'venture', 'label': 'Venture'},
 ]
 
@@ -884,113 +871,6 @@ _FEATURED_SLUGS = [
 ]
 
 
-def get_case_study(slug: str):
-    for study in CASE_STUDIES:
-        if study['slug'] == slug:
-            resolved = dict(study)
-            resolved['hero_video'] = _static_media(resolved.get('hero_video'))
-            resolved['hero_image'] = _static_media(
-                resolved.get('hero_image') or resolved.get('image')
-            )
-
-            raw_gallery = resolved.get('gallery')
-            if raw_gallery is None:
-                raw_gallery = [
-                    {
-                        'image': item.get('image'),
-                        'caption': item.get('caption')
-                        or item.get('detail')
-                        or item.get('label')
-                        or '',
-                    }
-                    for item in (resolved.get('showcase') or [])
-                ]
-
-            resolved['gallery'] = [
-                {
-                    'image': _static_media(item.get('image')),
-                    'caption': (
-                        item.get('caption')
-                        or item.get('detail')
-                        or item.get('label')
-                        or ''
-                    ),
-                }
-                for item in raw_gallery
-            ]
-            # Drop empty gallery frames so the detail page stays clean.
-            resolved['gallery'] = [
-                item for item in resolved['gallery'] if item.get('image')
-            ]
-
-            kind = (resolved.get('kind') or resolved.get('project_kind') or 'client')
-            kind = str(kind).strip().lower()
-            if kind not in {'client', 'demo'}:
-                kind = 'client'
-            resolved['kind'] = kind
-            resolved['is_demo'] = kind == 'demo'
-
-            external_url = (
-                resolved.get('demo_url')
-                or resolved.get('live_url')
-                or resolved.get('external_url')
-                or ''
-            )
-            external_url = str(external_url).strip()
-            resolved['external_url'] = external_url or None
-            if resolved['external_url']:
-                resolved['external_label'] = (
-                    resolved.get('external_label')
-                    or ('Explore demo' if resolved['is_demo'] else 'View live site')
-                )
-            else:
-                resolved.pop('external_label', None)
-
-            # Demo products never carry client partnership claims.
-            if resolved['is_demo']:
-                resolved.pop('partnership', None)
-            else:
-                partnership = resolved.get('partnership')
-                if partnership:
-                    partner = dict(partnership)
-                    partner_name = str(partner.get('name') or '').strip()
-                    partner_url = str(partner.get('url') or partner.get('link') or '').strip()
-                    if partner_name:
-                        resolved['partnership'] = {
-                            'name': partner_name,
-                            'url': partner_url or None,
-                        }
-                    else:
-                        resolved.pop('partnership', None)
-                else:
-                    resolved.pop('partnership', None)
-
-            return resolved
-    return None
-
-
-def get_related_case_studies(slug, limit=3):
-    """Up to `limit` other projects, preferring the same category."""
-    current = get_case_study(slug)
-    if current is None:
-        return []
-
-    others = [
-        study
-        for study in (get_case_study(item['slug']) for item in CASE_STUDIES)
-        if study and study['slug'] != slug
-    ]
-    same = [s for s in others if s.get('category_id') == current.get('category_id')]
-    rest = [s for s in others if s.get('category_id') != current.get('category_id')]
-    return (same + rest)[:limit]
-
-
-FEATURED_WORK = [
-    study
-    for slug in _FEATURED_SLUGS
-    if (study := get_case_study(slug)) is not None
-]
-
 LIFECYCLE_STEPS = [
     {
         'number': '01',
@@ -1075,80 +955,6 @@ TESTIMONIALS = [
     },
 ]
 
-INDUSTRIES = [
-    {
-        'id': 'restaurants',
-        'label': 'Restaurants & Hospitality',
-        'applications': [
-            {
-                'title': 'Ordering & table coordination',
-                'detail': 'Menu-driven order capture with kitchen routing and payment confirmation.',
-            },
-            {
-                'title': 'Reservation calendars',
-                'detail': 'Booking windows, guest notifications, and no-show tracking.',
-            },
-            {
-                'title': 'Supplier & stock control',
-                'detail': 'Ingredient usage linked to sales so stockouts are visible early.',
-            },
-        ],
-    },
-    {
-        'id': 'retail',
-        'label': 'Retail & Wholesale',
-        'applications': [
-            {
-                'title': 'Inventory registers',
-                'detail': 'Stock-in / stock-out with role-based clerks and searchable history.',
-            },
-            {
-                'title': 'Sales & invoicing',
-                'detail': 'Customer records, branded invoices, and M-Pesa reconciliation logs.',
-            },
-            {
-                'title': 'Multi-branch reporting',
-                'detail': 'Branch-filtered data with consolidated headquarters views.',
-            },
-        ],
-    },
-    {
-        'id': 'schools',
-        'label': 'Schools & Academies',
-        'applications': [
-            {
-                'title': 'Admissions pipelines',
-                'detail': 'Inquiry intake, qualification routing, and follow-up reminders.',
-            },
-            {
-                'title': 'Parent portals',
-                'detail': 'Fee status, notices, and document access without spreadsheet chasing.',
-            },
-            {
-                'title': 'Knowledge assistants',
-                'detail': 'FAQ bots trained on school policies for after-hours responses.',
-            },
-        ],
-    },
-    {
-        'id': 'professional',
-        'label': 'Professional Services',
-        'applications': [
-            {
-                'title': 'Client intake systems',
-                'detail': 'Structured briefs that replace vague email threads.',
-            },
-            {
-                'title': 'Project trackers',
-                'detail': 'Milestone status, deliverable logs, and internal approvals.',
-            },
-            {
-                'title': 'Quote & proposal automation',
-                'detail': 'Generate consistent proposals from scoped templates and rate cards.',
-            },
-        ],
-    },
-]
 
 # —— Service vertical pages —— #
 
@@ -1799,11 +1605,6 @@ JOURNAL_FILTERS = [
     {'id': 'news', 'label': 'News'},
 ]
 
-JOURNAL_CATEGORY_LABELS = {
-    item['id']: item['label']
-    for item in JOURNAL_FILTERS
-    if item['id'] != 'all'
-}
 
 # Author posts here. categories = filter ids only.
 # body = Markdown (headings, lists, bold, links).
@@ -2309,78 +2110,3 @@ If your best people spend their best hours rebuilding the same pivot, that is no
 """,
     },
 ]
-
-
-def _resolve_journal_image(image_path):
-    """Return image path only when the file exists under static/; else None (black UI)."""
-    return _static_media(image_path)
-
-
-def _render_journal_body(body):
-    """Render Markdown body to HTML for the detail page."""
-    text = body if isinstance(body, str) else '\n\n'.join(body)
-    return markdown.markdown(
-        text.strip(),
-        extensions=['sane_lists', 'smarty', 'nl2br'],
-        output_format='html5',
-    )
-
-
-_JOURNAL_CARD_COLORS = (
-    '#1e3a8a',
-    '#1e40af',
-    '#2563eb',
-    '#3b82f6',
-    '#1d4ed8',
-    '#172554',
-)
-
-
-def _normalize_journal_post(post):
-    """Resolve category ids to labels; render Markdown; drop missing images."""
-    categories = []
-    for cat_id in post['categories']:
-        label = JOURNAL_CATEGORY_LABELS.get(cat_id)
-        if not label:
-            raise ValueError(f"Unknown journal category id: {cat_id!r} (post {post['slug']!r})")
-        categories.append({'id': cat_id, 'label': label})
-
-    slug = post.get('slug') or ''
-    card_color = post.get('card_color') or _JOURNAL_CARD_COLORS[
-        sum(ord(ch) for ch in slug) % len(_JOURNAL_CARD_COLORS)
-    ]
-
-    return {
-        **post,
-        'image': _resolve_journal_image(post.get('image')),
-        'card_color': card_color,
-        'categories': categories,
-        'body_html': _render_journal_body(post['body']),
-    }
-
-
-JOURNAL_POSTS = [_normalize_journal_post(post) for post in _JOURNAL_POSTS]
-
-
-def get_journal_post(slug):
-    for post in JOURNAL_POSTS:
-        if post['slug'] == slug:
-            return post
-    return None
-
-
-def get_related_journal_posts(slug, limit=3):
-    """Up to `limit` other posts, preferring shared categories."""
-    current = get_journal_post(slug)
-    if current is None:
-        return []
-
-    current_cats = {cat['id'] for cat in current.get('categories') or []}
-    others = [post for post in JOURNAL_POSTS if post['slug'] != slug]
-
-    def score(post):
-        cats = {cat['id'] for cat in post.get('categories') or []}
-        return (len(current_cats & cats), post.get('date') or '')
-
-    others.sort(key=score, reverse=True)
-    return others[:limit]

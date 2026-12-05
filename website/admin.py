@@ -1,16 +1,15 @@
 from django import forms
 from django.contrib import admin, messages
+from django.db.models import Count
 from django.utils.html import format_html
 
 from .models import (
     Client,
     FaqItem,
-    JournalCategory,
     JournalPost,
     Project,
+    ProjectGalleryImage,
     ProjectInquiry,
-    ServiceVertical,
-    SitePageContent,
     Testimonial,
     VentureApplication,
 )
@@ -24,14 +23,84 @@ def _optional(text):
     return f'{text} (optional)'
 
 
+class NewlineListField(forms.CharField):
+    """One item per line ↔ JSON list of strings."""
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault('required', False)
+        kwargs.setdefault(
+            'widget',
+            forms.Textarea(attrs={'rows': 4, 'style': 'font-family: ui-monospace, monospace'}),
+        )
+        super().__init__(*args, **kwargs)
+
+    def prepare_value(self, value):
+        if isinstance(value, list):
+            return '\n'.join(str(item).strip() for item in value if str(item).strip())
+        return value or ''
+
+    def to_python(self, value):
+        value = super().to_python(value)
+        if not value:
+            return []
+        return [line.strip() for line in value.splitlines() if line.strip()]
+
+
+class PairLinesField(forms.CharField):
+    """`Left | Right` per line ↔ list of {left_key, right_key} dicts."""
+
+    def __init__(self, *args, left_key='title', right_key='body', **kwargs):
+        self.left_key = left_key
+        self.right_key = right_key
+        kwargs.setdefault('required', False)
+        kwargs.setdefault(
+            'widget',
+            forms.Textarea(attrs={'rows': 5, 'style': 'font-family: ui-monospace, monospace'}),
+        )
+        super().__init__(*args, **kwargs)
+
+    def prepare_value(self, value):
+        if isinstance(value, list):
+            lines = []
+            for item in value:
+                if not isinstance(item, dict):
+                    continue
+                left = str(item.get(self.left_key) or '').strip()
+                right = str(item.get(self.right_key) or '').strip()
+                if left or right:
+                    lines.append(f'{left} | {right}' if right else left)
+            return '\n'.join(lines)
+        return value or ''
+
+    def to_python(self, value):
+        value = super().to_python(value)
+        if not value:
+            return []
+        items = []
+        for line in value.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if '|' in line:
+                left, right = line.split('|', 1)
+            else:
+                left, right = line, ''
+            items.append(
+                {
+                    self.left_key: left.strip(),
+                    self.right_key: right.strip(),
+                }
+            )
+        return items
+
+
 class ClientAdminForm(forms.ModelForm):
     class Meta:
         model = Client
-        fields = '__all__'
+        exclude = ('logo_path',)
         labels = {
             'name': 'Client / partner name',
             'website_url': 'Website URL',
-            'logo_path': 'Static logo path',
             'is_published': 'Published on site',
             'sort_order': 'Display order',
         }
@@ -39,9 +108,6 @@ class ClientAdminForm(forms.ModelForm):
             'name': 'Shown in the logo strip and anywhere this partner is credited.',
             'slug': 'URL-safe id. Auto-filled from the name.',
             'logo': _optional('Upload a logo image. Prefer SVG/PNG with a transparent background.'),
-            'logo_path': _optional(
-                'Fallback if no upload: path under static/, e.g. img/clients/acme.png'
-            ),
             'website_url': _optional('External site, e.g. https://client.co.ke'),
             'sort_order': 'Lower numbers appear first.',
             'is_published': 'Unpublished clients stay in admin but are hidden on the site.',
@@ -49,9 +115,6 @@ class ClientAdminForm(forms.ModelForm):
         widgets = {
             'website_url': forms.URLInput(
                 attrs={'placeholder': 'https://example.com'}
-            ),
-            'logo_path': forms.TextInput(
-                attrs={'placeholder': 'img/clients/example.png'}
             ),
         }
 
@@ -77,8 +140,8 @@ class ClientAdmin(admin.ModelAdmin):
         (
             'Logo',
             {
-                'fields': ('logo', 'logo_path'),
-                'description': 'Upload a logo, or point to an existing static file. Logo is optional.',
+                'fields': ('logo',),
+                'description': 'Upload a logo image. Prefer SVG/PNG with a transparent background.',
             },
         ),
         (
@@ -89,17 +152,54 @@ class ClientAdmin(admin.ModelAdmin):
 
 
 class ProjectAdminForm(forms.ModelForm):
+    stack = NewlineListField(
+        label='Tech stack',
+        help_text=_optional('One technology per line, e.g. Django'),
+    )
+    services_delivered = NewlineListField(
+        label='Services delivered',
+        help_text=_optional('One service chip per line'),
+    )
+    challenge_points = NewlineListField(
+        label='Challenge bullet points',
+        help_text=_optional('One bullet per line'),
+    )
+    approach_points = NewlineListField(
+        label='Approach bullet points',
+        help_text=_optional('One bullet per line'),
+    )
+    deliverables = NewlineListField(
+        label='Deliverables',
+        help_text=_optional('One shipped item per line'),
+    )
+    impact = NewlineListField(
+        label='Impact',
+        help_text=_optional('One outcome bullet per line'),
+    )
+    phases = PairLinesField(
+        left_key='title',
+        right_key='body',
+        label='Phases',
+        help_text=_optional('One phase per line as Title | Body'),
+    )
+    showcase = PairLinesField(
+        left_key='label',
+        right_key='detail',
+        label='Text showcase (no images)',
+        help_text=_optional(
+            'Optional text frames when there are no gallery images. One per line as Label | Detail'
+        ),
+    )
+
     class Meta:
         model = Project
-        fields = '__all__'
+        exclude = ('gallery', 'category', 'sort_order')
         labels = {
             'kind': 'Project type',
-            'category': 'Category label',
-            'category_id': 'Category filter id',
+            'category_id': 'Category',
             'is_venture': 'Venture partnership',
             'is_featured': 'Featured on homepage',
             'featured_order': 'Featured order',
-            'sort_order': 'Display order',
             'is_published': 'Published on site',
             'hero_image_path': 'Static hero image path',
             'hero_video_path': 'Static hero video path',
@@ -110,22 +210,23 @@ class ProjectAdminForm(forms.ModelForm):
             'live_url': 'Live site URL',
             'external_label': 'Link button label',
             'delivery_sla': 'Timeline',
-            'services_delivered': 'Services delivered',
-            'challenge_points': 'Challenge bullet points',
             'architecture': 'Approach',
-            'approach_points': 'Approach bullet points',
         }
         help_texts = {
             'kind': (
                 'Client = commissioned work. Demo = Parogedo-built product sample '
                 '(no fake client story).'
             ),
-            'category': 'Visible label, e.g. Websites, App Development, Business Software.',
-            'category_id': 'Filter id used on /work/: web, apps, software, automation.',
+            'category_id': (
+                'Used by the Work page filters. Pick one so filtering stays consistent.'
+            ),
             'problem': 'Short problem statement shown on cards when needed.',
             'outcome': 'One-sentence result / summary for cards and detail hero.',
             'card_color': 'Fallback cover colour when no hero image, e.g. #0f172a.',
-            'is_venture': 'Tick if this was built under a venture / equity partnership.',
+            'is_venture': (
+                'Tick for venture / equity partnerships. Also makes the project appear '
+                'under the Venture filter.'
+            ),
             'is_featured': 'Include in homepage “Work we shipped” and featured lists.',
             'featured_order': 'Lower numbers appear first among featured projects.',
             'hero_image': _optional('Upload a cover image for cards and the detail page.'),
@@ -155,27 +256,11 @@ class ProjectAdminForm(forms.ModelForm):
             'external_label': _optional(
                 'Button text override. Defaults to “Explore demo” or “View live site”.'
             ),
-            'stack': _optional('JSON list of tech names, e.g. ["Django", "HTMX"].'),
-            'services_delivered': _optional('JSON list of service tags shown as chips.'),
-            'challenge_points': _optional('JSON list of short bullet strings.'),
-            'approach_points': _optional('JSON list of short bullet strings.'),
-            'phases': _optional(
-                'JSON list of objects: [{"title": "Week 1", "body": "…"}].'
-            ),
-            'deliverables': _optional('JSON list of shipped items (strings).'),
-            'impact': _optional('JSON list of outcome bullets (strings).'),
-            'gallery': _optional(
-                'JSON list of {"image": "img/work/…", "caption": "…"}. Missing files are skipped.'
-            ),
-            'showcase': _optional(
-                'JSON list of {"label": "…", "detail": "…"}. Used when gallery images are absent.'
-            ),
             'is_published': 'Unpublished projects stay in admin but are hidden on the site.',
         }
         widgets = {
             'card_color': forms.TextInput(attrs={'placeholder': '#0f172a'}),
-            'category': forms.TextInput(attrs={'placeholder': 'App Development'}),
-            'category_id': forms.TextInput(attrs={'placeholder': 'apps'}),
+            'category_id': forms.Select(),
             'demo_url': forms.URLInput(
                 attrs={'placeholder': 'https://demo.parogedo.com/jobcard'}
             ),
@@ -217,25 +302,46 @@ class ProjectAdminForm(forms.ModelForm):
                 'partnership_url',
                 'Add a partner name (or select a client) before setting a partner link.',
             )
-        if kind == Project.Kind.CLIENT and demo_url and not live_url:
-            # Soft guidance via non-field message is awkward in clean; keep both allowed.
-            pass
         if kind == Project.Kind.DEMO and live_url and not demo_url:
             cleaned['demo_url'] = live_url
         return cleaned
 
 
+class ProjectGalleryImageInline(admin.TabularInline):
+    model = ProjectGalleryImage
+    extra = 1
+    fields = ('preview', 'image', 'image_path', 'caption', 'sort_order')
+    readonly_fields = ('preview',)
+    ordering = ('sort_order', 'id')
+
+    @admin.display(description='Preview')
+    def preview(self, obj):
+        url = ''
+        if obj.image:
+            url = obj.image.url
+        elif obj.image_path:
+            url = f'/static/{obj.image_path.lstrip("/")}'
+        if not url:
+            return '—'
+        return format_html(
+            '<img src="{}" alt="" style="max-width:96px;max-height:64px;object-fit:cover;'
+            'border-radius:4px;background:#111;" />',
+            url,
+        )
+
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     form = ProjectAdminForm
+    inlines = (ProjectGalleryImageInline,)
     list_display = (
         'title',
         'kind_badge',
-        'category',
+        'category_id',
         'is_venture',
         'is_featured',
         'link_status',
-        'sort_order',
+        'gallery_count',
         'is_published',
     )
     list_filter = (
@@ -255,13 +361,12 @@ class ProjectAdmin(admin.ModelAdmin):
     )
     list_editable = (
         'is_featured',
-        'sort_order',
         'is_published',
     )
     prepopulated_fields = {'slug': ('title',)}
     autocomplete_fields = ('client',)
     readonly_fields = ('created_at', 'updated_at')
-    ordering = ('sort_order', 'title')
+    ordering = ('-is_featured', '-updated_at', 'title')
     list_per_page = 25
     save_on_top = True
     actions = ('publish_selected', 'unpublish_selected', 'mark_as_demo', 'mark_as_client')
@@ -272,13 +377,12 @@ class ProjectAdmin(admin.ModelAdmin):
             {
                 'description': (
                     'Choose Client for commissioned work or Demo for Parogedo product samples. '
-                    'Required fields are marked in bold.'
+                    'Pick a category from the list so Work filters stay predictable.'
                 ),
                 'fields': (
                     'title',
                     'slug',
                     'kind',
-                    'category',
                     'category_id',
                     'problem',
                     'outcome',
@@ -317,14 +421,14 @@ class ProjectAdmin(admin.ModelAdmin):
                     'is_venture',
                     'is_featured',
                     'featured_order',
-                    'sort_order',
                     'is_published',
                 ),
             },
         ),
         (
-            'Media',
+            'Cover media',
             {
+                'description': 'Upload a cover image/video, or point at an existing static file.',
                 'fields': (
                     'hero_image',
                     'hero_image_path',
@@ -349,6 +453,10 @@ class ProjectAdmin(admin.ModelAdmin):
             'Case study narrative',
             {
                 'classes': ('collapse',),
+                'description': (
+                    'Use one item per line for lists. Gallery images are managed in the '
+                    'Gallery images section below — upload each frame instead of pasting JSON.'
+                ),
                 'fields': (
                     'challenge',
                     'challenge_points',
@@ -357,7 +465,6 @@ class ProjectAdmin(admin.ModelAdmin):
                     'phases',
                     'deliverables',
                     'impact',
-                    'gallery',
                     'showcase',
                 ),
             },
@@ -371,6 +478,14 @@ class ProjectAdmin(admin.ModelAdmin):
             },
         ),
     )
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.annotate(_gallery_count=Count('gallery_images'))
+
+    @admin.display(description='Gallery', ordering='_gallery_count')
+    def gallery_count(self, obj):
+        return getattr(obj, '_gallery_count', obj.gallery_images.count())
 
     @admin.display(description='Type', ordering='kind')
     def kind_badge(self, obj):
@@ -420,46 +535,16 @@ class ProjectAdmin(admin.ModelAdmin):
             messages.SUCCESS,
         )
 
-class JournalCategoryAdminForm(forms.ModelForm):
-    class Meta:
-        model = JournalCategory
-        fields = '__all__'
-        labels = {
-            'label': 'Category name',
-            'slug': 'Filter id',
-            'is_published': 'Published on site',
-            'sort_order': 'Display order',
-        }
-        help_texts = {
-            'label': 'Shown on journal cards and filters, e.g. Business.',
-            'slug': 'Filter id used in URLs/filters, e.g. business.',
-            'sort_order': 'Lower numbers appear first.',
-        }
-        widgets = {
-            'label': forms.TextInput(attrs={'placeholder': 'Business'}),
-            'slug': forms.TextInput(attrs={'placeholder': 'business'}),
-        }
-
-
-@admin.register(JournalCategory)
-class JournalCategoryAdmin(admin.ModelAdmin):
-    form = JournalCategoryAdminForm
-    list_display = ('label', 'slug', 'sort_order', 'is_published')
-    list_editable = ('sort_order', 'is_published')
-    search_fields = ('label', 'slug')
-    prepopulated_fields = {'slug': ('label',)}
-
-
 class JournalPostAdminForm(forms.ModelForm):
     class Meta:
         model = JournalPost
-        fields = '__all__'
+        exclude = ('sort_order',)
         labels = {
             'published_at': 'Publish date',
             'image_path': 'Static image path',
             'body': 'Article body (Markdown)',
+            'is_featured': 'Featured',
             'is_published': 'Published on site',
-            'sort_order': 'Display order',
         }
         help_texts = {
             'excerpt': 'Short summary for cards and meta description.',
@@ -473,6 +558,9 @@ class JournalPostAdminForm(forms.ModelForm):
             ),
             'card_color': _optional('Fallback colour when no image, e.g. #1e3a8a.'),
             'categories': _optional('Pick one or more journal filters.'),
+            'is_featured': (
+                'Featured articles appear first within each category, then by newest date.'
+            ),
             'is_published': 'Unpublished posts stay in admin but are hidden on the site.',
         }
         widgets = {
@@ -494,16 +582,17 @@ class JournalPostAdmin(admin.ModelAdmin):
     list_display = (
         'title',
         'published_at',
-        'sort_order',
+        'is_featured',
         'is_published',
         'updated_at',
     )
-    list_filter = ('is_published', 'categories', 'published_at')
+    list_filter = ('is_featured', 'is_published', 'categories', 'published_at')
     search_fields = ('title', 'slug', 'excerpt', 'body')
-    list_editable = ('sort_order', 'is_published')
+    list_editable = ('is_featured', 'is_published')
     filter_horizontal = ('categories',)
     prepopulated_fields = {'slug': ('title',)}
     readonly_fields = ('created_at', 'updated_at')
+    ordering = ('-is_featured', '-published_at', 'title')
     date_hierarchy = 'published_at'
     save_on_top = True
     fieldsets = (
@@ -526,7 +615,14 @@ class JournalPostAdmin(admin.ModelAdmin):
         ),
         (
             'Publishing',
-            {'fields': ('sort_order', 'is_published', 'created_at', 'updated_at')},
+            {
+                'fields': (
+                    'is_featured',
+                    'is_published',
+                    'created_at',
+                    'updated_at',
+                ),
+            },
         ),
     )
 
@@ -579,6 +675,13 @@ class FaqItemAdmin(admin.ModelAdmin):
 
 
 class TestimonialAdminForm(forms.ModelForm):
+    metrics = PairLinesField(
+        left_key='value',
+        right_key='label',
+        label='Metrics',
+        help_text=_optional('One metric per line as Value | Label, e.g. 1 | Project launched together'),
+    )
+
     class Meta:
         model = Testimonial
         fields = '__all__'
@@ -600,9 +703,6 @@ class TestimonialAdminForm(forms.ModelForm):
             'avatar': _optional('Person photo. DiceBear avatar is used if empty.'),
             'avatar_path': _optional('Fallback static path under static/.'),
             'project': _optional('Links the quote to a case study card.'),
-            'metrics': _optional(
-                'JSON list like [{"value": "1", "label": "Project launched together"}].'
-            ),
         }
         widgets = {
             'quote': forms.Textarea(attrs={'rows': 4}),
@@ -644,119 +744,6 @@ class TestimonialAdmin(admin.ModelAdmin):
         (
             'Publishing',
             {'fields': ('sort_order', 'is_published', 'created_at', 'updated_at')},
-        ),
-    )
-
-
-class ServiceVerticalAdminForm(forms.ModelForm):
-    class Meta:
-        model = ServiceVertical
-        fields = '__all__'
-        labels = {
-            'title': 'Service name',
-            'url_name': 'Route name',
-            'starting_price': 'Starting price label',
-            'image_path': 'Static image path',
-            'scope_summary': 'Short scope summary',
-            'detail': 'Service page content (JSON)',
-            'is_published': 'Published on site',
-            'sort_order': 'Display order',
-        }
-        help_texts = {
-            'problem': 'Shown on homepage service cards and the services hub.',
-            'starting_price': 'e.g. KSh 25,000 — shown as “From …”.',
-            'url_name': (
-                'Must match a site route, e.g. website:service_web_digital or '
-                'website:service_app_development.'
-            ),
-            'tiers': _optional('JSON list of package names for quick reference.'),
-            'detail': (
-                'Full page payload: offerings, packages, addons, CTAs. '
-                'Edit carefully — invalid JSON will not save.'
-            ),
-            'image': _optional('Optional illustration for cards.'),
-            'image_path': _optional('Fallback static path, e.g. img/service-apps.svg.'),
-        }
-        widgets = {
-            'title': forms.TextInput(attrs={'placeholder': 'App Development'}),
-            'starting_price': forms.TextInput(attrs={'placeholder': 'KSh 180,000'}),
-            'url_name': forms.TextInput(
-                attrs={'placeholder': 'website:service_app_development'}
-            ),
-            'scope_summary': forms.TextInput(
-                attrs={'placeholder': 'MVP apps, production mobile products…'}
-            ),
-            'image_path': forms.TextInput(
-                attrs={'placeholder': 'img/service-apps.svg'}
-            ),
-            'problem': forms.Textarea(attrs={'rows': 4}),
-            'detail': forms.Textarea(attrs={'rows': 18}),
-        }
-
-
-@admin.register(ServiceVertical)
-class ServiceVerticalAdmin(admin.ModelAdmin):
-    form = ServiceVerticalAdminForm
-    list_display = (
-        'title',
-        'url_name',
-        'starting_price',
-        'sort_order',
-        'is_published',
-    )
-    list_filter = ('is_published',)
-    search_fields = ('title', 'url_name', 'problem', 'scope_summary')
-    list_editable = ('sort_order', 'is_published')
-    readonly_fields = ('created_at', 'updated_at')
-    save_on_top = True
-    fieldsets = (
-        (
-            'Service card',
-            {
-                'description': 'These power the homepage grid and /services/ hub.',
-                'fields': (
-                    'title',
-                    'problem',
-                    'starting_price',
-                    'url_name',
-                    'scope_summary',
-                    'tiers',
-                ),
-            },
-        ),
-        (
-            'Media',
-            {'fields': ('image', 'image_path')},
-        ),
-        (
-            'Detail page JSON',
-            {
-                'classes': ('collapse',),
-                'fields': ('detail',),
-            },
-        ),
-        (
-            'Publishing',
-            {'fields': ('sort_order', 'is_published', 'created_at', 'updated_at')},
-        ),
-    )
-
-
-@admin.register(SitePageContent)
-class SitePageContentAdmin(admin.ModelAdmin):
-    list_display = ('key', 'label', 'updated_at')
-    search_fields = ('key', 'label')
-    readonly_fields = ('updated_at',)
-    fieldsets = (
-        (
-            None,
-            {
-                'description': (
-                    'Shared page blobs (about, venture copy, retainers, filters). '
-                    'Prefer dedicated models above for day-to-day content.'
-                ),
-                'fields': ('key', 'label', 'data', 'updated_at'),
-            },
         ),
     )
 

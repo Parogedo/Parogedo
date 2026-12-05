@@ -10,6 +10,10 @@
 {% block body_class %}page-work page-journal{% endblock %}
 
 {% block extra_head %}
+<style>
+  html.has-skeleton [data-page-skeleton]{display:block}
+  html.has-skeleton [data-page-content]{position:absolute;width:100%;opacity:0;pointer-events:none}
+</style>
 <script>document.documentElement.classList.add("has-skeleton");</script>
 {% endblock %}
 

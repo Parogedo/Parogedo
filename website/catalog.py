@@ -144,6 +144,22 @@ def get_service_detail(url_name: str):
 
 
 def _project_gallery(project: Project):
+    # Prefer uploaded gallery rows from admin.
+    uploaded = []
+    for item in project.gallery_images.all():
+        image = _resolve_media(item.image, item.image_path)
+        if not image:
+            continue
+        uploaded.append(
+            {
+                'image': image,
+                'caption': (item.caption or '').strip(),
+            }
+        )
+    if uploaded:
+        return uploaded
+
+    # Legacy JSON gallery / showcase fallback (seed or older records).
     raw_gallery = project.gallery
     if raw_gallery is None or raw_gallery == []:
         raw_gallery = [
@@ -162,8 +178,6 @@ def _project_gallery(project: Project):
     gallery = []
     for item in raw_gallery or []:
         image_path = item.get('image') if isinstance(item, dict) else None
-        # Gallery items are path strings from seed; only include when static file exists
-        # or when the value already looks like an absolute/media URL.
         image = None
         if image_path:
             if str(image_path).startswith(('/media/', 'http://', 'https://')):
@@ -258,7 +272,12 @@ def _serialize_project(project: Project) -> dict:
 
 
 def get_projects(*, category_id=None, venture=None, featured=None):
-    qs = Project.objects.filter(is_published=True).select_related('client')
+    qs = (
+        Project.objects.filter(is_published=True)
+        .select_related('client')
+        .prefetch_related('gallery_images')
+        .order_by('-is_featured', '-updated_at', 'title')
+    )
     if category_id:
         qs = qs.filter(category_id=category_id)
     if venture is not None:
@@ -266,7 +285,7 @@ def get_projects(*, category_id=None, venture=None, featured=None):
     if featured is not None:
         qs = qs.filter(is_featured=bool(featured))
         if featured:
-            qs = qs.order_by('featured_order', 'sort_order', 'title')
+            qs = qs.order_by('featured_order', '-updated_at', 'title')
     return [_serialize_project(project) for project in qs]
 
 
@@ -274,6 +293,7 @@ def get_project(slug: str):
     project = (
         Project.objects.filter(is_published=True, slug=slug)
         .select_related('client')
+        .prefetch_related('gallery_images')
         .first()
     )
     if project is None:
@@ -321,6 +341,7 @@ def get_work_filters():
             {'id': 'web', 'label': 'Websites'},
             {'id': 'apps', 'label': 'Apps'},
             {'id': 'software', 'label': 'Software'},
+            {'id': 'automation', 'label': 'Automation'},
             {'id': 'venture', 'label': 'Venture'},
         ]
 
@@ -381,11 +402,16 @@ def _serialize_journal_post(post: JournalPost) -> dict:
         'body_html': _render_journal_body(post.body),
         'card_color': card_color,
         'categories': categories,
+        'featured': bool(post.is_featured),
     }
 
 
 def get_journal_posts(*, category_id=None):
-    qs = JournalPost.objects.filter(is_published=True).prefetch_related('categories')
+    qs = (
+        JournalPost.objects.filter(is_published=True)
+        .prefetch_related('categories')
+        .order_by('-is_featured', '-published_at', 'title')
+    )
     if category_id and category_id != 'all':
         qs = qs.filter(categories__slug=category_id).distinct()
     return [_serialize_journal_post(post) for post in qs]
@@ -412,7 +438,11 @@ def get_related_journal_posts(slug: str, limit: int = 3):
 
     def score(post):
         cats = {cat['id'] for cat in post.get('categories') or []}
-        return (len(current_cats & cats), post.get('date') or '')
+        return (
+            1 if post.get('featured') else 0,
+            len(current_cats & cats),
+            post.get('date') or '',
+        )
 
     others.sort(key=score, reverse=True)
     return others[:limit]
