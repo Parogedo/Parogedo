@@ -74,7 +74,7 @@
 </section>
 {% endif %}
 
-<section class="studio" id="selected-work">
+<section class="studio{% if not featured_work %} studio--empty{% endif %}" id="selected-work">
   <div class="shell studio__layout">
     <aside class="studio__statement">
       <div class="studio__statement-inner">
@@ -82,39 +82,49 @@
           <span>Work we</span>
           <span>shipped</span>
         </h2>
-        <a class="studio__explore" href="{% url 'website:work' %}" data-studio-explore>Explore more</a>
+        {% if featured_work %}
+          <a class="studio__explore" href="{% url 'website:work' %}" data-studio-explore>Explore more</a>
+        {% endif %}
       </div>
     </aside>
 
     <div class="studio__cards">
-      {% for project in featured_work %}
-        <article class="studio-card" data-studio-card>
-          <a
-            class="studio-card__media"
-            href="{% url 'website:work_detail' project.slug %}"
-            {% if project.card_color %}style="background: {{ project.card_color }}"{% endif %}
-            aria-label="{{ project.title }}"
-          >
-            {% if project.hero_image %}
-              <img
-                src="{% asset_url project.hero_image %}"
-                alt="{{ project.title }}"
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-              >
-            {% endif %}
-          </a>
-          <h3>{{ project.title }}</h3>
-          <p>{{ project.outcome|default:project.problem }}</p>
-          <a class="studio-card__link" href="{% url 'website:work_detail' project.slug %}">Learn more</a>
-        </article>
-      {% endfor %}
+      {% if featured_work %}
+        {% for project in featured_work %}
+          <article class="studio-card" data-studio-card>
+            <a
+              class="studio-card__media"
+              href="{% url 'website:work_detail' project.slug %}"
+              {% if project.card_color %}style="background: {{ project.card_color }}"{% endif %}
+              aria-label="{{ project.title }}"
+            >
+              {% if project.hero_image %}
+                <img
+                  src="{% asset_url project.hero_image %}"
+                  alt="{{ project.title }}"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {% endif %}
+            </a>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.outcome|default:project.problem }}</p>
+            <a class="studio-card__link" href="{% url 'website:work_detail' project.slug %}">Learn more</a>
+          </article>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state studio__empty">
+          <p class="empty-state__title">No work has been uploaded yet</p>
+          <p class="empty-state__copy">Published projects will appear here once they are added in the admin.</p>
+        </div>
+      {% endif %}
     </div>
   </div>
 </section>
 
+{% if testimonials %}
 <section class="proof" aria-labelledby="proof-heading" data-proof-carousel>
   <div class="shell proof__inner">
     <header class="proof__head">
@@ -231,6 +241,7 @@
     </div>
   </div>
 </section>
+{% endif %}
 
 <section class="venture-band" aria-labelledby="venture-band-heading">
   <div class="shell venture-band__inner">

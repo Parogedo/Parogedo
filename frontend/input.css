@@ -2093,6 +2093,18 @@
     min-width: 0;
   }
 
+  .studio__empty {
+    margin: 0;
+    max-width: 38rem;
+    margin-left: auto;
+    width: 100%;
+    align-self: center;
+  }
+
+  .studio--empty .studio__statement h2 {
+    margin-bottom: 0;
+  }
+
   .studio-card {
     display: grid;
     gap: 0;
