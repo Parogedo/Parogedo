@@ -167,11 +167,8 @@ class Client(models.Model):
     name = models.CharField(max_length=160)
     slug = models.SlugField(max_length=160, unique=True)
     logo = models.ImageField(upload_to=client_logo_upload_to, blank=True, null=True)
-    logo_path = models.CharField(
-        max_length=255,
-        blank=True,
-        help_text='Static path fallback, e.g. img/clients/logo.png',
-    )
+    # Legacy field — unused. Logos must be uploaded via `logo`.
+    logo_path = models.CharField(max_length=255, blank=True)
     website_url = models.URLField(blank=True)
     sort_order = models.PositiveIntegerField(default=0)
     is_published = models.BooleanField(default=True)

@@ -101,9 +101,17 @@ def paginate(seq, page=1, page_size=PAGE_SIZE_WORK):
 
 
 def get_clients():
+    """Homepage partner strip — uploaded logos only (no static path fallback)."""
     clients = []
     for client in Client.objects.filter(is_published=True):
-        image = _resolve_media(client.logo, client.logo_path)
+        if not client.logo:
+            continue
+        try:
+            image = client.logo.url
+        except ValueError:
+            continue
+        if not image:
+            continue
         clients.append(
             {
                 'name': client.name,

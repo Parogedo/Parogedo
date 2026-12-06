@@ -52,7 +52,8 @@
   </div>
 </section>
 
-<section class="clients" aria-label="Selected clients" data-clients-carousel>
+{% if client_logos %}
+<section class="clients" aria-label="Selected clients and partners" data-clients-carousel>
   <div class="shell clients__frame">
     <ul class="clients__source" data-clients-source hidden>
       {% for logo in client_logos %}
@@ -71,6 +72,7 @@
     ></div>
   </div>
 </section>
+{% endif %}
 
 <section class="studio" id="selected-work">
   <div class="shell studio__layout">

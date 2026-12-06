@@ -177,10 +177,12 @@
     const source = clientsRoot.querySelector("[data-clients-source]");
     const stage = clientsRoot.querySelector("[data-clients-stage]");
     const items = source
-      ? Array.from(source.querySelectorAll("[data-clients-item]")).map((item) => ({
-          name: item.getAttribute("data-name") || "",
-          src: item.getAttribute("data-src") || "",
-        }))
+      ? Array.from(source.querySelectorAll("[data-clients-item]"))
+          .map((item) => ({
+            name: item.getAttribute("data-name") || "",
+            src: (item.getAttribute("data-src") || "").trim(),
+          }))
+          .filter((item) => item.src)
       : [];
     const reduceClientsMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"

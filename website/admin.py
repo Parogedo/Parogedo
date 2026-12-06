@@ -107,7 +107,7 @@ class ClientAdminForm(forms.ModelForm):
         help_texts = {
             'name': 'Shown in the logo strip and anywhere this partner is credited.',
             'slug': 'URL-safe id. Auto-filled from the name.',
-            'logo': _optional('Upload a logo image. Prefer SVG/PNG with a transparent background.'),
+            'logo': 'Required for the homepage strip. Upload SVG/PNG with a transparent background.',
             'website_url': _optional('External site, e.g. https://client.co.ke'),
             'sort_order': 'Lower numbers appear first.',
             'is_published': 'Unpublished clients stay in admin but are hidden on the site.',
@@ -117,6 +117,17 @@ class ClientAdminForm(forms.ModelForm):
                 attrs={'placeholder': 'https://example.com'}
             ),
         }
+
+    def clean(self):
+        cleaned = super().clean()
+        logo = cleaned.get('logo')
+        has_existing = bool(self.instance.pk and self.instance.logo)
+        if cleaned.get('is_published') and not logo and not has_existing:
+            self.add_error(
+                'logo',
+                'Upload a logo before publishing. Static logo paths are not used.',
+            )
+        return cleaned
 
 
 @admin.register(Client)
@@ -141,7 +152,10 @@ class ClientAdmin(admin.ModelAdmin):
             'Logo',
             {
                 'fields': ('logo',),
-                'description': 'Upload a logo image. Prefer SVG/PNG with a transparent background.',
+                'description': (
+                    'Upload the logo used on the homepage partner strip. '
+                    'Static file paths are not supported — media upload only.'
+                ),
             },
         ),
         (

@@ -46,7 +46,7 @@ else:
 PY
 fi
 
-# Optional: seed CMS content once (set SEED_ON_START=1).
+# Optional: seed FAQs only (set SEED_ON_START=1). Never seeds projects/journal/partners.
 if [ "${SEED_ON_START:-0}" = "1" ]; then
   python manage.py seed_site_content
 fi
