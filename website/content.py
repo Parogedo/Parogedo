@@ -1542,7 +1542,23 @@ ABOUT = {
                 'You talk to the same person who scopes the work and ships it. '
                 'No account manager in the middle, and no quiet handoff halfway through the build.'
             ),
-            'socials': [],
+            'socials': [
+                {
+                    'network': 'instagram',
+                    'label': 'Instagram',
+                    'url': 'https://www.instagram.com/simplymatata/',
+                },
+                {
+                    'network': 'tiktok',
+                    'label': 'TikTok',
+                    'url': 'https://www.tiktok.com/@simplymatata',
+                },
+                {
+                    'network': 'linkedin',
+                    'label': 'LinkedIn',
+                    'url': 'https://www.linkedin.com/in/jamesmule/',
+                },
+            ],
         },
     ],
 }
