@@ -1354,8 +1354,8 @@
     align-self: end;
     width: min(100%, 52rem);
     max-width: 100%;
-    min-height: clamp(14rem, 36vh, 20rem);
-    aspect-ratio: 2.35 / 1;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 0.375rem;
     background: var(--bg);
@@ -1367,6 +1367,7 @@
       height: 0;
       min-height: 18rem;
       width: min(100%, 58rem);
+      aspect-ratio: 2.35 / 1;
     }
   }
 
@@ -2558,37 +2559,24 @@
   }
 
   @media (max-width: 640px) {
+    .btn,
+    .header-cta,
+    .cta-band__submit,
+    .about-hero__link,
+    .studio__explore {
+      border-radius: 0.1875rem;
+    }
+
     .disciplines__grid {
       grid-template-columns: 1fr;
       gap: 0.85rem;
     }
 
-    .discipline:nth-child(4n + 1),
-    .discipline:nth-child(4n),
-    .discipline:nth-child(odd) {
-      background: var(--bg);
-      color: #fff;
-    }
-
-    .discipline:nth-child(4n + 2),
-    .discipline:nth-child(4n + 3),
-    .discipline:nth-child(even) {
-      background: rgba(17, 17, 17, 0.04);
-      color: var(--bg);
-    }
-
-    .discipline:nth-child(odd) p {
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .discipline:nth-child(even) p {
-      color: rgba(17, 17, 17, 0.78);
-    }
-
     .hero__media {
       width: 100%;
       max-width: 100%;
-      min-height: clamp(14rem, 36vh, 18rem);
+      aspect-ratio: 16 / 9;
+      min-height: 0;
     }
 
     .hero__top {
@@ -7052,13 +7040,22 @@
     }
 
     .site-footer__bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.85rem;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .site-footer__bottom p {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .site-footer__legal {
-      justify-content: flex-start;
+      flex: 0 0 auto;
+      justify-content: flex-end;
+      gap: 0.65rem 1rem;
     }
   }
 
