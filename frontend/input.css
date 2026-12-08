@@ -375,7 +375,7 @@
 
   .site-menu__links a {
     display: block;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.55rem, 2.6vw, 2.35rem);
     font-weight: 800;
     letter-spacing: -0.045em;
@@ -409,7 +409,7 @@
     border-radius: 0.25rem;
     background: rgba(255, 255, 255, 0.18);
     color: #0b1220;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -567,7 +567,7 @@
 
   .site-menu__established {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(0.72rem, 1.4vw, 0.85rem);
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -1394,7 +1394,7 @@
   .hero__title {
     margin: 0;
     max-width: min(16ch, 100%);
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     letter-spacing: -0.045em;
@@ -1445,7 +1445,7 @@
 
   .disciplines__head h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     text-transform: uppercase;
     letter-spacing: -0.03em;
@@ -1505,8 +1505,10 @@
 
   .discipline h3 {
     margin: 0;
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-    letter-spacing: 0.05em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
@@ -1682,7 +1684,7 @@
 
   .venture-band__copy h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -1712,7 +1714,7 @@
 
   .proof__head h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -1779,7 +1781,7 @@
     right: 2.75rem;
     bottom: 0.75rem;
     z-index: 2;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 0.92rem;
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -1879,7 +1881,7 @@
   }
 
   .proof__company-name {
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -1932,7 +1934,7 @@
     align-items: baseline;
     gap: 0.3rem;
     color: #0b1220;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.85rem, 3.5vw, 2.4rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -2094,7 +2096,7 @@
     display: grid;
     gap: 0.05em;
     margin: 0 0 5.5rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.6rem, 6.4vw, 5.6rem);
     font-weight: 700;
     line-height: 1.02;
@@ -2197,7 +2199,7 @@
 
   .studio-card h3 {
     margin: 0.75rem 0 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.95rem, 3.6vw, 3.2rem);
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -2249,7 +2251,7 @@
 
   .faq__head h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     text-transform: uppercase;
     letter-spacing: -0.03em;
@@ -2275,7 +2277,7 @@
     list-style: none;
     cursor: pointer;
     padding: 1.35rem 3rem 1.35rem 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.05rem, 2.2vw, 1.35rem);
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -2367,7 +2369,7 @@
 
   .cta-band__copy h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     text-transform: uppercase;
     letter-spacing: -0.035em;
@@ -2771,7 +2773,7 @@
   .about-hero__title {
     margin: 0;
     max-width: 14ch;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     text-transform: uppercase;
@@ -2846,7 +2848,7 @@
 
   .about-story h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     text-transform: uppercase;
@@ -2870,13 +2872,22 @@
   .about-process,
   .about-principles {
     padding: clamp(3.5rem, 8vw, 5.5rem) 0;
-    background: #f5f6f8;
-    color: var(--bg);
-    border-bottom: 0;
+    background: var(--bg);
+    color: #f0f0f0;
   }
 
   .about-principles {
-    border-top: 2px dashed #c5cad3;
+    border-top: 2px dashed rgba(197, 202, 211, 0.45);
+  }
+
+  .page-about .about-process {
+    border-top: 2px dashed rgba(197, 202, 211, 0.45);
+    border-bottom: 0;
+  }
+
+  .page-about .about-principles {
+    border-top: 0;
+    border-bottom: 2px dashed rgba(197, 202, 211, 0.45);
   }
 
   .about-process__head,
@@ -2887,20 +2898,20 @@
   .about-process__head h2,
   .about-principles__head h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.03em;
     line-height: 0.95;
-    color: var(--bg);
+    color: #f0f0f0;
   }
 
   .about-process__head p,
   .about-principles__head p {
     margin: 0.75rem 0 0;
     max-width: 36rem;
-    color: rgba(15, 23, 42, 0.62);
+    color: #a3a3a3;
     font-size: clamp(1rem, 1.6vw, 1.1rem);
     line-height: 1.55;
   }
@@ -2911,8 +2922,8 @@
     padding: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid rgba(15, 23, 42, 0.12);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    border-top: 1px solid rgba(197, 202, 211, 0.22);
+    border-bottom: 1px solid rgba(197, 202, 211, 0.22);
   }
 
   .about-process__list li {
@@ -2925,21 +2936,21 @@
   }
 
   .about-process__list li:nth-child(odd) {
-    border-right: 1px solid rgba(15, 23, 42, 0.12);
+    border-right: 1px solid rgba(197, 202, 211, 0.22);
   }
 
   .about-process__list li:nth-child(-n + 2) {
-    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    border-bottom: 1px solid rgba(197, 202, 211, 0.22);
   }
 
   .about-process__num,
   .about-principles__num {
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.85rem, 3.5vw, 2.6rem);
     font-weight: 600;
     letter-spacing: -0.05em;
     line-height: 0.9;
-    color: var(--bg);
+    color: #f0f0f0;
   }
 
   .about-process__body {
@@ -2951,19 +2962,19 @@
   .about-process__list h3,
   .about-principles__list h3 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.2rem, 2.2vw, 1.5rem);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.02em;
-    color: var(--bg);
+    color: #f0f0f0;
   }
 
   .about-process__list p,
   .about-principles__list p {
     margin: 0;
     max-width: 28rem;
-    color: rgba(15, 23, 42, 0.62);
+    color: #a3a3a3;
     font-size: clamp(0.98rem, 1.5vw, 1.08rem);
     line-height: 1.6;
   }
@@ -2982,9 +2993,9 @@
     gap: 0.55rem;
     align-content: start;
     padding: clamp(1.35rem, 3vw, 1.85rem);
-    background: #fff;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 0.25rem;
+    background: var(--bg-elevated);
+    border: 1px solid rgba(197, 202, 211, 0.16);
+    border-radius: 0.375rem;
   }
 
   .about-team {
@@ -3009,7 +3020,7 @@
     display: grid;
     gap: 0.05em;
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     line-height: 1.02;
@@ -3086,7 +3097,7 @@
 
   .about-team__identity h3 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.35rem, 2.4vw, 1.85rem);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -3174,7 +3185,7 @@
 
   .work-hero__title {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.6rem, 7.5vw, 5.4rem);
     font-weight: 700;
     text-transform: uppercase;
@@ -3318,7 +3329,7 @@
 
   .work-card__meta h3 {
     margin: 0.75rem 0 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.95rem, 3.6vw, 3.2rem);
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -3442,7 +3453,7 @@
 
   .service__title {
     margin: 0 0 1rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.6rem, 7.5vw, 5.4rem);
     font-weight: 700;
     text-transform: uppercase;
@@ -3486,7 +3497,7 @@
   .service__block h2,
   .service__work-head h2 {
     margin: 0 0 1rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.2rem, 2.2vw, 1.45rem);
     font-weight: 700;
     text-transform: uppercase;
@@ -3517,7 +3528,7 @@
 
   .service__offerings h3 {
     margin: 0 0 0.4rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.15rem, 2vw, 1.35rem);
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -3568,7 +3579,7 @@
 
   .service__package h3 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.15rem, 2vw, 1.35rem);
     font-weight: 600;
     text-transform: uppercase;
@@ -3661,7 +3672,7 @@
 
   .service__addons h3 {
     margin: 0 0 0.25rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 1.05rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -3761,7 +3772,7 @@
 
   .service__notes h3 {
     margin: 0 0 0.65rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.15rem, 2vw, 1.35rem);
     font-weight: 600;
     text-transform: uppercase;
@@ -3858,7 +3869,7 @@
   .venture__pair h2,
   .venture__pair .service__notes h3 {
     margin: 0 0 0.65rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.35rem, 2.4vw, 1.75rem);
     font-weight: 700;
     text-transform: uppercase;
@@ -3941,7 +3952,7 @@
   .contact-hero__title {
     margin: 0;
     max-width: 18ch;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.6rem, 7.5vw, 5.4rem);
     font-weight: 700;
     text-transform: uppercase;
@@ -4247,7 +4258,7 @@
 
   .services-hub__copy h3 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.7rem, 4vw, 2.75rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -4347,7 +4358,7 @@
     right: 2.5rem;
     bottom: 0.65rem;
     z-index: 2;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -4408,12 +4419,16 @@
     padding: clamp(3.5rem, 8vw, 5.5rem) 0;
     background: #f5f6f8;
     color: var(--bg);
-    border-top: 2px dashed #c5cad3;
+    border-top: 0;
+  }
+
+  .services-hub__care-section + .cta-band {
+    border-top: 0;
   }
 
   .services-hub__care-section h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(2.05rem, 5.2vw, 3.75rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -4532,7 +4547,7 @@
 
   .legal-block h2 {
     margin: 0 0 0.75rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -4690,7 +4705,7 @@
   }
 
   .apply-next__num {
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -4784,7 +4799,7 @@
   .project-detail__title {
     margin: 0;
     max-width: 18ch;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.85rem, 4.2vw, 2.85rem);
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -4934,7 +4949,7 @@
   .project-detail__section h2,
   .project-detail__story-block h2 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.05rem, 1.8vw, 1.2rem);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -5099,7 +5114,7 @@
 
   .project-detail__more-heading {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.15rem, 2vw, 1.45rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -5377,8 +5392,8 @@
 
     .about-process__list {
       grid-template-columns: 1fr;
-      border-top: 1px solid rgba(15, 23, 42, 0.12);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+      border-top: 1px solid rgba(197, 202, 211, 0.22);
+      border-bottom: 1px solid rgba(197, 202, 211, 0.22);
       border-left: 0;
       border-right: 0;
     }
@@ -5392,7 +5407,7 @@
     }
 
     .about-process__list li:not(:last-child) {
-      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+      border-bottom: 1px solid rgba(197, 202, 211, 0.22);
     }
 
     /* Drop list bottom border when a dashed section divider follows */
@@ -5879,7 +5894,7 @@
 
   .journal-card__meta h3 {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.15rem, 2vw, 1.45rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -5920,7 +5935,7 @@
   .journal-detail__title {
     margin: 0;
     max-width: 22ch;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.65rem, 3.6vw, 2.45rem);
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -5959,7 +5974,7 @@
 
   .journal-detail__more-heading {
     margin: 0;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.15rem, 2vw, 1.45rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -6021,7 +6036,7 @@
   .journal-prose h2,
   .journal-prose h3 {
     margin: 2.25rem 0 0.85rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-weight: 700;
     letter-spacing: -0.03em;
     color: #f0f0f0;
@@ -6097,7 +6112,7 @@
     position: absolute;
     left: 0;
     top: 0.9rem;
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: 0.75rem;
     letter-spacing: 0.04em;
     color: #f0f0f0;
@@ -6807,7 +6822,7 @@
   .site-footer {
     margin-top: auto;
     background: var(--bg);
-    border-top: 2px dashed rgba(197, 202, 211, 0.45);
+    border-top: 0;
     padding: clamp(3.5rem, 8vw, 5.5rem) 0 calc(2rem + env(safe-area-inset-bottom, 0px));
     color: #f0f0f0;
   }
@@ -6886,7 +6901,7 @@
   }
 
   .site-footer__nav a {
-    font-family: "Space Grotesk", theme('fontFamily.sans');
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.05rem, 1.7vw, 1.25rem);
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -7998,7 +8013,7 @@ html.is-page-ready [data-page-content] {
 .empty-state__title {
   margin: 0;
   color: #f0f0f0;
-  font-family: "Space Grotesk", theme('fontFamily.sans');
+  font-family: "Satoshi", theme('fontFamily.sans');
   font-size: clamp(1.05rem, 1.8vw, 1.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -8095,4 +8110,53 @@ html.is-page-ready [data-page-content] {
 .page-journal .content-status.is-error .content-status__copy,
 .faq .content-status.is-error .content-status__copy {
   color: #fecaca;
+}
+
+/* —— Friendly error pages —— */
+.error-page {
+  padding: calc(var(--header-h, 4.5rem) + 4rem) 0 clamp(4rem, 10vw, 6.5rem);
+  background: var(--bg);
+  color: #f0f0f0;
+}
+
+.error-page__inner {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.error-page__code {
+  margin: 0;
+  font-family: "Satoshi", theme('fontFamily.sans');
+  font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+}
+
+.error-page__title {
+  margin: 0;
+  font-family: "Satoshi", theme('fontFamily.sans');
+  font-size: clamp(2.05rem, 5.2vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #f0f0f0;
+}
+
+.error-page__copy {
+  margin: 0.25rem 0 0;
+  max-width: 34rem;
+  color: #a3a3a3;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.55;
+}
+
+.error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
 }

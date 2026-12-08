@@ -164,7 +164,7 @@ def services(request):
 def _service_page(request, url_name, template_name):
     service = catalog.get_service_detail(url_name)
     if service is None:
-        raise Http404('Service not found')
+        raise Http404()
     projects = projects_for_vertical(url_name)[:4]
     sibling_services = [
         item
@@ -239,7 +239,7 @@ def work(request):
 def work_detail(request, slug):
     study = catalog.get_project(slug)
     if study is None:
-        raise Http404('Case study not found')
+        raise Http404()
     return render(
         request,
         'website/work_detail.html',
@@ -352,7 +352,7 @@ def journal(request):
 def journal_detail(request, slug):
     post = catalog.get_journal_post(slug)
     if post is None:
-        raise Http404('Journal post not found')
+        raise Http404()
     return render(
         request,
         'website/journal_detail.html',
@@ -388,15 +388,22 @@ def venture_apply(request):
     if request.method == 'POST':
         form = VentureApplicationForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
-            messages.success(
-                request,
-                (
-                    'Application received. We review selectively and reply within '
-                    f'{venture.get("reply_sla", "5–7 business days")}.'
-                ),
-            )
-            return redirect('website:venture_apply')
+            try:
+                form.save()
+            except Exception:
+                messages.error(
+                    request,
+                    'We could not submit your application just now. Please try again in a moment.',
+                )
+            else:
+                messages.success(
+                    request,
+                    (
+                        'Application received. We review selectively and reply within '
+                        f'{venture.get("reply_sla", "5–7 business days")}.'
+                    ),
+                )
+                return redirect('website:venture_apply')
     return render(
         request,
         'website/ventures_apply.html',
@@ -419,22 +426,36 @@ def contact(request):
         if active_mode == 'quick':
             quick_form = QuickMessageForm(request.POST, prefix='quick')
             if quick_form.is_valid():
-                quick_form.save()
-                messages.success(
-                    request,
-                    'Message received. We review all briefs within 24 business hours.',
-                )
-                return redirect('website:contact')
+                try:
+                    quick_form.save()
+                except Exception:
+                    messages.error(
+                        request,
+                        'We could not send your message just now. Please try again in a moment.',
+                    )
+                else:
+                    messages.success(
+                        request,
+                        'Message received. We review all briefs within 24 business hours.',
+                    )
+                    return redirect('website:contact')
         else:
             brief_form = ProjectBriefForm(request.POST, prefix='brief')
             if brief_form.is_valid():
-                brief_form.save()
-                messages.success(
-                    request,
-                    'Project brief received. We will respond within 24 business hours '
-                    'with an initial technical assessment.',
-                )
-                return redirect('website:contact')
+                try:
+                    brief_form.save()
+                except Exception:
+                    messages.error(
+                        request,
+                        'We could not send your brief just now. Please try again in a moment.',
+                    )
+                else:
+                    messages.success(
+                        request,
+                        'Project brief received. We will respond within 24 business hours '
+                        'with an initial technical assessment.',
+                    )
+                    return redirect('website:contact')
             active_mode = 'brief'
 
     return render(
@@ -476,21 +497,24 @@ def robots_txt(request):
 
 
 def sitemap_xml(request):
+    from django.utils import timezone
+
+    today = timezone.now().date().isoformat()
     entries = [
-        (reverse('website:home'), '1.0', 'weekly'),
-        (reverse('website:services'), '0.9', 'weekly'),
-        (reverse('website:service_web_digital'), '0.8', 'monthly'),
-        (reverse('website:service_app_development'), '0.8', 'monthly'),
-        (reverse('website:service_business_software'), '0.8', 'monthly'),
-        (reverse('website:service_ai_automation'), '0.8', 'monthly'),
-        (reverse('website:work'), '0.9', 'weekly'),
-        (reverse('website:journal'), '0.9', 'weekly'),
-        (reverse('website:about'), '0.7', 'monthly'),
-        (reverse('website:ventures'), '0.8', 'monthly'),
-        (reverse('website:venture_apply'), '0.6', 'monthly'),
-        (reverse('website:contact'), '0.8', 'monthly'),
-        (reverse('website:privacy'), '0.3', 'yearly'),
-        (reverse('website:terms'), '0.3', 'yearly'),
+        (reverse('website:home'), '1.0', 'weekly', today),
+        (reverse('website:services'), '0.9', 'weekly', today),
+        (reverse('website:service_web_digital'), '0.8', 'monthly', today),
+        (reverse('website:service_app_development'), '0.8', 'monthly', today),
+        (reverse('website:service_business_software'), '0.8', 'monthly', today),
+        (reverse('website:service_ai_automation'), '0.8', 'monthly', today),
+        (reverse('website:work'), '0.9', 'weekly', today),
+        (reverse('website:journal'), '0.9', 'weekly', today),
+        (reverse('website:about'), '0.7', 'monthly', today),
+        (reverse('website:ventures'), '0.8', 'monthly', today),
+        (reverse('website:venture_apply'), '0.6', 'monthly', today),
+        (reverse('website:contact'), '0.8', 'monthly', today),
+        (reverse('website:privacy'), '0.3', 'yearly', today),
+        (reverse('website:terms'), '0.3', 'yearly', today),
     ]
     for project in catalog.get_projects():
         entries.append(
@@ -498,14 +522,21 @@ def sitemap_xml(request):
                 reverse('website:work_detail', kwargs={'slug': project['slug']}),
                 '0.7',
                 'monthly',
+                today,
             )
         )
     for post in catalog.get_journal_posts():
+        post_date = post.get('date')
+        if hasattr(post_date, 'isoformat'):
+            lastmod = post_date.isoformat()
+        else:
+            lastmod = str(post_date or today)
         entries.append(
             (
                 reverse('website:journal_detail', kwargs={'slug': post['slug']}),
                 '0.7',
                 'monthly',
+                lastmod,
             )
         )
 
@@ -513,11 +544,12 @@ def sitemap_xml(request):
         (
             '  <url>\n'
             f'    <loc>{request.build_absolute_uri(path)}</loc>\n'
+            f'    <lastmod>{lastmod}</lastmod>\n'
             f'    <changefreq>{changefreq}</changefreq>\n'
             f'    <priority>{priority}</priority>\n'
             '  </url>'
         )
-        for path, priority, changefreq in entries
+        for path, priority, changefreq, lastmod in entries
     )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -640,3 +672,11 @@ def api_faq_list(request):
         )
     except Exception:
         return _json_error('We could not load more questions right now. Please try again.', 500)
+
+
+def page_not_found(request, exception):
+    return render(request, '404.html', status=404)
+
+
+def server_error(request):
+    return render(request, '500.html', status=500)

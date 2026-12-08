@@ -37,14 +37,21 @@ def site_settings(request):
         phone_digits = whatsapp_digits
     phone_tel = f'tel:+{phone_digits}' if phone_digits else ''
 
-    nav_services = [
-        {
-            'label': item['title'],
-            'name': item['url_name'].split(':')[-1],
-            'url_name': item['url_name'],
-        }
-        for item in catalog.get_service_verticals()
-    ]
+    menu_feature_project = None
+    nav_services = []
+    try:
+        menu_feature_project = _menu_feature_project(request)
+        nav_services = [
+            {
+                'label': item['title'],
+                'name': item['url_name'].split(':')[-1],
+                'url_name': item['url_name'],
+            }
+            for item in catalog.get_service_verticals()
+        ]
+    except Exception:
+        # Keep the public site usable if catalog/DB lookups fail.
+        pass
 
     return {
         'SITE_NAME': settings.SITE_NAME,
@@ -59,6 +66,6 @@ def site_settings(request):
         'SITE_TIKTOK_URL': settings.SITE_TIKTOK_URL,
         'SITE_LINKEDIN_URL': settings.SITE_LINKEDIN_URL,
         'STATIC_ASSET_VERSION': _asset_version('css/main.css', 'js/site.js'),
-        'menu_feature_project': _menu_feature_project(request),
+        'menu_feature_project': menu_feature_project,
         'NAV_SERVICES': nav_services,
     }

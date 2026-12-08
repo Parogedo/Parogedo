@@ -91,15 +91,14 @@
                 <video
                   class="site-menu__feature-fill"
                   data-menu-feature-video
-                  autoplay
                   muted
                   loop
                   playsinline
-                  preload="metadata"
+                  preload="none"
                   {% if menu_feature_project.hero_image %}poster="{% asset_url menu_feature_project.hero_image %}"{% endif %}
                   aria-label="{{ menu_feature_project.title }} project video"
                 >
-                  <source src="{% asset_url menu_feature_project.hero_video %}" type="video/mp4">
+                  <source data-src="{% asset_url menu_feature_project.hero_video %}" type="video/mp4">
                 </video>
               {% elif menu_feature_project.hero_image %}
                 <img

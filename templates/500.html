@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0f172a">
+  <title>Something went wrong | Parogedo</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body class="flex min-h-screen flex-col page-error">
+  <main class="site-main flex-1">
+    <section class="error-page" aria-labelledby="error-heading">
+      <div class="shell error-page__inner">
+        <p class="error-page__code">500</p>
+        <h1 id="error-heading" class="error-page__title">Something went wrong</h1>
+        <p class="error-page__copy">
+          We hit an unexpected issue on our side. Please try again in a moment, or reach us directly if it keeps happening.
+        </p>
+        <div class="error-page__actions">
+          <a class="btn btn--light" href="/">Back home</a>
+          <a class="btn btn--ghost" href="/contact/">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

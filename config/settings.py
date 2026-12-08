@@ -60,6 +60,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.gzip.GZipMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -159,6 +160,9 @@ STORAGES = {
         'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
     },
 }
+
+# Cache hashed/compressed static assets aggressively in production.
+WHITENOISE_MAX_AGE = 60 * 60 * 24 * 30  # 30 days
 
 # Dev: serve the live `static/` tree (not a stale collectstatic copy).
 # Production: run `collectstatic` after every CSS/JS build.

@@ -18,10 +18,11 @@ SITE_FAQS = [
     {
         'question': 'What services do you offer?',
         'answer': (
-            'Three focused lines of work: Websites (landing pages, business sites, and '
-            'custom web apps); Business Software (operations systems, modules, and '
-            'reporting); and AI Automation (workflows, assistants, and document pipelines). '
-            'We also partner selectively through Ventures — expertise for an agreed stake.'
+            'Four focused lines of work: Websites (landing pages, business sites, and '
+            'custom web apps); App Development (companion apps, field tools, and platforms); '
+            'Business Software (operations systems, modules, and reporting); and AI Automation '
+            '(workflows, assistants, and document pipelines). We also partner selectively '
+            'through Ventures — expertise for an agreed stake.'
         ),
     },
     {

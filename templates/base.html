@@ -5,51 +5,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
-  <meta name="description" content="{% block meta_description %}Parogedo builds websites, business software, and AI automation for businesses in Nairobi and beyond.{% endblock %}">
+  <meta name="description" content="{% block meta_description %}Parogedo builds websites, apps, business software, and AI automation for businesses in Nairobi and beyond.{% endblock %}">
   <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
-  <title>{% block title %}{{ SITE_NAME }} | Websites, Software &amp; AI{% endblock %}</title>
+  <title>{% block title %}{{ SITE_NAME }} | Websites, Apps, Software &amp; AI{% endblock %}</title>
 
   <link rel="canonical" href="{% block canonical_url %}{{ SITE_URL }}{{ request.path }}{% endblock %}">
   <meta property="og:site_name" content="Parogedo">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }} | Websites, Software &amp; AI{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Parogedo builds websites, business software, and AI automation for businesses in Nairobi and beyond.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }} | Websites, Apps, Software &amp; AI{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Parogedo builds websites, apps, business software, and AI automation for businesses in Nairobi and beyond.{% endblock %}">
   <meta property="og:url" content="{% block og_url %}{{ SITE_URL }}{{ request.path }}{% endblock %}">
   <meta property="og:locale" content="en_KE">
-  <meta property="og:image" content="{% block og_image %}{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}{% endblock %}">
-  <meta property="og:image:alt" content="{% block og_image_alt %}Parogedo{% endblock %}">
-  <meta name="twitter:card" content="{% block twitter_card %}summary{% endblock %}">
-  <meta name="twitter:title" content="{% block twitter_title %}{{ SITE_NAME }} | Websites, Software &amp; AI{% endblock %}">
-  <meta name="twitter:description" content="{% block twitter_description %}Parogedo builds websites, business software, and AI automation for businesses in Nairobi and beyond.{% endblock %}">
-  <meta name="twitter:image" content="{% block twitter_image %}{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}{% endblock %}">
+  <meta property="og:image" content="{% block og_image %}{{ SITE_URL }}{% static 'img/about.webp' %}{% endblock %}">
+  <meta property="og:image:alt" content="{% block og_image_alt %}Parogedo studio — websites, apps, software, and AI{% endblock %}">
+  <meta property="og:image:width" content="{% block og_image_width %}1600{% endblock %}">
+  <meta property="og:image:height" content="{% block og_image_height %}900{% endblock %}">
+  <meta name="twitter:card" content="{% block twitter_card %}summary_large_image{% endblock %}">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ SITE_NAME }} | Websites, Apps, Software &amp; AI{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Parogedo builds websites, apps, business software, and AI automation for businesses in Nairobi and beyond.{% endblock %}">
+  <meta name="twitter:image" content="{% block twitter_image %}{{ SITE_URL }}{% static 'img/about.webp' %}{% endblock %}">
 
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{% static 'img/favicon.svg' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="{% static 'css/main.css' %}?v={{ STATIC_ASSET_VERSION }}">
   {% block extra_head %}{% endblock %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Parogedo",
-      "url": "{{ SITE_URL }}/",
-      "logo": "{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}",
-      "email": "{{ SITE_EMAIL }}",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Nairobi",
-        "addressCountry": "KE"
-      },
-      "sameAs": [
-        {% if SITE_INSTAGRAM_URL %}"{{ SITE_INSTAGRAM_URL }}"{% if SITE_LINKEDIN_URL or SITE_TIKTOK_URL %},{% endif %}{% endif %}
-        {% if SITE_LINKEDIN_URL %}"{{ SITE_LINKEDIN_URL }}"{% if SITE_TIKTOK_URL %},{% endif %}{% endif %}
-        {% if SITE_TIKTOK_URL %}"{{ SITE_TIKTOK_URL }}"{% endif %}
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "{{ SITE_URL }}/#organization",
+          "name": "Parogedo",
+          "url": "{{ SITE_URL }}/",
+          "logo": "{{ SITE_URL }}{% static 'img/parogedo-logo-white.webp' %}",
+          "email": "{{ SITE_EMAIL }}",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Nairobi",
+            "addressCountry": "KE"
+          },
+          "sameAs": [
+            {% if SITE_INSTAGRAM_URL %}"{{ SITE_INSTAGRAM_URL }}"{% if SITE_LINKEDIN_URL or SITE_TIKTOK_URL %},{% endif %}{% endif %}
+            {% if SITE_LINKEDIN_URL %}"{{ SITE_LINKEDIN_URL }}"{% if SITE_TIKTOK_URL %},{% endif %}{% endif %}
+            {% if SITE_TIKTOK_URL %}"{{ SITE_TIKTOK_URL }}"{% endif %}
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "{{ SITE_URL }}/#business",
+          "name": "Parogedo",
+          "url": "{{ SITE_URL }}/",
+          "image": "{{ SITE_URL }}{% static 'img/about.webp' %}",
+          "email": "{{ SITE_EMAIL }}",
+          "description": "Parogedo builds websites, apps, business software, and AI automation for businesses in Nairobi and beyond.",
+          "areaServed": ["KE", "East Africa"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Nairobi",
+            "addressCountry": "KE"
+          },
+          "parentOrganization": { "@id": "{{ SITE_URL }}/#organization" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{{ SITE_URL }}/#website",
+          "url": "{{ SITE_URL }}/",
+          "name": "Parogedo",
+          "publisher": { "@id": "{{ SITE_URL }}/#organization" },
+          "inLanguage": "en-KE"
+        }
       ]
     }
   </script>
@@ -62,7 +96,7 @@
     {% if messages %}
       <div class="container-site pt-6">
         {% for message in messages %}
-          <div class="rounded-md border border-border bg-surface px-4 py-3 text-sm {% if message.tags == 'success' %}border-accent text-content{% else %}text-content-muted{% endif %}" role="status">
+          <div class="rounded-md border border-border bg-surface px-4 py-3 text-sm {% if 'error' in message.tags %}border-red-400/50 text-red-200{% elif message.tags == 'success' %}border-accent text-content{% else %}text-content-muted{% endif %}" role="status">
             {{ message }}
           </div>
         {% endfor %}

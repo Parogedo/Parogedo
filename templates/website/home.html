@@ -1,13 +1,40 @@
 {% extends "base.html" %}
 {% load static site_extras %}
 
-{% block title %}{{ SITE_NAME }} | Websites, Software &amp; AI{% endblock %}
-{% block meta_description %}Websites, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
-{% block og_title %}Parogedo | Websites, Software &amp; AI{% endblock %}
-{% block og_description %}Websites, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
-{% block twitter_title %}Parogedo | Websites, Software &amp; AI{% endblock %}
-{% block twitter_description %}Websites, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
+{% block title %}{{ SITE_NAME }} | Websites, Apps, Software &amp; AI{% endblock %}
+{% block meta_description %}Websites, apps, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
+{% block og_title %}Parogedo | Websites, Apps, Software &amp; AI{% endblock %}
+{% block og_description %}Websites, apps, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
+{% block twitter_title %}Parogedo | Websites, Apps, Software &amp; AI{% endblock %}
+{% block twitter_description %}Websites, apps, business software, and AI automation that earn their place — for businesses in Nairobi and beyond.{% endblock %}
 {% block body_class %}page-home{% endblock %}
+
+{% block extra_head %}
+<link rel="preload" as="image" href="{% static 'img/hero-typing.webp' %}" fetchpriority="high">
+{% endblock %}
+
+{% block structured_data %}
+{% if faqs.items %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for item in faqs.items %}
+      {
+        "@type": "Question",
+        "name": "{{ item.question|escapejs }}",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "{{ item.answer|escapejs }}"
+        }
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+</script>
+{% endif %}
+{% endblock %}
 
 {% block content %}
 <section class="hero" aria-label="Hero">
@@ -21,6 +48,8 @@
         playsinline
         preload="none"
         poster="{% static 'img/hero-typing.webp' %}"
+        width="1280"
+        height="546"
         aria-label="Parogedo studio reel"
       >
         <source data-src="{% static 'img/hero/parogedo_hero.webm' %}" type="video/webm">
@@ -74,7 +103,8 @@
 </section>
 {% endif %}
 
-<section class="studio{% if not featured_work %} studio--empty{% endif %}" id="selected-work">
+{% if featured_work %}
+<section class="studio" id="selected-work">
   <div class="shell studio__layout">
     <aside class="studio__statement">
       <div class="studio__statement-inner">
@@ -82,47 +112,39 @@
           <span>Work we</span>
           <span>shipped</span>
         </h2>
-        {% if featured_work %}
-          <a class="studio__explore" href="{% url 'website:work' %}" data-studio-explore>Explore more</a>
-        {% endif %}
+        <a class="studio__explore" href="{% url 'website:work' %}" data-studio-explore>Explore more</a>
       </div>
     </aside>
 
     <div class="studio__cards">
-      {% if featured_work %}
-        {% for project in featured_work %}
-          <article class="studio-card" data-studio-card>
-            <a
-              class="studio-card__media"
-              href="{% url 'website:work_detail' project.slug %}"
-              {% if project.card_color %}style="background: {{ project.card_color }}"{% endif %}
-              aria-label="{{ project.title }}"
-            >
-              {% if project.hero_image %}
-                <img
-                  src="{% asset_url project.hero_image %}"
-                  alt="{{ project.title }}"
-                  width="1200"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                >
-              {% endif %}
-            </a>
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.outcome|default:project.problem }}</p>
-            <a class="studio-card__link" href="{% url 'website:work_detail' project.slug %}">Learn more</a>
-          </article>
-        {% endfor %}
-      {% else %}
-        <div class="empty-state studio__empty">
-          <p class="empty-state__title">No work has been uploaded yet</p>
-          <p class="empty-state__copy">Published projects will appear here once they are added in the admin.</p>
-        </div>
-      {% endif %}
+      {% for project in featured_work %}
+        <article class="studio-card" data-studio-card>
+          <a
+            class="studio-card__media"
+            href="{% url 'website:work_detail' project.slug %}"
+            {% if project.card_color %}style="background: {{ project.card_color }}"{% endif %}
+            aria-label="{{ project.title }}"
+          >
+            {% if project.hero_image %}
+              <img
+                src="{% asset_url project.hero_image %}"
+                alt="{{ project.title }}"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            {% endif %}
+          </a>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.outcome|default:project.problem }}</p>
+          <a class="studio-card__link" href="{% url 'website:work_detail' project.slug %}">Learn more</a>
+        </article>
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
 {% if testimonials %}
 <section class="proof" aria-labelledby="proof-heading" data-proof-carousel>

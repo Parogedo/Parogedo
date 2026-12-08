@@ -24,15 +24,42 @@
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "name": "{{ study.title|escapejs }}",
-    "description": "{{ study.outcome|escapejs }}",
-    "url": "{{ SITE_URL }}{% url 'website:work_detail' study.slug %}",
-    "creator": {
-      "@type": "Organization",
-      "name": "Parogedo"
-    }{% if study.hero_image %},
-    "image": "{{ SITE_URL }}{% asset_url study.hero_image %}"{% endif %}
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "{{ study.title|escapejs }}",
+        "description": "{{ study.outcome|escapejs }}",
+        "url": "{{ SITE_URL }}{% url 'website:work_detail' study.slug %}",
+        "creator": {
+          "@type": "Organization",
+          "name": "Parogedo"
+        }{% if study.hero_image %},
+        "image": "{{ SITE_URL }}{% asset_url study.hero_image %}"{% endif %}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ SITE_URL }}/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "{{ SITE_URL }}{% url 'website:work' %}"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "{{ study.title|escapejs }}",
+            "item": "{{ SITE_URL }}{% url 'website:work_detail' study.slug %}"
+          }
+        ]
+      }
+    ]
   }
 </script>
 {% endblock %}

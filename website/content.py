@@ -890,7 +890,7 @@ LIFECYCLE_STEPS = [
     {
         'number': '04',
         'title': 'Build',
-        'description': 'We produce the work end to end — website, software, or automation — as one clear package.',
+        'description': 'We produce the work end to end — website, app, software, or automation — as one clear package.',
     },
     {
         'number': '05',
@@ -1508,9 +1508,8 @@ ABOUT = {
         {
             'title': 'Made for real workdays',
             'body': (
-                'We design for the people who will use the thing every day: '
-                'staff on the shop floor, field teams on their phones, office teams, '
-                'and founders who are short on time.'
+                'We design for the people who use it every day, not a demo. '
+                'Clear screens, steady flow, and less friction when the day gets busy.'
             ),
         },
     ],
@@ -1753,7 +1752,7 @@ Operators do not need twelve pages of vague mission language. They need visitors
 
 Useful enquiries share a few traits:
 
-- The visitor already knows the service category (website, software, automation — or your own offer)
+- The visitor already knows the service category (website, app, software, automation — or your own offer)
 - They can reach you in one or two taps from any page
 - The form or WhatsApp prompt asks enough to reply intelligently — not twenty empty fields
 

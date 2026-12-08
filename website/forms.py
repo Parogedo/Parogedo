@@ -65,14 +65,31 @@ class BaseInquiryForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         if 'full_name' in self.fields:
             self.fields['full_name'].label = 'Full name'
+            self.fields['full_name'].error_messages.update({
+                'required': 'Please enter your name.',
+            })
         if 'company_name' in self.fields:
             self.fields['company_name'].label = 'Business / company name'
             self.fields['company_name'].required = False
+            self.fields['company_name'].error_messages.update({
+                'required': 'Please enter your business or company name.',
+            })
         if 'email' in self.fields:
             self.fields['email'].label = 'Work email'
+            self.fields['email'].error_messages.update({
+                'required': 'Please enter your email address.',
+                'invalid': 'Enter a valid email address.',
+            })
         if 'phone' in self.fields:
             self.fields['phone'].label = 'Phone / WhatsApp'
             self.fields['phone'].required = False
+            self.fields['phone'].error_messages.update({
+                'required': 'Please enter a phone or WhatsApp number.',
+            })
+        if 'problem_scope' in self.fields:
+            self.fields['problem_scope'].error_messages.update({
+                'required': 'Please tell us a bit about what you need.',
+            })
 
 
 class QuickMessageForm(BaseInquiryForm):
@@ -141,7 +158,7 @@ class ProjectBriefForm(BaseInquiryForm):
         self.fields['timeline'].label = 'When do you need it?'
         self.fields['problem_scope'].label = 'What do you need help with?'
         self.fields['problem_scope'].widget.attrs['placeholder'] = (
-            'e.g. a new website or landing page, business software, or AI automation…'
+            'e.g. a new website, mobile app, business software, or AI automation…'
         )
         self.fields['company_name'].required = True
         self.fields['phone'].required = True
@@ -281,7 +298,17 @@ class VentureApplicationForm(forms.ModelForm):
         for name, label in labels.items():
             if name in self.fields:
                 self.fields[name].label = label
+                self.fields[name].error_messages.setdefault(
+                    'required',
+                    f'Please complete: {label}.',
+                )
+        self.fields['email'].error_messages.update({
+            'invalid': 'Enter a valid email address.',
+        })
         self.fields['pitch_deck'].required = False
+        self.fields['consent_acknowledged'].error_messages.update({
+            'required': 'Please confirm you understand before submitting.',
+        })
 
     def clean_pitch_deck(self):
         deck = self.cleaned_data.get('pitch_deck')

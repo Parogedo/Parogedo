@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | {{ SITE_NAME }}{% endblock %}
+{% block meta_robots %}noindex, follow{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-heading">
+  <div class="shell error-page__inner">
+    <p class="error-page__code">404</p>
+    <h1 id="error-heading" class="error-page__title">This page is not here</h1>
+    <p class="error-page__copy">
+      The link may be outdated, or the page may have moved. Head home or browse our work instead.
+    </p>
+    <div class="error-page__actions">
+      <a class="btn btn--light" href="{% url 'website:home' %}">Back home</a>
+      <a class="btn btn--ghost" href="{% url 'website:work' %}">View work</a>
+      <a class="btn btn--ghost" href="{% url 'website:contact' %}">Contact us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

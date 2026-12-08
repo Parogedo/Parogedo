@@ -5,10 +5,16 @@
   const menuToggle = document.querySelector("[data-menu-toggle]");
   let menuScrollLock = null;
 
-  // Defer the large homepage hero reel until it is near the viewport
+  // Defer the homepage hero reel until near viewport; skip on slow links / reduced motion
   const heroVideo = document.querySelector("[data-hero-video]");
   if (heroVideo) {
     const heroSource = heroVideo.querySelector("source[data-src]");
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = Boolean(connection?.saveData);
+    const slowNet = ["slow-2g", "2g"].includes(connection?.effectiveType || "");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const skipHeroVideo = reduceMotion || saveData || slowNet;
+
     const loadHeroVideo = () => {
       if (!heroSource || heroSource.getAttribute("src")) return;
       heroSource.setAttribute("src", heroSource.getAttribute("data-src"));
@@ -18,7 +24,11 @@
       const play = heroVideo.play();
       if (play && typeof play.catch === "function") play.catch(() => {});
     };
-    if ("IntersectionObserver" in window) {
+
+    if (skipHeroVideo) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.setAttribute("preload", "none");
+    } else if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries, obs) => {
           if (entries.some((entry) => entry.isIntersecting)) {
@@ -26,7 +36,7 @@
             obs.disconnect();
           }
         },
-        { rootMargin: "240px 0px" }
+        { rootMargin: "80px 0px" }
       );
       observer.observe(heroVideo);
     } else {
@@ -93,9 +103,19 @@
     menuFeatureMute.setAttribute("aria-label", unmuted ? "Mute video" : "Unmute video");
   };
 
+  const ensureMenuFeatureSource = () => {
+    if (!menuFeatureVideo) return;
+    const source = menuFeatureVideo.querySelector("source[data-src]");
+    if (!source || source.getAttribute("src")) return;
+    source.setAttribute("src", source.getAttribute("data-src"));
+    source.removeAttribute("data-src");
+    menuFeatureVideo.load();
+  };
+
   const setMenuFeaturePlayback = (open) => {
     if (!menuFeatureVideo) return;
     if (open) {
+      ensureMenuFeatureSource();
       menuFeatureVideo.muted = true;
       syncMenuFeatureMuteUi();
       const playAttempt = menuFeatureVideo.play();
@@ -662,9 +682,18 @@
       payload = null;
     }
     if (!response.ok || !payload?.ok) {
-      const message =
-        payload?.error ||
-        (response.ok ? friendlyFetchError : "We could not reach the server. Please try again.");
+      const apiMessage =
+        typeof payload?.error === "string" ? payload.error.trim() : "";
+      const looksTechnical =
+        !apiMessage ||
+        /traceback|exception|integrity|operationalerror|psycopg|sqlalchemy|at 0x/i.test(
+          apiMessage
+        );
+      const message = looksTechnical
+        ? response.ok
+          ? friendlyFetchError
+          : "We could not reach the server. Please try again."
+        : apiMessage;
       throw new Error(message);
     }
     return payload;
