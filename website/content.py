@@ -1471,36 +1471,47 @@ VENTURE = {
 }
 
 ABOUT = {
-    'headline': 'Work that earns its place.',
+    'headline': 'About',
     'hero_lede': (
-        'A Nairobi studio for websites, business software, and AI automation — '
-        'built for teams that need systems they can actually run.'
+        'We are a Nairobi studio that builds websites, apps, business software, '
+        'and AI automation your team can run without calling us every week.'
     ),
     'story_title': 'Who we are',
     'positioning': (
-        'We build websites, business software, and AI automation your team can keep using — '
-        'clear scopes, no lock-in, and access that stays in your hands.'
+        'Parogedo is a small build studio in Nairobi. We make websites, mobile apps, '
+        'business software, and automation for businesses that need tools people will '
+        'actually use, not another system that sits unused after launch.'
     ),
     'base': (
-        'Based in Nairobi. We work with operators and founders across Kenya and the region — '
-        'teams that need presence, operations, or automation to keep up with the day.'
+        'Most of our work is with operators and founders in Kenya and nearby markets. '
+        'If you need a clearer online presence, an app for the field, cleaner day to day '
+        'operations, or less manual busywork, that is usually where we start.'
     ),
     'build_intro': (
-        'Three focused lines of work. Pick the one that matches the problem, '
-        'or tell us if you need more than one.'
+        'We keep the work practical. Here is what that means when you hire us.'
     ),
     'principles': [
         {
-            'title': 'Useful over flashy',
-            'body': 'No oversized builds where a focused site, system, or workflow will do.',
+            'title': 'Build what you need',
+            'body': (
+                'We will not push a big platform when a focused website, app, module, '
+                'or workflow can solve the problem.'
+            ),
         },
         {
-            'title': 'Nothing hidden',
-            'body': 'You own the files, accounts, and credentials. No lock-in games.',
+            'title': 'You keep the keys',
+            'body': (
+                'Domains, hosting, code, and logins stay in your accounts. '
+                'You should never feel stuck with us to make a simple change.'
+            ),
         },
         {
-            'title': 'Built to last',
-            'body': 'Solid web stacks, practical software, and AI workflows your team can keep using.',
+            'title': 'Made for real workdays',
+            'body': (
+                'We design for the people who will use the thing every day: '
+                'staff on the shop floor, field teams on their phones, office teams, '
+                'and founders who are short on time.'
+            ),
         },
     ],
     'founder': {
@@ -1508,17 +1519,16 @@ ABOUT = {
         'role': 'Founder',
         'photo': 'img/jamesmatata.webp',
         'focus': (
-            'Builds websites, business software, and AI automation for Kenyan and regional '
-            'businesses — work that keeps up with the day, not another unused dashboard.'
+            'James builds websites, apps, business software, and AI automation '
+            'for businesses around Kenya and East Africa.'
         ),
         'detail': (
-            'You work directly with the person scoping and shipping the project. '
-            'No account layers, no surprise handoffs mid-build — one clear owner from brief to launch.'
+            'You talk to the same person who scopes the work and ships it. '
+            'No account manager in the middle, and no quiet handoff halfway through the build.'
         ),
     },
     'team_intro': (
-        'Direct access to the people scoping and shipping — '
-        'no account layers, no surprise handoffs mid-build.'
+        'You work with the people doing the work, from the first brief to launch.'
     ),
     'team': [
         {
@@ -1526,12 +1536,12 @@ ABOUT = {
             'role': 'Founder',
             'photo': 'img/jamesmatata.webp',
             'focus': (
-                'Builds websites, business software, and AI automation for Kenyan and regional '
-                'businesses — work that keeps up with the day, not another unused dashboard.'
+                'James builds websites, apps, business software, and AI automation '
+                'for businesses around Kenya and East Africa.'
             ),
             'detail': (
-                'You work directly with the person scoping and shipping the project. '
-                'No account layers, no surprise handoffs mid-build — one clear owner from brief to launch.'
+                'You talk to the same person who scopes the work and ships it. '
+                'No account manager in the middle, and no quiet handoff halfway through the build.'
             ),
             'socials': [],
         },

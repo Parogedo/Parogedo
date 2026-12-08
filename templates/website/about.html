@@ -2,28 +2,40 @@
 {% load static %}
 
 {% block title %}About | {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}Parogedo builds websites, business software, and AI automation your team can use and own.{% endblock %}
+{% block meta_description %}Parogedo is a Nairobi studio that builds websites, apps, business software, and AI automation your team can run day to day.{% endblock %}
 {% block og_title %}About | {{ SITE_NAME }}{% endblock %}
-{% block og_description %}Parogedo builds websites, business software, and AI automation your team can use and own.{% endblock %}
+{% block og_description %}Parogedo is a Nairobi studio that builds websites, apps, business software, and AI automation your team can run day to day.{% endblock %}
 {% block twitter_title %}About | {{ SITE_NAME }}{% endblock %}
-{% block twitter_description %}Parogedo builds websites, business software, and AI automation your team can use and own.{% endblock %}
+{% block twitter_description %}Parogedo is a Nairobi studio that builds websites, apps, business software, and AI automation your team can run day to day.{% endblock %}
 {% block body_class %}page-about{% endblock %}
 
 {% block content %}
-<section class="about-hero" aria-label="About">
-  <div class="shell">
-    <h1 class="about-hero__title">{{ about.headline }}</h1>
-    <div class="about-hero__row">
-      <p class="about-hero__lede">{{ about.hero_lede }}</p>
-      <a class="about-hero__link" href="{% url 'website:work' %}">
-        Our Work
+<header class="service__hero service__hero--media" aria-label="About">
+  <div class="service__hero-media" aria-hidden="true">
+    <img
+      src="{% static 'img/about.webp' %}"
+      alt=""
+      width="1600"
+      height="900"
+      loading="eager"
+      decoding="async"
+    >
+  </div>
+  <div class="shell service__hero-content">
+    <h1 class="service__title">{{ about.headline|default:"About" }}</h1>
+    <div class="service__hero-row">
+      <p class="service__lede">
+        {{ about.hero_lede }}
+      </p>
+      <a class="btn btn--light service__cta" href="{% url 'website:work' %}">
+        Our work
         <svg class="hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M5 12h12.5M13 6l6 6-6 6" />
         </svg>
       </a>
     </div>
   </div>
-</section>
+</header>
 
 <section class="about-story">
   <div class="shell about-story__layout">
@@ -39,7 +51,7 @@
   <div class="shell">
     <header class="about-process__head" data-reveal>
       <h2 id="process-heading">How we work</h2>
-      <p>From first conversation to handover — clear scopes, no lock-in.</p>
+      <p>A simple path from the first chat to handover, with a clear scope before we write any code.</p>
     </header>
 
     <ol class="about-process__list">
@@ -47,28 +59,28 @@
         <span class="about-process__num" aria-hidden="true">01</span>
         <div class="about-process__body">
           <h3>Brief</h3>
-          <p>We read the problem properly — goals, constraints, and what your team already uses.</p>
+          <p>We listen first. What is broken, what good looks like, and what your team already uses.</p>
         </div>
       </li>
       <li data-reveal style="--reveal-delay: 100ms">
         <span class="about-process__num" aria-hidden="true">02</span>
         <div class="about-process__body">
           <h3>Scope</h3>
-          <p>We reply with a package, quote, or clear next step — nothing bundled you did not ask for.</p>
+          <p>You get a package, a quote, or a clear next step. No extras bundled in just to raise the price.</p>
         </div>
       </li>
       <li data-reveal style="--reveal-delay: 160ms">
         <span class="about-process__num" aria-hidden="true">03</span>
         <div class="about-process__body">
           <h3>Build</h3>
-          <p>Websites, apps, business software, or AI automation — shipped to earn its place in day-to-day work.</p>
+          <p>We build the website, mobile app, business software, or automation, then check it against real day to day use.</p>
         </div>
       </li>
       <li data-reveal style="--reveal-delay: 220ms">
         <span class="about-process__num" aria-hidden="true">04</span>
         <div class="about-process__body">
           <h3>Handover</h3>
-          <p>You own the files, accounts, and credentials. No lock-in games, no surprise handoffs.</p>
+          <p>You leave with the files, accounts, and logins. Support stays available if you want it later.</p>
         </div>
       </li>
     </ol>
@@ -78,7 +90,7 @@
 <section class="about-principles" aria-labelledby="principles-heading">
   <div class="shell">
     <header class="about-principles__head" data-reveal>
-      <h2 id="principles-heading">What we leave in, and what we leave out</h2>
+      <h2 id="principles-heading">How we show up on a project</h2>
       <p>{{ about.build_intro }}</p>
     </header>
 
@@ -97,7 +109,7 @@
   <div class="shell about-team__layout">
     <header class="about-team__head" data-reveal>
       <h2 id="team-heading">
-        <span>Who you’ll</span>
+        <span>Who you will</span>
         <span>work with</span>
       </h2>
       {% if about.team_intro %}

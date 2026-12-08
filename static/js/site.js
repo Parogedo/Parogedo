@@ -156,6 +156,10 @@
     setMenuOpen(!body.classList.contains("menu-open"));
   });
 
+  menu?.addEventListener("click", (event) => {
+    if (event.target === menu) setMenuOpen(false);
+  });
+
   menu?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(false));
   });

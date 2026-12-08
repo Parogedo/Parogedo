@@ -485,7 +485,10 @@ def get_faqs(scope: str = FaqItem.Scope.SITE):
 
 
 def get_about():
-    return _page_content('about', default={})
+    from . import content
+
+    # About narrative lives in code so copy stays human and consistent.
+    return dict(content.ABOUT)
 
 
 def get_lifecycle_steps():

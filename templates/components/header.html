@@ -1,4 +1,4 @@
-{% load static %}
+{% load static site_extras %}
 <header class="site-header" data-header>
   <div class="site-header__inner">
     <a class="site-logo" href="{% url 'website:home' %}" aria-label="Parogedo home">
@@ -80,71 +80,73 @@
       </nav>
 
       {% if menu_feature_project %}
-        <div class="site-menu__feature{% if menu_feature_project.hero_video %} site-menu__feature--video{% endif %}">
-          <a
-            class="site-menu__feature-media"
-            href="{% url 'website:work_detail' menu_feature_project.slug %}"
-            aria-label="View {{ menu_feature_project.title }}"
-          >
-            {% if menu_feature_project.hero_video %}
-              <video
-                class="site-menu__feature-fill"
-                data-menu-feature-video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                {% if menu_feature_project.hero_image %}poster="{% static menu_feature_project.hero_image %}"{% endif %}
-                aria-label="{{ menu_feature_project.title }} project video"
-              >
-                <source src="{% static menu_feature_project.hero_video %}" type="video/mp4">
-              </video>
-            {% elif menu_feature_project.hero_image %}
-              <img
-                class="site-menu__feature-fill"
-                src="{% static menu_feature_project.hero_image %}"
-                alt=""
-                width="640"
-                height="800"
-                loading="lazy"
-                decoding="async"
-              >
-            {% elif menu_feature_project.card_color %}
-              <span class="site-menu__feature-fallback" style="background: {{ menu_feature_project.card_color }}"></span>
-            {% else %}
-              <span class="site-menu__feature-fallback"></span>
-            {% endif %}
-          </a>
-
-          <span class="project-card-chip">Case study</span>
-
-          <div class="site-menu__feature-actions">
-            {% if menu_feature_project.hero_video %}
-              <button
-                class="site-menu__feature-mute"
-                type="button"
-                data-menu-feature-mute
-                aria-label="Unmute video"
-                aria-pressed="false"
-              >
-                <svg class="site-menu__feature-mute-icon site-menu__feature-mute-icon--off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5 6 9H3v6h3l5 4V5Zm10 3-6 6m0-6 6 6"/>
-                </svg>
-                <svg class="site-menu__feature-mute-icon site-menu__feature-mute-icon--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5 6 9H3v6h3l5 4V5Zm6.5 2.5a6 6 0 0 1 0 9M15 9.5a3 3 0 0 1 0 5"/>
-                </svg>
-              </button>
-            {% endif %}
+        <div class="site-menu__feature-slot">
+          <div class="site-menu__feature{% if menu_feature_project.hero_video %} site-menu__feature--video{% endif %}">
             <a
-              class="site-menu__feature-view"
+              class="site-menu__feature-media"
               href="{% url 'website:work_detail' menu_feature_project.slug %}"
-              aria-label="Open {{ menu_feature_project.title }}"
+              aria-label="View {{ menu_feature_project.title }}"
             >
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M5 12h12.5M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-              </svg>
+              {% if menu_feature_project.hero_video %}
+                <video
+                  class="site-menu__feature-fill"
+                  data-menu-feature-video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  {% if menu_feature_project.hero_image %}poster="{% asset_url menu_feature_project.hero_image %}"{% endif %}
+                  aria-label="{{ menu_feature_project.title }} project video"
+                >
+                  <source src="{% asset_url menu_feature_project.hero_video %}" type="video/mp4">
+                </video>
+              {% elif menu_feature_project.hero_image %}
+                <img
+                  class="site-menu__feature-fill"
+                  src="{% asset_url menu_feature_project.hero_image %}"
+                  alt=""
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {% elif menu_feature_project.card_color %}
+                <span class="site-menu__feature-fallback" style="background: {{ menu_feature_project.card_color }}"></span>
+              {% else %}
+                <span class="site-menu__feature-fallback"></span>
+              {% endif %}
             </a>
+
+            <span class="project-card-chip">Case study</span>
+
+            <div class="site-menu__feature-actions">
+              {% if menu_feature_project.hero_video %}
+                <button
+                  class="site-menu__feature-mute"
+                  type="button"
+                  data-menu-feature-mute
+                  aria-label="Unmute video"
+                  aria-pressed="false"
+                >
+                  <svg class="site-menu__feature-mute-icon site-menu__feature-mute-icon--off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5 6 9H3v6h3l5 4V5Zm10 3-6 6m0-6 6 6"/>
+                  </svg>
+                  <svg class="site-menu__feature-mute-icon site-menu__feature-mute-icon--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5 6 9H3v6h3l5 4V5Zm6.5 2.5a6 6 0 0 1 0 9M15 9.5a3 3 0 0 1 0 5"/>
+                  </svg>
+                </button>
+              {% endif %}
+              <a
+                class="site-menu__feature-view"
+                href="{% url 'website:work_detail' menu_feature_project.slug %}"
+                aria-label="Open {{ menu_feature_project.title }}"
+              >
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M5 12h12.5M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       {% endif %}
