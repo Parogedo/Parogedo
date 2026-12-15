@@ -337,26 +337,28 @@
     min-height: 0;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
       "feature"
       "nav"
       "meta";
     row-gap: 1.5rem;
+    align-content: stretch;
     align-items: stretch;
   }
 
   .site-menu__bottom:not(:has(.site-menu__feature-slot)) {
-    grid-template-rows: auto auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas:
       "nav"
       "meta";
-    align-content: end;
+    align-content: stretch;
   }
 
   .site-menu__nav {
     grid-area: nav;
     min-width: 0;
+    align-self: end;
   }
 
   .site-menu__links {
@@ -421,39 +423,23 @@
   .site-menu__feature-slot {
     grid-area: feature;
     min-width: 0;
-    min-height: 0;
     display: flex;
     justify-content: flex-end;
-    align-items: flex-end;
-    container-type: size;
-    container-name: menu-feature-slot;
+    align-items: flex-start;
   }
 
   .site-menu__feature {
     position: relative;
     z-index: 1;
     box-sizing: border-box;
-    /* Largest 16:9 that fits the leftover slot (full remaining height when width allows). */
-    width: min(100cqw, calc(100cqh * 16 / 9));
-    height: min(100cqh, calc(100cqw * 9 / 16));
+    width: 100%;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
+    height: auto;
     overflow: hidden;
     border-radius: 0.375rem;
     background: var(--bg-elevated);
     color: #fff;
-  }
-
-  /* Hide when the leftover slot cannot fit the minimum 16:9 width. */
-  @container menu-feature-slot (max-width: 13.99rem) {
-    .site-menu__feature {
-      display: none;
-    }
-  }
-
-  @container menu-feature-slot (max-height: 7.875rem) {
-    .site-menu__feature {
-      display: none;
-    }
   }
 
   .site-menu__feature-media {
@@ -1350,25 +1336,16 @@
 
   .hero__media {
     position: relative;
-    flex: 1 1 auto;
-    align-self: end;
-    width: min(100%, 52rem);
+    flex: 0 0 auto;
+    align-self: stretch;
+    width: 100%;
     max-width: 100%;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
+    min-width: min(100%, 18rem);
+    aspect-ratio: 21 / 9;
+    height: auto;
     overflow: hidden;
     border-radius: 0.375rem;
     background: var(--bg);
-  }
-
-  @media (min-width: 1100px) {
-    .hero__media {
-      flex: 1 1 0;
-      height: 0;
-      min-height: 18rem;
-      width: min(100%, 58rem);
-      aspect-ratio: 2.35 / 1;
-    }
   }
 
   .hero__video,
@@ -2114,14 +2091,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3rem;
-    padding: 0.7rem 1.55rem;
+    min-height: 3.1rem;
+    padding: 0.85rem 1.6rem;
     border: 1px solid #f0f0f0;
     border-radius: 0.375rem;
     color: #f0f0f0;
     font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
     opacity: 0;
@@ -2567,16 +2544,20 @@
       border-radius: 0.1875rem;
     }
 
+    /* Shared mobile control size; hero + nav stay intentionally smaller. */
+    .btn:not(.hero__cta):not(.service__cta),
+    .studio__explore,
+    .cta-band__submit,
+    .about-hero__link {
+      min-height: 2.85rem;
+      padding: 0.7rem 1.35rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+    }
+
     .disciplines__grid {
       grid-template-columns: 1fr;
       gap: 0.85rem;
-    }
-
-    .hero__media {
-      width: 100%;
-      max-width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 0;
     }
 
     .hero__top {
@@ -2651,11 +2632,6 @@
       font-size: clamp(1.65rem, 8.2vw, 2.2rem);
     }
 
-    .studio__explore {
-      min-height: 2.7rem;
-      padding: 0.55rem 1.25rem;
-      font-size: 0.72rem;
-    }
 
     .studio-card h3,
     .work-card__meta h3 {
@@ -3386,6 +3362,29 @@
     border-bottom: 2px dashed rgba(197, 202, 211, 0.45);
   }
 
+  .service__hero--statement {
+    border-bottom: 0;
+  }
+
+  .service__statement {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: min(16ch, 100%);
+    font-family: "Satoshi", theme('fontFamily.sans');
+    font-size: clamp(2.05rem, 5.2vw, 3.75rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    color: #f0f0f0;
+    overflow-wrap: anywhere;
+  }
+
+  .service__hero--statement .service__hero-row {
+    align-items: flex-end;
+  }
+
   .service__hero--media {
     isolation: isolate;
     overflow: hidden;
@@ -3506,6 +3505,16 @@
   .service__offerings li {
     padding: 1.15rem 1.25rem 1.15rem 0;
     border-bottom: 1px solid rgba(197, 202, 211, 0.16);
+  }
+
+  .service__offerings li:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 901px) {
+    .service__offerings li:nth-last-child(2):nth-child(odd) {
+      border-bottom: 0;
+    }
   }
 
   .service__offerings li:nth-child(even) {
@@ -3638,6 +3647,10 @@
     line-height: 1.45;
   }
 
+  .service__exclusions li:last-child {
+    border-bottom: 0;
+  }
+
   .service__addons {
     list-style: none;
     margin: 1rem 0 0;
@@ -3656,6 +3669,10 @@
     margin: 0;
     padding: 0.95rem 0;
     border-bottom: 1px solid rgba(197, 202, 211, 0.16);
+  }
+
+  .service__addons li:last-child {
+    border-bottom: 0;
   }
 
   .service__addons h3 {
@@ -4295,16 +4312,8 @@
 
   .services-hub__cta {
     width: max-content;
-    min-height: 2.45rem;
     margin-top: clamp(1.5rem, 3vw, 2rem);
-    padding: 0.5rem 1.1rem;
-    gap: 0.45rem;
-    font-size: 0.68rem;
-  }
-
-  .services-hub__cta .hero__cta-icon {
-    width: 1.05rem;
-    height: 1.05rem;
+    gap: 0.55rem;
   }
 
   .services-hub__aside {
@@ -4475,39 +4484,46 @@
     gap: 0;
     width: 100%;
     min-width: 0;
-  }
-
-  .services-hub__rates li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.85rem 1rem;
-    align-items: start;
-    width: 100%;
-    min-width: 0;
-    padding: 0.95rem 0;
     border-top: 1px solid rgba(15, 23, 42, 0.12);
   }
 
-  .services-hub__rates li:last-child {
+  .services-hub__rates li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0.95rem 0;
     border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  }
+
+  .services-hub__rates li:last-child {
+    border-bottom: 0;
   }
 
   .services-hub__rates li > div {
     min-width: 0;
+    flex: 1 1 12rem;
   }
 
   .services-hub__rates strong {
     display: block;
     margin-bottom: 0.25rem;
     color: var(--bg);
+    font-family: "Satoshi", theme('fontFamily.sans');
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
     overflow-wrap: anywhere;
   }
 
   .services-hub__rates span {
     color: rgba(15, 23, 42, 0.62);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     line-height: 1.45;
     overflow-wrap: break-word;
   }
@@ -4515,8 +4531,9 @@
   .services-hub__rates em {
     font-style: normal;
     color: var(--bg);
-    font-size: 0.92rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     white-space: nowrap;
     text-align: right;
   }
@@ -5006,6 +5023,10 @@
     border-bottom: 1px solid rgba(197, 202, 211, 0.16);
   }
 
+  .project-detail__deliverables-list li:last-child {
+    border-bottom: 0;
+  }
+
   .project-detail__deliverables-index {
     color: #a3a3a3;
     font-size: 0.78rem;
@@ -5158,7 +5179,8 @@
       grid-template-columns: 1fr;
     }
 
-    .service__hero-row {
+    .service__hero-row,
+    .service__hero--statement .service__hero-row {
       flex-direction: column;
       align-items: flex-start;
     }
@@ -5166,6 +5188,22 @@
     .service__cta {
       width: 100%;
       justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.7rem 1.15rem;
+      font-size: 0.72rem;
+      gap: 0.5rem;
+    }
+
+    .service__cta .hero__cta-icon {
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    .service__statement {
+      max-width: 100%;
+      font-size: clamp(1.65rem, 8.2vw, 2.2rem);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .service__offerings {
@@ -5411,75 +5449,43 @@
       border-bottom: 0;
     }
 
-    .services-hub__care-section {
-      overflow-x: clip;
-    }
-
     .services-hub__care {
       gap: 1.15rem;
     }
 
     .services-hub__care-track {
-      display: block;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
       width: 100%;
       min-width: 0;
     }
 
     .services-hub__care-panel {
-      display: none;
+      display: block;
       width: 100%;
       min-width: 0;
     }
 
-    .services-hub__care-panel.is-active {
-      display: block;
-    }
-
     .services-hub__care-nav {
-      display: flex;
-      justify-content: flex-start;
-      gap: 0.45rem;
-      margin-top: 0.15rem;
-    }
-
-    .services-hub__care-nav-btn {
-      display: grid;
-      place-items: center;
-      width: 2.5rem;
-      height: 2.5rem;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      border-radius: 0.25rem;
-      background: #c5cedc;
-      color: #0b1220;
-      cursor: pointer;
-      transition: background 0.25s var(--nav-ease), border-color 0.25s var(--nav-ease);
-    }
-
-    .services-hub__care-nav-btn svg {
-      width: 1.1rem;
-      height: 1.1rem;
-      max-width: none;
-    }
-
-    .services-hub__care-nav-btn:hover {
-      background: #b8c3d4;
-      border-color: rgba(15, 23, 42, 0.22);
-    }
-
-    .services-hub__care-nav-btn:focus-visible {
-      outline: 2px solid #0b1220;
-      outline-offset: 2px;
+      display: none;
     }
 
     .services-hub__rates li {
-      grid-template-columns: minmax(0, 1fr) minmax(0, auto);
-      gap: 0.65rem 0.85rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .services-hub__rates li > div {
+      flex: none;
+      width: 100%;
     }
 
     .services-hub__rates em {
       white-space: normal;
       overflow-wrap: anywhere;
-      max-width: 9.5rem;
+      text-align: left;
     }
 
     .work-filters {
@@ -8050,7 +8056,7 @@ html.is-page-ready [data-page-content] {
 
 .load-more {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 

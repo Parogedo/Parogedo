@@ -11,9 +11,9 @@
 
 {% block extra_head %}
 <style>
-  /* Critical: show skeleton before first paint if main CSS is cached mid-parse */
-  html.has-skeleton [data-page-skeleton]{display:block}
-  html.has-skeleton [data-page-content]{position:absolute;width:100%;opacity:0;pointer-events:none}
+ /* Critical: show skeleton before first paint if main CSS is cached mid-parse */
+ html.has-skeleton [data-page-skeleton]{display:block}
+ html.has-skeleton [data-page-content]{position:absolute;width:100%;opacity:0;pointer-events:none}
 </style>
 <script>document.documentElement.classList.add("has-skeleton");</script>
 {% endblock %}
@@ -22,17 +22,17 @@
 {% include "partials/skeletons/work.html" %}
 
 <div data-page-content>
-  <section class="work-hero" aria-label="Work">
-    <div class="shell work-hero__inner">
-      <h1 class="work-hero__title">Work</h1>
-      <p class="work-hero__lede">
-        Selected websites, apps, business software, and AI automation —
-        including client projects, demo products you can explore, and venture partnerships.
-      </p>
-    </div>
-  </section>
+ <section class="work-hero" aria-label="Work">
+ <div class="shell work-hero__inner">
+ <h1 class="work-hero__title">Work</h1>
+ <p class="work-hero__lede">
+ Selected websites, apps, business software, and AI automation . 
+ including client projects, demo products you can explore, and venture partnerships.
+ </p>
+ </div>
+ </section>
 
-  <section
+ <section
     class="work-main"
     aria-labelledby="work-grid-heading"
     data-work-board
@@ -40,62 +40,62 @@
     data-active-category="{{ active_category|default:'all' }}"
     data-total-count="{{ total_count|default:0 }}"
   >
-    <div class="shell">
-      <div class="work-filters" data-work-filters role="tablist" aria-label="Filter work by category">
-        {% for filter in work_filters %}
-          <button
+ <div class="shell">
+ <div class="work-filters" data-work-filters role="tablist" aria-label="Filter work by category">
+ {% for filter in work_filters %}
+ <button
             type="button"
             class="work-filters__btn{% if filter.id == active_category or not active_category and filter.id == 'all' %} is-active{% endif %}"
             data-work-filter="{{ filter.id }}"
             aria-pressed="{% if filter.id == active_category or not active_category and filter.id == 'all' %}true{% else %}false{% endif %}"
           >
-            {{ filter.label }}
-          </button>
-        {% endfor %}
-      </div>
+ {{ filter.label }}
+ </button>
+ {% endfor %}
+ </div>
 
-      <h2 id="work-grid-heading" class="visually-hidden">All work</h2>
+ <h2 id="work-grid-heading" class="visually-hidden">All work</h2>
 
-      <div class="content-status" data-work-status hidden>
-        <p class="content-status__copy" data-work-status-copy></p>
-      </div>
+ <div class="content-status" data-work-status hidden>
+ <p class="content-status__copy" data-work-status-copy></p>
+ </div>
 
-      <ul class="work-grid" data-work-grid>
-        {% include "website/partials/work_cards.html" with projects=projects start_index=0 %}
-      </ul>
+ <ul class="work-grid" data-work-grid>
+ {% include "website/partials/work_cards.html" with projects=projects start_index=0 %}
+ </ul>
 
-      <div class="empty-state" data-work-empty {% if total_count %}hidden{% endif %}>
-        <p class="empty-state__title">No projects to show here yet</p>
-        <p class="empty-state__copy">Try another filter, or check back soon for new case studies.</p>
-        <button type="button" class="empty-state__action" data-work-empty-reset>View all</button>
-      </div>
+ <div class="empty-state" data-work-empty {% if total_count %}hidden{% endif %}>
+ <p class="empty-state__title">No projects to show here yet</p>
+ <p class="empty-state__copy">Try another filter, or check back soon for new case studies.</p>
+ <button type="button" class="empty-state__action" data-work-empty-reset>View all</button>
+ </div>
 
-      {% if page_data.has_next %}
-        <div class="load-more" data-work-more-wrap>
-          <button
+ {% if page_data.has_next %}
+ <div class="load-more" data-work-more-wrap>
+ <button
             type="button"
             class="btn btn--dark load-more__btn"
             data-work-more
             data-next-page="{{ page_data.next_page }}"
           >
-            Load more projects
-          </button>
-        </div>
-      {% else %}
-        <div class="load-more" data-work-more-wrap hidden>
-          <button
+ Load more projects
+ </button>
+ </div>
+ {% else %}
+ <div class="load-more" data-work-more-wrap hidden>
+ <button
             type="button"
             class="btn btn--dark load-more__btn"
             data-work-more
             data-next-page="2"
           >
-            Load more projects
-          </button>
-        </div>
-      {% endif %}
-    </div>
-  </section>
+ Load more projects
+ </button>
+ </div>
+ {% endif %}
+ </div>
+ </section>
 
-  {% include "partials/cta_band.html" %}
+ {% include "partials/cta_band.html" %}
 </div>
 {% endblock %}

@@ -12,7 +12,7 @@ SITE_FAQS = [
         'question': 'Where are you based?',
         'answer': (
             'Parogedo is based in Nairobi. We work with operators and founders across '
-            'Kenya and the region — on-site or remotely, depending on what the brief needs.'
+            'Kenya and the region, on site or remotely, depending on what the brief needs.'
         ),
     },
     {
@@ -22,7 +22,7 @@ SITE_FAQS = [
             'custom web apps); App Development (companion apps, field tools, and platforms); '
             'Business Software (operations systems, modules, and reporting); and AI Automation '
             '(workflows, assistants, and document pipelines). We also partner selectively '
-            'through Ventures — expertise for an agreed stake.'
+            'through Ventures for an agreed stake.'
         ),
     },
     {
@@ -30,14 +30,14 @@ SITE_FAQS = [
         'answer': (
             'Share the problem, goals, timeline, and any systems you already use. '
             'We’ll reply within 24 business hours with a package, quote, or clear next '
-            'step — no hidden fees.'
+            'step. No hidden fees.'
         ),
     },
     {
         'question': 'Do you work outside Nairobi?',
         'answer': (
             'Yes. We’re rooted in Nairobi but work with teams across Kenya and East Africa. '
-            'Delivery can be remote or on-site; travel and logistics are scoped into the '
+            'Delivery can be remote or on site; travel and logistics are scoped into the '
             'quote when needed.'
         ),
     },
@@ -45,7 +45,7 @@ SITE_FAQS = [
         'question': 'How soon can you start?',
         'answer': (
             'Timing depends on the brief and our current slate. Once we understand the '
-            'project, we’ll propose a realistic schedule — from first call to delivery — '
+            'project, we’ll propose a realistic schedule from first call to delivery, '
             'and keep you updated as dates lock in.'
         ),
     },

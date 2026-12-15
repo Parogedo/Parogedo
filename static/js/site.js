@@ -536,40 +536,6 @@
     start();
   }
 
-  // Services: Hosting & care panels on mobile
-  const careRoot = document.querySelector("[data-care-carousel]");
-  if (careRoot) {
-    const panels = Array.from(careRoot.querySelectorAll("[data-care-panel]"));
-    const prevBtn = careRoot.querySelector("[data-care-prev]");
-    const nextBtn = careRoot.querySelector("[data-care-next]");
-    const mobileQuery = window.matchMedia("(max-width: 640px)");
-    let index = Math.max(
-      0,
-      panels.findIndex((panel) => panel.classList.contains("is-active"))
-    );
-
-    const show = (nextIndex) => {
-      if (!panels.length) return;
-      index = ((nextIndex % panels.length) + panels.length) % panels.length;
-      panels.forEach((panel, i) => {
-        panel.classList.toggle("is-active", i === index);
-      });
-    };
-
-    const sync = () => {
-      if (!mobileQuery.matches) {
-        panels.forEach((panel) => panel.classList.add("is-active"));
-        return;
-      }
-      show(index);
-    };
-
-    prevBtn?.addEventListener("click", () => show(index - 1));
-    nextBtn?.addEventListener("click", () => show(index + 1));
-    mobileQuery.addEventListener?.("change", sync);
-    sync();
-  }
-
   // Studio section: scroll-scrub cards + explore CTA (DGICOLLEKTIVE pattern)
   const studioCards = [...document.querySelectorAll("[data-studio-card]")];
   const studioExplore = document.querySelector("[data-studio-explore]");

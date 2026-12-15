@@ -16,43 +16,43 @@ SERVICE_VERTICALS = [
     {
         'title': 'Websites',
         'problem': (
-            'Custom modern websites, responsive web apps, and landing pages — '
-            'for businesses that need a fast, high-converting online presence.'
+            'Custom modern websites, responsive web apps, and landing pages '
+            'for businesses that need a fast, high converting online presence.'
         ),
         'starting_price': 'KSh 25,000',
         'url_name': 'website:service_web_digital',
         'image': 'img/service-websites.svg',
-        'scope_summary': 'Launchpad sites, Growth & CMS builds, and e-commerce / portals.',
-        'tiers': ['Launchpad (Starter)', 'Growth & CMS', 'E-Commerce / Portal'],
+        'scope_summary': 'Launchpad sites, Growth & CMS builds, and online shops or portals.',
+        'tiers': ['Launchpad (Starter)', 'Growth & CMS', 'Online shop / Portal'],
     },
     {
         'title': 'App Development',
         'problem': (
-            'Native and cross-platform mobile apps — '
+            'Native and cross platform mobile apps '
             'for teams that need field tools, customer apps, or internal workflows on phone and tablet.'
         ),
         'starting_price': 'KSh 90,000',
         'url_name': 'website:service_app_development',
         'image': 'img/service-apps.svg',
-        'scope_summary': 'Companion / MVP apps, transactional apps, and full-scale platforms.',
-        'tiers': ['Companion / MVP App', 'Transactional App', 'Full-Scale Platform'],
+        'scope_summary': 'Companion MVP apps, transactional apps, and full scale platforms.',
+        'tiers': ['Companion MVP App', 'Transactional App', 'Full Scale Platform'],
     },
     {
         'title': 'Business Software',
         'problem': (
-            'Custom business software and database backends — '
+            'Custom business software and database backends '
             'for teams that want stock, sales, staff, and reporting to run in one place.'
         ),
         'starting_price': 'KSh 85,000',
         'url_name': 'website:service_business_software',
         'image': 'img/service-software.svg',
-        'scope_summary': 'Operations Core, SME Business Suite, and custom platform / SaaS builds.',
+        'scope_summary': 'Operations Core, SME Business Suite, and custom platform or SaaS builds.',
         'tiers': ['Operations Core', 'SME Business Suite', 'Custom Platform / SaaS'],
     },
     {
         'title': 'AI Automation',
         'problem': (
-            'Automated AI workflows, assistants, and document pipelines — '
+            'Automated AI workflows, assistants, and document pipelines '
             'for businesses that want to cut repetitive work without adding headcount.'
         ),
         'starting_price': 'KSh 25,000',
@@ -78,10 +78,10 @@ CASE_STUDIES = [
         'title': 'Coastal Grill Ordering Hub',
         'category': 'Websites',
         'category_id': 'web',
-        'problem': 'Phone-only orders and lost tickets during peak dinner service.',
+        'problem': 'Phone only orders and lost tickets during peak dinner service.',
         'outcome': (
             'A Mombasa grill replaced phone chaos with digital orders, kitchen routing, '
-            'and M-Pesa confirmation — so peak Friday nights stop losing tickets and payments.'
+            'and M-Pesa confirmation, so peak Friday nights stop losing tickets and payments.'
         ),
         'card_color': '#1e3a8a',
         'hero_video': 'video/work/coastal-grill-ordering-hub.mp4',
@@ -107,23 +107,23 @@ CASE_STUDIES = [
             'was next without shouting across the pass.'
         ),
         'challenge_points': [
-            'Peak service (Fri–Sat 7–10pm) routinely lost or duplicated handwritten tickets',
+            'Peak service (Fri to Sat 7 to 10pm) routinely lost or duplicated handwritten tickets',
             'M-Pesa payments were checked manually in the host’s phone after the fact',
-            'Kitchen had no shared queue — cooks asked hosts which plate was next',
+            'Kitchen had no shared queue, cooks asked hosts which plate was next',
             'Managers could not resolve “I paid but never got food” disputes with a clear trail',
             'Changing the menu meant reprinting paper sheets and updating three WhatsApp statuses',
         ],
         'architecture': (
             'We did not replace the restaurant with a delivery marketplace. We replaced the fragile '
-            'middle: capture, pay, and release to the kitchen. Guests order from a phone-friendly '
+            'middle: capture, pay, and release to the kitchen. Guests order from a phone friendly '
             'web app (table or pickup). Django writes each order to PostgreSQL. Safaricom Daraja '
             'STK Push collects payment; IPN confirms before the kitchen ticket appears. HTMX keeps '
             'the staff board live without a heavy SPA the floor team would ignore.'
         ),
         'approach_points': [
-            'One ledger for orders and payments — no parallel WhatsApp “truth”',
+            'One ledger for orders and payments, no parallel WhatsApp “truth”',
             'Kitchen only sees paid (or explicitly waived) tickets',
-            'Roles for host, kitchen, and owner — not everyone edits the menu',
+            'Roles for host, kitchen, and owner, not everyone edits the menu',
             'Ship the dinner rush path first; loyalty and delivery waited for later',
         ],
         'phases': [
@@ -131,14 +131,14 @@ CASE_STUDIES = [
                 'title': 'Weeks 1 to 2: Map the rush',
                 'body': (
                     'We sat Friday service, timed phone calls, and listed every failure mode. '
-                    'Scope locked to dine-in table orders, pickup, STK pay, and a kitchen board.'
+                    'Scope locked to dine in table orders, pickup, STK pay, and a kitchen board.'
                 ),
             },
             {
                 'title': 'Weeks 3 to 4: Build the spine',
                 'body': (
                     'Menu, cart, checkout, Daraja sandbox, and staff board. Kitchen staff trained '
-                    'on a spare tablet during afternoon prep — not during Saturday peak.'
+                    'on a spare tablet during afternoon prep, not during Saturday peak.'
                 ),
             },
             {
@@ -154,11 +154,11 @@ CASE_STUDIES = [
             'Kitchen operations board with status transitions (new → preparing → ready → served)',
             'M-Pesa STK Push, IPN validation, and a payment reconciliation log tied to order IDs',
             'Host/admin tools for menu items, modifiers, 86’d dishes, and daily sales summaries',
-            'Role-based access so kitchen cannot edit prices and hosts cannot void without a reason',
+            'Role based access so kitchen cannot edit prices and hosts cannot void without a reason',
             'Handover pack: repo, hosting, Daraja credentials, and a short runbook for shift leads',
         ],
         'impact': [
-            'Handwritten tickets dropped out of Friday–Saturday peak within two weekends of go-live',
+            'Handwritten tickets dropped out of Friday to Saturday peak within two weekends of go live',
             'Payment confirmation moved from “check my phone” to under ~15 seconds after STK accept',
             'Managers gained searchable order and payment history for walk-up disputes',
             'Menu changes (sold out, price tweak) became a two-minute admin task instead of a reprint',
@@ -166,27 +166,27 @@ CASE_STUDIES = [
         'gallery': [
             {
                 'image': 'img/work/coastal-grill/kitchen-board.jpg',
-                'caption': 'Kitchen board — paid orders with station notes and status taps.',
+                'caption': 'Kitchen board, paid orders with station notes and status taps.',
             },
             {
                 'image': 'img/work/coastal-grill/payment-ledger.jpg',
-                'caption': 'Payment ledger — STK references matched to order totals.',
+                'caption': 'Payment ledger. STK references matched to order totals.',
             },
             {
                 'image': 'img/work/coastal-grill/menu-admin.jpg',
-                'caption': 'Menu admin — toggle availability without calling a developer.',
+                'caption': 'Menu admin, toggle availability without calling a developer.',
             },
             {
                 'image': 'img/work/coastal-grill/guest-checkout.jpg',
-                'caption': 'Guest checkout — table or pickup on mobile Wi-Fi.',
+                'caption': 'Guest checkout, table or pickup on mobile Wi-Fi.',
             },
             {
                 'image': 'img/work/coastal-grill/daily-summary.jpg',
-                'caption': 'Daily summary — orders, M-Pesa settles, and voids.',
+                'caption': 'Daily summary, orders, M-Pesa settles, and voids.',
             },
             {
                 'image': 'img/work/coastal-grill/host-floor.jpg',
-                'caption': 'Host floor view — open tables and payment state at a glance.',
+                'caption': 'Host floor view, open tables and payment state at a glance.',
             },
         ],
     },
@@ -197,11 +197,11 @@ CASE_STUDIES = [
         'category_id': 'apps',
         'kind': 'demo',
         'problem': (
-            'Field teams still close jobs on paper — photos, notes, and sign-off never land in one place.'
+            'Field teams still close jobs on paper, photos, notes, and sign off never land in one place.'
         ),
         'outcome': (
             'A Parogedo demo product: a mobile job-card app for logging visits, attaching photos, '
-            'and capturing client sign-off before the team leaves site.'
+            'and capturing client sign off before the team leaves site.'
         ),
         'card_color': '#0f766e',
         'hero_image': None,
@@ -209,33 +209,33 @@ CASE_STUDIES = [
         'stack': ['React Native', 'Expo', 'Django', 'PostgreSQL', 'S3-compatible storage'],
         'industry': 'Field operations',
         'services_delivered': [
-            'Cross-platform mobile app',
-            'Offline-friendly job cards',
-            'Photo evidence and sign-off',
+            'Cross platform mobile app',
+            'Offline friendly job cards',
+            'Photo evidence and sign off',
         ],
         'delivery_sla': 'Demo product',
         'challenge': (
             'Many small operators still close field jobs on WhatsApp threads and paper forms. '
-            'Photos get lost, sign-off is a scribble on a carbon copy, and the office only learns '
-            'what happened when someone types it up later — if they remember.'
+            'Photos get lost, sign off is a scribble on a carbon copy, and the office only learns '
+            'what happened when someone types it up later, if they remember.'
         ),
         'challenge_points': [
             'Visit notes and photos live in personal phone galleries and chat threads',
-            'Client sign-off is hard to prove when disputes appear days later',
+            'Client sign off is hard to prove when disputes appear days later',
             'Office staff rebuild job history manually from incomplete messages',
             'Supervisors cannot see which jobs are open, blocked, or complete in real time',
         ],
         'architecture': (
-            'JobCard Mobile is a Parogedo-built demo product, not a commissioned client project. '
+            'JobCard Mobile is a Parogedo built demo product, not a commissioned client project. '
             'It shows how we scope a field app: authenticated technicians, job cards with status, '
-            'on-device photo capture, and a simple sign-off step that locks the record. '
+            'on-device photo capture, and a simple sign off step that locks the record. '
             'A lightweight Django API stores jobs and media; the mobile client is built for phone-first use.'
         ),
         'approach_points': [
-            'Ship the close-out path first — open job, add notes/photos, capture sign-off',
+            'Ship the close-out path first, open job, add notes/photos, capture sign off',
             'Keep the UI readable outdoors: large taps, short forms, clear status',
             'Treat the demo as a product sample visitors can explore when a public link is live',
-            'No invented client story — this is our own solution sample',
+            'No invented client story, this is our own solution sample',
         ],
         'phases': [
             {
@@ -247,7 +247,7 @@ CASE_STUDIES = [
             {
                 'title': 'Mobile build',
                 'body': (
-                    'React Native screens for queue, job detail, media capture, and sign-off, '
+                    'React Native screens for queue, job detail, media capture, and sign off, '
                     'backed by a Django API and object storage for photos.'
                 ),
             },
@@ -260,20 +260,20 @@ CASE_STUDIES = [
             },
         ],
         'deliverables': [
-            'Technician job queue with open, in-progress, and completed states',
+            'Technician job queue with open, in progress, and completed states',
             'Job detail with notes, timestamps, and photo attachments',
-            'Client sign-off capture that locks the completed card',
+            'Client sign off capture that locks the completed card',
             'API and storage for jobs and media suitable for a production handoff later',
         ],
         'impact': [
             'Shows a complete field close-out flow without relying on chat archaeology',
             'Gives prospects a concrete sample of how we build mobile products',
-            'Keeps the portfolio honest — labelled as a demo product, not a client case study',
+            'Keeps the portfolio honest, labelled as a demo product, not a client case study',
         ],
         'showcase': [
             {'label': 'Job queue', 'detail': 'Today’s cards with clear status chips.'},
-            {'label': 'On-site capture', 'detail': 'Notes and photos attached before leave-site.'},
-            {'label': 'Sign-off', 'detail': 'Client confirmation that locks the completed job.'},
+            {'label': 'On site capture', 'detail': 'Notes and photos attached before leave site.'},
+            {'label': 'Sign off', 'detail': 'Client confirmation that locks the completed job.'},
         ],
     },
     {
@@ -281,8 +281,8 @@ CASE_STUDIES = [
         'title': 'Wholesale Stock Ledger',
         'category': 'Business Software',
         'category_id': 'software',
-        'problem': 'Multi-clerk stock counts living in disconnected Excel sheets.',
-        'outcome': 'Unified stock-in / stock-out system with role permissions and PDF invoices.',
+        'problem': 'Multi clerk stock counts living in disconnected Excel sheets.',
+        'outcome': 'Unified stock in / stock out system with role permissions and PDF invoices.',
         'card_color': '#3b82f6',
         'stack': ['Django', 'React', 'PostgreSQL', 'PDF Export'],
         'industry': 'Retail & Wholesale',
@@ -294,25 +294,25 @@ CASE_STUDIES = [
             'and managers could not see who changed a quantity or when.'
         ),
         'architecture': (
-            'We engineered a browser-based operations system with role-based access (Admin, Clerk, '
+            'We engineered a browser-based operations system with role based access (Admin, Clerk, '
             'Viewer), a normalized product and movement schema in PostgreSQL, and a React interface '
             'for fast search and filtering. Stock movements are immutable ledger events; invoices '
             'render from the same transaction data.'
         ),
         'deliverables': [
-            'Product catalogue with SKU search and low-stock thresholds',
-            'Stock-in / stock-out workflows with clerk attribution',
+            'Product catalogue with SKU search and low stock thresholds',
+            'Stock in / stock out workflows with clerk attribution',
             'Role permissions and audit log of quantity changes',
             'Branded PDF invoices and CSV export for accounting',
         ],
         'impact': [
             'Removed overnight spreadsheet reconciliation between clerks',
             'Cut invoice preparation from ~12 minutes to under 1 minute per sale',
-            'Gave ownership a single headquarters view of on-hand stock',
+            'Gave ownership a single headquarters view of on hand stock',
         ],
         'showcase': [
             {'label': 'Stock movements', 'detail': 'Immutable ledger rows with clerk and timestamp.'},
-            {'label': 'KPI dashboard', 'detail': 'On-hand value, low-stock SKUs, and daily sales.'},
+            {'label': 'KPI dashboard', 'detail': 'On hand value, low stock SKUs, and daily sales.'},
             {'label': 'Invoice PDF', 'detail': 'Branded output generated from confirmed sales.'},
         ],
     },
@@ -322,7 +322,7 @@ CASE_STUDIES = [
         'category': 'Business Software',
         'category_id': 'software',
         'problem': 'Admissions inquiries sitting unanswered overnight on WhatsApp.',
-        'outcome': 'After-hours WhatsApp qualification with CRM logging and morning follow-up queues.',
+        'outcome': 'After hours WhatsApp qualification with CRM logging and morning follow up queues.',
         'card_color': '#1e40af',
         'partnership': {
             'name': 'Elimu House',
@@ -338,7 +338,7 @@ CASE_STUDIES = [
             'staff started each morning reconstructing conversations from chat history.'
         ),
         'architecture': (
-            'We built a multi-step automation: Meta WhatsApp Cloud API intake, an n8n workflow for '
+            'We built a multi step automation: Meta WhatsApp Cloud API intake, an n8n workflow for '
             'qualification questions, a small RAG layer over programme and fee documents for accurate '
             'answers, and PostgreSQL storage of every lead with status for the morning queue. '
             'Human handoff triggers when the parent requests a counsellor.'
@@ -351,12 +351,12 @@ CASE_STUDIES = [
         ],
         'impact': [
             'First response time after hours reduced from hours to under 10 seconds',
-            'Admissions staff start the day with a prioritized follow-up list',
+            'Admissions staff start the day with a prioritized follow up list',
             'Repeated fee and timetable questions answered without waking staff',
         ],
         'showcase': [
-            {'label': 'WhatsApp flow', 'detail': 'Qualification paths for primary vs. secondary programmes.'},
-            {'label': 'Lead queue', 'detail': 'Status board for new, qualified, and handed-off inquiries.'},
+            {'label': 'WhatsApp flow', 'detail': 'Qualification paths for primary vs, secondary programmes.'},
+            {'label': 'Lead queue', 'detail': 'Status board for new, qualified, and handed off inquiries.'},
             {'label': 'Knowledge hits', 'detail': 'Retrieved fee and calendar passages with source labels.'},
         ],
     },
@@ -372,7 +372,7 @@ CASE_STUDIES = [
         'industry': 'Healthcare',
         'services_delivered': ['Custom Web Application', 'Payment Gateway Integration'],
         'delivery_sla': '5 weeks',
-        'challenge': 'A busy clinic booked patients by phone and WhatsApp. Two receptionists often double-booked the same slot, and no-shows filled mornings.',
+        'challenge': 'A busy clinic booked patients by phone and WhatsApp. Two receptionists often double-booked the same slot, and no shows filled mornings.',
         'architecture': 'A shared booking calendar with deposit holds via M-Pesa and automated SMS reminders before each visit.',
         'deliverables': [
             'Public booking page with doctor and slot selection',
@@ -381,8 +381,8 @@ CASE_STUDIES = [
             'SMS reminder 24 hours before appointment',
         ],
         'impact': [
-            'Double-bookings dropped to near zero',
-            'No-show rate fell after deposit + reminder flow',
+            'Double bookings dropped to near zero',
+            'No show rate fell after deposit + reminder flow',
             'Reception spent less time juggling chat threads',
         ],
         'showcase': [
@@ -414,7 +414,7 @@ CASE_STUDIES = [
         'impact': [
             'Dispatchers stopped relying on memory for van assignment',
             'Client “where is my order” calls dropped sharply',
-            'End-of-day reports generated without spreadsheet cleanup',
+            'End of day reports generated without spreadsheet cleanup',
         ],
         'showcase': [
             {'label': 'Dispatch board', 'detail': 'Jobs dragged to available drivers.'},
@@ -434,7 +434,7 @@ CASE_STUDIES = [
         'industry': 'Hospitality',
         'services_delivered': ['AI Starter', 'WhatsApp AI Assistant'],
         'delivery_sla': '2 weeks',
-        'challenge': 'Night desk staff answered the same questions about Wi-Fi, breakfast, and checkout while juggling check-ins.',
+        'challenge': 'Night desk staff answered the same questions about Wi-Fi, breakfast, and checkout while juggling check ins.',
         'architecture': 'A WhatsApp assistant grounded in the hotel handbook, with human handoff for complaints and bookings.',
         'deliverables': [
             'WhatsApp FAQ bot trained on hotel policies',
@@ -495,21 +495,21 @@ CASE_STUDIES = [
         'services_delivered': ['Business Starter', 'Dynamic PDF Generation'],
         'delivery_sla': '5 weeks',
         'challenge': 'Pharmacists found expired stock during shelf walks. Reorders were guessed from memory.',
-        'architecture': 'Batch-level inventory with expiry alerts and a simple reorder list for suppliers.',
+        'architecture': 'Batch level inventory with expiry alerts and a simple reorder list for suppliers.',
         'deliverables': [
             'Batch and expiry register',
-            'Low-stock and near-expiry alerts',
+            'Low stock and near expiry alerts',
             'Supplier reorder PDF',
         ],
         'impact': [
-            'Near-expiry items surfaced weeks earlier',
-            'Reorders based on real on-hand batches',
-            'Less write-off waste at month end',
+            'Near expiry items surfaced weeks earlier',
+            'Reorders based on real on hand batches',
+            'Less write off waste at month end',
         ],
         'showcase': [
             {'label': 'Batch list', 'detail': 'Lots sorted by expiry date.'},
             {'label': 'Alerts', 'detail': 'Items due within 30 days.'},
-            {'label': 'Reorder PDF', 'detail': 'Supplier-ready purchase list.'},
+            {'label': 'Reorder PDF', 'detail': 'Supplier ready purchase list.'},
         ],
     },
     {
@@ -558,7 +558,7 @@ CASE_STUDIES = [
         'architecture': 'A brief form that fills a proposal template from a locked rate card, then exports PDF.',
         'deliverables': [
             'Internal brief intake form',
-            'Rate-card driven proposal draft',
+            'Rate card driven proposal draft',
             'PDF export for client send',
         ],
         'impact': [
@@ -568,8 +568,8 @@ CASE_STUDIES = [
         ],
         'showcase': [
             {'label': 'Brief form', 'detail': 'Scope, timeline, and package picks.'},
-            {'label': 'Draft', 'detail': 'Auto-filled sections ready to edit.'},
-            {'label': 'PDF', 'detail': 'Client-ready export.'},
+            {'label': 'Draft', 'detail': 'Auto filled sections ready to edit.'},
+            {'label': 'PDF', 'detail': 'Client ready export.'},
         ],
     },
     {
@@ -585,10 +585,10 @@ CASE_STUDIES = [
         'services_delivered': ['Custom Web Application', 'Transactional SMS Gateway'],
         'delivery_sla': '5 weeks',
         'challenge': 'Guards wrote every visitor name in a book. Residents complained about surprise guests and slow entry.',
-        'architecture': 'Residents pre-approve visitors by link; guards scan or search a digital pass list.',
+        'architecture': 'Residents pre approve visitors by link; guards scan or search a digital pass list.',
         'deliverables': [
             'Resident invite and approve flow',
-            'Guard check-in screen',
+            'Guard check in screen',
             'SMS pass code for visitors',
         ],
         'impact': [
@@ -604,32 +604,32 @@ CASE_STUDIES = [
     },
     {
         'slug': 'farm-coop-payments',
-        'title': 'Farm Co-op Payments',
+        'title': 'Farm Coop Payments',
         'category': 'Business Software',
         'category_id': 'software',
         'problem': 'Produce payouts calculated late on shared spreadsheets.',
-        'outcome': 'Delivery weigh-ins with automatic member payout sheets.',
+        'outcome': 'Delivery weigh ins with automatic member payout sheets.',
         'card_color': '#1e3a8a',
         'stack': ['Django', 'PostgreSQL', 'PDF Export'],
         'industry': 'Agriculture',
         'services_delivered': ['Business Professional'],
         'delivery_sla': '6 weeks',
-        'challenge': 'A co-op weighed produce on paper and paid members days later after spreadsheet math.',
-        'architecture': 'Weigh-in capture feeds member accounts and generates payout sheets for the treasurer.',
+        'challenge': 'A coop weighed produce on paper and paid members days later after spreadsheet math.',
+        'architecture': 'Weigh in capture feeds member accounts and generates payout sheets for the treasurer.',
         'deliverables': [
-            'Weigh-in and grade capture',
+            'Weigh in and grade capture',
             'Member delivery history',
             'Payout sheet PDF for the week',
         ],
         'impact': [
-            'Payouts calculated the same day as weigh-in close',
+            'Payouts calculated the same day as weigh in close',
             'Members could see their delivery history',
             'Treasurer stopped rebuilding the spreadsheet weekly',
         ],
         'showcase': [
-            {'label': 'Weigh-in', 'detail': 'Capture weight, grade, and member.'},
-            {'label': 'Member view', 'detail': 'Season-to-date deliveries.'},
-            {'label': 'Payout sheet', 'detail': 'Weekly totals for cash-out.'},
+            {'label': 'Weigh in', 'detail': 'Capture weight, grade, and member.'},
+            {'label': 'Member view', 'detail': 'Season to date deliveries.'},
+            {'label': 'Payout sheet', 'detail': 'Weekly totals for cash out.'},
         ],
     },
     {
@@ -638,7 +638,7 @@ CASE_STUDIES = [
         'category': 'Business Software',
         'category_id': 'software',
         'problem': 'Support inbox mixing billing, bugs, and sales leads.',
-        'outcome': 'Auto-tagged tickets routed to the right queue.',
+        'outcome': 'Auto tagged tickets routed to the right queue.',
         'card_color': '#3b82f6',
         'stack': ['n8n', 'WhatsApp API', 'PostgreSQL'],
         'industry': 'SaaS Support',
@@ -667,28 +667,28 @@ CASE_STUDIES = [
         'title': 'Market Stall POS',
         'category': 'Websites',
         'category_id': 'web',
-        'problem': 'Cash sales with no stock link and no day-end report.',
-        'outcome': 'Phone-friendly POS with stock deduct and day close.',
+        'problem': 'Cash sales with no stock link and no day end report.',
+        'outcome': 'Phone friendly POS with stock deduct and day close.',
         'card_color': '#2563eb',
         'stack': ['Django', 'HTMX', 'M-Pesa'],
         'industry': 'Retail',
         'services_delivered': ['Custom Web Application', 'M-Pesa STK Integration'],
         'delivery_sla': '4 weeks',
-        'challenge': 'A market trader took cash and M-Pesa with no link to stock. Day-end was a calculator and a notebook.',
+        'challenge': 'A market trader took cash and M-Pesa with no link to stock. Day end was a calculator and a notebook.',
         'architecture': 'A phone POS that deducts stock on sale and closes the day with a totals report.',
         'deliverables': [
             'Mobile sale screen',
             'Stock deduct on confirmed sale',
-            'Day-close totals with M-Pesa and cash',
+            'Day close totals with M-Pesa and cash',
         ],
         'impact': [
             'Stock stayed aligned with sales',
-            'Day-end closed without a notebook',
+            'Day end closed without a notebook',
             'M-Pesa and cash split clearly',
         ],
         'showcase': [
             {'label': 'Sale screen', 'detail': 'Tap products and take payment.'},
-            {'label': 'Stock', 'detail': 'On-hand updates after each sale.'},
+            {'label': 'Stock', 'detail': 'On hand updates after each sale.'},
             {'label': 'Day close', 'detail': 'Cash vs M-Pesa totals.'},
         ],
     },
@@ -698,7 +698,7 @@ CASE_STUDIES = [
         'category': 'Business Software',
         'category_id': 'software',
         'venture': True,
-        'problem': 'A founder with deep farm-supply knowledge but no product team to ship a buyer marketplace.',
+        'problem': 'A founder with deep farm supply knowledge but no product team to ship a buyer marketplace.',
         'outcome': (
             'Venture partnership MVP: supplier listings, order requests, and M-Pesa confirmation '
             'so early buyers could trade without WhatsApp chaos.'
@@ -710,9 +710,9 @@ CASE_STUDIES = [
         'services_delivered': ['Venture partnership build', 'MVP marketplace', 'M-Pesa confirmation'],
         'delivery_sla': '10 weeks',
         'challenge': (
-            'The founder knew the farm-input trade and already had supplier relationships, but every '
+            'The founder knew the farm input trade and already had supplier relationships, but every '
             'order still moved on WhatsApp threads. Buyers could not see stock, payments were hard to '
-            'reconcile, and there was no technical co-founder to turn the idea into a product.'
+            'reconcile, and there was no technical cofounder to turn the idea into a product.'
         ),
         'challenge_points': [
             'Orders lived in personal chats with no shared ledger',
@@ -723,7 +723,7 @@ CASE_STUDIES = [
         'architecture': (
             'Under a venture partnership we scoped a thin MVP: supplier profiles, product listings, '
             'buyer order requests, and M-Pesa confirmation hooks. Equity and roles were written before '
-            'build. The founder owned go-to-market; we owned product and engineering through launch.'
+            'build. The founder owned go to market; we owned product and engineering through launch.'
         ),
         'approach_points': [
             'Written partnership terms before any development',
@@ -754,9 +754,9 @@ CASE_STUDIES = [
         'category': 'Business Software',
         'category_id': 'software',
         'venture': True,
-        'problem': 'A logistics founder running multi-stop deliveries on spreadsheets and phone calls.',
+        'problem': 'A logistics founder running multi stop deliveries on spreadsheets and phone calls.',
         'outcome': (
-            'Equity partnership MVP for dispatch boards, driver check-ins, and client ETAs '
+            'Equity partnership MVP for dispatch boards, driver check ins, and client ETAs '
             'so the first routes could run without a paper trail.'
         ),
         'card_color': '#2563eb',
@@ -777,19 +777,19 @@ CASE_STUDIES = [
             'Cash for a full custom platform was not available up front',
         ],
         'architecture': (
-            'As venture partners we built a dispatch MVP: route boards, driver check-ins, and '
+            'As venture partners we built a dispatch MVP: route boards, driver check ins, and '
             'WhatsApp ETA alerts. Scope and equity were agreed in writing. The founder kept '
             'customer and driver relationships; we delivered the product spine to launch.'
         ),
         'approach_points': [
             'Partnership agreement before code',
-            'MVP focused on board, check-in, and ETA only',
+            'MVP focused on board, check in, and ETA only',
             'Founder owned operations and driver onboarding',
             'Clear milestones from empty board to first live routes',
         ],
         'deliverables': [
             'Dispatch board with stops and driver assignment',
-            'Driver check-in flow for completed stops',
+            'Driver check in flow for completed stops',
             'WhatsApp ETA alerts to selected clients',
             'Basic admin for routes, drivers, and day status',
         ],
@@ -800,7 +800,7 @@ CASE_STUDIES = [
         ],
         'showcase': [
             {'label': 'Dispatch board', 'detail': 'Stops, drivers, and day status in one view.'},
-            {'label': 'Check-ins', 'detail': 'Drivers mark stops done without calling the office.'},
+            {'label': 'Check ins', 'detail': 'Drivers mark stops done without calling the office.'},
             {'label': 'ETA alerts', 'detail': 'WhatsApp updates for key client stops.'},
         ],
     },
@@ -812,7 +812,7 @@ CASE_STUDIES = [
         'venture': True,
         'problem': 'A clinic founder with demand for bookings but no technical partner to ship the product.',
         'outcome': (
-            'Venture-built booking desk with deposits and SMS reminders so patients stop '
+            'Venture built booking desk with deposits and SMS reminders so patients stop '
             'double-booking the front desk.'
         ),
         'card_color': '#1e40af',
@@ -835,7 +835,7 @@ CASE_STUDIES = [
         'architecture': (
             'Under venture terms we shipped a booking MVP: shared calendar, M-Pesa deposit holds, '
             'and SMS reminders. The founder led clinic operations and patient relationships; '
-            'we owned product planning through go-live.'
+            'we owned product planning through go live.'
         ),
         'approach_points': [
             'Equity and scope written before development',
@@ -847,11 +847,11 @@ CASE_STUDIES = [
             'Shared appointment calendar for reception',
             'M-Pesa deposit hold before confirmation',
             'SMS reminders ahead of visits',
-            'Simple admin for slots, deposits, and no-shows',
+            'Simple admin for slots, deposits, and no shows',
         ],
         'impact': [
             'Double bookings fell once the calendar became the source of truth',
-            'Deposits reduced same-day no-shows',
+            'Deposits reduced same day no shows',
             'Founder could grow patient load with a system already in their hands',
         ],
         'showcase': [
@@ -885,17 +885,17 @@ LIFECYCLE_STEPS = [
     {
         'number': '03',
         'title': 'Design',
-        'description': 'We shape the site, system, or workflow around real use — not decoration nobody keeps.',
+        'description': 'We shape the site, system, or workflow around real use, not decoration nobody keeps.',
     },
     {
         'number': '04',
         'title': 'Build',
-        'description': 'We produce the work end to end — website, app, software, or automation — as one clear package.',
+        'description': 'We produce the work end to end, website, app, software, or automation, as one clear package.',
     },
     {
         'number': '05',
         'title': 'Review',
-        'description': 'You check the work against the agreed scope — flows, files, and finishes included.',
+        'description': 'You check the work against the agreed scope, flows, files, and finishes included.',
     },
     {
         'number': '06',
@@ -924,7 +924,7 @@ TESTIMONIALS = [
     {
         'quote': (
             'We needed a clear digital home for the school. '
-            'Parogedo delivered a site parents actually use — and we can update without calling anyone.'
+            'Parogedo delivered a site parents actually use, and we can update without calling anyone.'
         ),
         'name': 'Grace Wanjiku',
         'role': 'Administrator',
@@ -967,14 +967,14 @@ WEB_DIGITAL_SERVICE = {
     'offerings': [
         {
             'title': 'Launchpad sites',
-            'text': 'Mobile-first starter sites with lead capture, WhatsApp click-to-chat, and basic SEO.',
+            'text': 'Mobile first starter sites with lead capture, WhatsApp click to chat, and basic SEO.',
         },
         {
             'title': 'Growth & CMS',
             'text': 'Larger branded sites with a custom admin for blogs, listings, staff, or events.',
         },
         {
-            'title': 'E-commerce / portals',
+            'title': 'Online shops and portals',
             'text': 'Catalogs, carts, M-Pesa Daraja STK Push, and order dashboards for selling online.',
         },
         {
@@ -990,59 +990,59 @@ WEB_DIGITAL_SERVICE = {
             'target': 'Teams that need a clear first web presence',
             'pages': 'Up to 5 pages',
             'features': [
-                'Mobile-first custom UI',
-                'WhatsApp click-to-chat',
-                'Lead / contact form',
-                'Basic on-page SEO',
+                'Mobile first custom UI',
+                'WhatsApp click to chat',
+                'Lead or contact form',
+                'Basic on page SEO',
                 'SSL setup',
-                '14-day post-launch support',
+                '14 days of support after launch',
             ],
         },
         {
             'name': 'Growth & CMS',
             'price': 'From KSh 55,000',
-            'target': 'Businesses that need more pages and self-serve content',
+            'target': 'Businesses that need more pages and self serve content',
             'pages': 'Up to 12 pages',
             'features': [
                 'Custom admin dashboard (blogs, listings, staff, or events)',
                 'Speed optimization',
                 'Google Analytics',
-                '30-day support',
+                '30 days of support',
             ],
             'featured': True,
         },
         {
-            'name': 'E-Commerce / Portal',
+            'name': 'Online shop / Portal',
             'price': 'From KSh 95,000',
             'target': 'Catalogs, carts, and order workflows with payments',
-            'pages': 'Scoped product / service catalog',
+            'pages': 'Scoped product or service catalog',
             'features': [
-                'Full product / service catalog and cart',
-                'M-Pesa Daraja STK Push & card checkout',
-                'Automated order receipts (Email / SMS)',
-                'Inventory / order dashboard',
+                'Full product or service catalog and cart',
+                'M-Pesa Daraja STK Push and card checkout',
+                'Automated order receipts (Email or SMS)',
+                'Inventory and order dashboard',
             ],
         },
     ],
-    'exclusions_title': 'Standard terms & pass-through costs',
+    'exclusions_title': 'Standard terms and pass through costs',
     'exclusions': [
-        'Payment schedule: 50% deposit to kick off, 30% on staging / demo approval, 20% before production launch and handover',
-        'Domain registration (.co.ke / .com) — client-owned',
-        'Hosting subscriptions and care plans — billed separately',
-        'Africa’s Talking SMS units, Meta WhatsApp Cloud API conversation fees, and external AI API usage tokens — billed to your accounts',
+        'Payment schedule: 50% deposit to kick off, 30% on staging or demo approval, 20% before production launch and handover',
+        'Domain registration (.co.ke or .com) stays client owned',
+        'Hosting subscriptions and care plans are billed separately',
+        'Africa’s Talking SMS units, Meta WhatsApp Cloud API conversation fees, and external AI API usage tokens are billed to your accounts',
         'Founding client credit: 15% off the initial build for a verified testimonial, logo placement, and brief case study',
     ],
     'exclusions_note': (
         'All prices are in Kenyan Shillings (KSh). Built for transparent scoping, local integrations '
-        '(M-Pesa / Daraja, SMS, WhatsApp), and modular growth. Direct third-party costs stay in your accounts.'
+        '(M-Pesa / Daraja, SMS, WhatsApp), and modular growth. Direct third party costs stay in your accounts.'
     ),
     'cta_title': 'Need a presence that actually converts?',
-    'cta_text': 'Tell us what you sell and who you serve — we’ll map it to Launchpad, Growth & CMS, or an e-commerce / portal build.',
+    'cta_text': 'Tell us what you sell and who you serve. We’ll map it to Launchpad, Growth & CMS, or an online shop or portal build.',
     'cta_label': 'Start a website project',
     'addons': [
         {'name': 'Web AI Chatbot', 'scope': 'Site widget trained on your business knowledge', 'price': 'KSh 25,000'},
-        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API / BSP', 'price': 'KSh 20,000'},
-        {'name': 'Additional Automation Flow', 'scope': 'One end-to-end workflow with conditions (e.g. lead capture to CRM / Sheets)', 'price': 'KSh 15,000'},
+        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API or BSP', 'price': 'KSh 20,000'},
+        {'name': 'Additional Automation Flow', 'scope': 'One complete workflow with conditions (for example lead capture to CRM or Sheets)', 'price': 'KSh 15,000'},
         {'name': 'Admin Dashboard', 'scope': 'Custom logs, usage, and error views for your team', 'price': 'KSh 30,000'},
     ],
 }
@@ -1050,21 +1050,21 @@ WEB_DIGITAL_SERVICE = {
 BUSINESS_SOFTWARE_SERVICE = {
     'headline': 'Business software that runs stock, sales, and staff.',
     'subheadline': (
-        'Custom operational systems, ERPs, and portals so your team works in one place — '
+        'Custom operational systems, ERPs, and portals so your team works in one place, '
         'with local payments, SMS, and modular growth.'
     ),
     'offerings': [
         {
             'title': 'Operations Core',
-            'text': 'Single-department systems such as invoicing, clinic intake, or stock tracking.',
+            'text': 'Single department systems such as invoicing, clinic intake, or stock tracking.',
         },
         {
             'title': 'SME Business Suite',
-            'text': 'Multi-module CRM, inventory, billing, and staff permissions in one backend.',
+            'text': 'Multi module CRM, inventory, billing, and staff permissions in one backend.',
         },
         {
             'title': 'Custom platform / SaaS',
-            'text': 'Multi-tenant architecture, advanced roles, and third-party accounting / eTIMS / ERP hooks.',
+            'text': 'Multi tenant architecture, advanced roles, and third party accounting, eTIMS, or ERP hooks.',
         },
         {
             'title': 'Integrations',
@@ -1076,20 +1076,20 @@ BUSINESS_SOFTWARE_SERVICE = {
         {
             'name': 'Operations Core',
             'price': 'From KSh 85,000',
-            'target': 'Single-department web systems',
+            'target': 'Single department web systems',
             'features': [
-                'Invoicing + automated M-Pesa reconciliation, clinic intake, or stock tracker',
+                'Invoicing with automated M-Pesa reconciliation, clinic intake, or stock tracker',
                 'Up to 3 user roles',
-                'PDF / CSV exports',
+                'PDF or CSV exports',
             ],
         },
         {
             'name': 'SME Business Suite',
             'price': 'From KSh 180,000',
-            'target': 'Multi-module systems for growing teams',
+            'target': 'Multi module systems for growing teams',
             'features': [
-                'CRM + Inventory + Billing + Staff Permissions',
-                'M-Pesa & SMS alerts',
+                'CRM, inventory, billing, and staff permissions',
+                'M-Pesa and SMS alerts',
                 'Automated reports',
                 'Team onboarding',
             ],
@@ -1098,24 +1098,24 @@ BUSINESS_SOFTWARE_SERVICE = {
         {
             'name': 'Custom Platform / SaaS',
             'price': 'From KSh 350,000+',
-            'target': 'Multi-tenant and integration-heavy platforms',
+            'target': 'Multi tenant and integration heavy platforms',
             'features': [
-                'Multi-tenant architecture',
-                'Advanced role-based access',
-                'Third-party API integrations (accounting / eTIMS / ERPs)',
+                'Multi tenant architecture',
+                'Advanced role based access',
+                'Third party API integrations (accounting, eTIMS, or ERPs)',
                 'Staging environment',
-                '60-day priority support',
+                '60 days of priority support',
             ],
         },
     ],
     'boundary_title': 'We scope by what you need, not buzzwords',
     'boundary_body': (
-        'A single-department Operations Core stays focused. '
+        'A single department Operations Core stays focused. '
         'An SME Business Suite covers CRM, inventory, billing, and permissions together. '
-        'Custom Platform / SaaS is for multi-tenant builds and deep third-party integrations. '
-        'We write the boundaries down before build starts so modules, roles, and integrations are not guessed mid-project.'
+        'Custom Platform / SaaS is for multi tenant builds and deep third party integrations. '
+        'We write the boundaries down before build starts so modules, roles, and integrations are not guessed mid project.'
     ),
-    'policy_title': 'Standard terms & ownership',
+    'policy_title': 'Standard terms and ownership',
     'policy_body': (
         'Payment: 50% deposit, 30% on staging approval, 20% before launch. '
         'Code, database, and production access stay with you; hosting and care are billed separately. '
@@ -1123,49 +1123,49 @@ BUSINESS_SOFTWARE_SERVICE = {
         'Founding clients who share a testimonial, logo, and brief case study get 15% off the initial build.'
     ),
     'cta_title': 'Ready to replace the spreadsheet maze?',
-    'cta_text': 'Share how stock, sales, or staff work today — we’ll map Operations Core, SME Business Suite, or a custom platform.',
+    'cta_text': 'Share how stock, sales, or staff work today. We’ll map Operations Core, SME Business Suite, or a custom platform.',
     'cta_label': 'Start a software project',
     'addons': [
-        {'name': 'AI Document Processing', 'scope': 'Parse PDFs / receipts into structured records', 'price': 'KSh 30,000'},
+        {'name': 'AI Document Processing', 'scope': 'Parse PDFs or receipts into structured records', 'price': 'KSh 30,000'},
         {'name': 'Knowledge Search Engine', 'scope': 'Document upload and semantic search for your team', 'price': 'KSh 40,000'},
         {'name': 'Admin Dashboard', 'scope': 'Logs, usage, and error views for your team', 'price': 'KSh 30,000'},
-        {'name': 'Additional Automation Flow', 'scope': 'One end-to-end workflow with conditions', 'price': 'KSh 15,000'},
-        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API / BSP', 'price': 'KSh 20,000'},
+        {'name': 'Additional Automation Flow', 'scope': 'One complete workflow with conditions', 'price': 'KSh 15,000'},
+        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API or BSP', 'price': 'KSh 20,000'},
     ],
 }
 
 APP_DEVELOPMENT_SERVICE = {
     'headline': 'Mobile apps built for how work happens on the ground.',
     'subheadline': (
-        'Android and iOS apps for field teams, customers, and internal workflows — '
+        'Android and iOS apps for field teams, customers, and internal workflows, '
         'with payments, tracking, and cloud deployment scoped to the job.'
     ),
     'offerings': [
         {
-            'title': 'Companion / MVP apps',
-            'text': 'Cross-platform first releases with auth, push, and a basic API connection.',
+            'title': 'Companion MVP apps',
+            'text': 'Cross platform first releases with auth, push, and a basic API connection.',
         },
         {
             'title': 'Transactional apps',
-            'text': 'Android & iOS builds with REST backends, M-Pesa STK Push, and live tracking.',
+            'text': 'Android and iOS builds with REST backends, M-Pesa STK Push, and live tracking.',
         },
         {
-            'title': 'Full-scale platforms',
-            'text': 'Multi-role apps with GPS / chat, wallet logic, and scalable cloud deployment.',
+            'title': 'Full scale platforms',
+            'text': 'Multi role apps with GPS or chat, wallet logic, and scalable cloud deployment.',
         },
         {
             'title': 'API and backend pairing',
             'text': 'Apps backed by clear APIs so office systems and mobile stay on the same data.',
         },
     ],
-    'packages_heading': 'From a focused MVP to a multi-platform product.',
+    'packages_heading': 'From a focused MVP to a multi platform product.',
     'packages': [
         {
-            'name': 'Companion / MVP App',
+            'name': 'Companion MVP App',
             'price': 'From KSh 90,000',
             'target': 'First mobile release for Android (iOS optional)',
             'features': [
-                'Cross-platform build (Android Play Store release; iOS optional)',
+                'Cross platform build (Android Play Store release; iOS optional)',
                 'Up to 6 screens',
                 'User authentication',
                 'Push notifications',
@@ -1175,49 +1175,49 @@ APP_DEVELOPMENT_SERVICE = {
         {
             'name': 'Transactional App',
             'price': 'From KSh 175,000',
-            'target': 'Payments, profiles, and live order / booking flows',
+            'target': 'Payments, profiles, and live order or booking flows',
             'features': [
-                'Android & iOS builds',
-                'Custom REST backend + web admin panel',
+                'Android and iOS builds',
+                'Custom REST backend and web admin panel',
                 'M-Pesa STK Push payments',
                 'User profiles',
-                'Live order / booking tracking',
+                'Live order or booking tracking',
             ],
             'featured': True,
         },
         {
-            'name': 'Full-Scale Platform',
+            'name': 'Full Scale Platform',
             'price': 'From KSh 320,000+',
-            'target': 'Multi-role products with realtime features',
+            'target': 'Multi role products with realtime features',
             'features': [
-                'Multi-role apps (e.g. Customer + Rider / Vendor)',
-                'Real-time GPS / maps or live chat',
-                'Wallet / payout logic',
+                'Multi role apps (for example Customer plus Rider or Vendor)',
+                'Realtime GPS, maps, or live chat',
+                'Wallet or payout logic',
                 'Scalable cloud deployment',
             ],
         },
     ],
     'boundary_title': 'We scope the job loop, not a feature catalogue',
     'boundary_body': (
-        'A Companion / MVP App proves one critical path end to end. '
+        'A Companion MVP App proves one critical path end to end. '
         'A Transactional App adds payments, admin, and live tracking. '
-        'Full-Scale Platform covers multi-role realtime products with GPS, chat, or wallet logic. '
+        'Full Scale Platform covers multi role realtime products with GPS, chat, or wallet logic. '
         'Store listing fees, push providers, and care plans stay separate so the build fee stays clear.'
     ),
-    'policy_title': 'Standard terms & ownership',
+    'policy_title': 'Standard terms and ownership',
     'policy_body': (
         'Payment: 50% deposit, 30% on staging approval, 20% before launch. '
         'Source, API, and store accounts stay with you. '
-        'Google Play ($25), Apple Developer ($99/yr), hosting, SMS, WhatsApp, and AI tokens stay on your accounts. '
+        'Google Play ($25), Apple Developer ($99 per year), hosting, SMS, WhatsApp, and AI tokens stay on your accounts. '
         'Founding clients who share a testimonial, logo, and brief case study get 15% off the initial build.'
     ),
     'cta_title': 'Need an app your team will actually open?',
-    'cta_text': 'Tell us who uses it on site and what must happen before they leave — we’ll map Companion / MVP, Transactional, or Full-Scale scope.',
+    'cta_text': 'Tell us who uses it on site and what must happen before they leave. We’ll map Companion MVP, Transactional, or Full Scale scope.',
     'cta_label': 'Start an app project',
     'addons': [
         {'name': 'Admin Dashboard', 'scope': 'Logs, usage, and error views for your team', 'price': 'KSh 30,000'},
-        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API / BSP for customer support / alerts', 'price': 'KSh 20,000'},
-        {'name': 'Additional Automation Flow', 'scope': 'One end-to-end workflow with conditions', 'price': 'KSh 15,000'},
+        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API or BSP for customer support or alerts', 'price': 'KSh 20,000'},
+        {'name': 'Additional Automation Flow', 'scope': 'One complete workflow with conditions', 'price': 'KSh 15,000'},
         {'name': 'AI Document Processing', 'scope': 'Parse uploaded IDs, PDFs, or receipts into structured records', 'price': 'KSh 30,000'},
     ],
 }
@@ -1226,24 +1226,24 @@ AI_AUTOMATION_SERVICE = {
     'headline': 'AI automation that handles the busywork for you.',
     'subheadline': (
         'Workflows, assistants, and document pipelines for teams that want repetitive work '
-        'handled without adding headcount — with WhatsApp, M-Pesa, and CRM hooks included where they fit.'
+        'handled without adding headcount, with WhatsApp, M-Pesa, and CRM hooks included where they fit.'
     ),
     'offerings': [
         {
             'title': 'Single workflow sprints',
-            'text': 'One complete automated workflow with handover docs — lead capture, follow-up, or receipts.',
+            'text': 'One complete automated workflow with handover docs for lead capture, follow up, or receipts.',
         },
         {
             'title': 'AI support & lead agents',
-            'text': 'Website or WhatsApp assistants trained on your FAQs / catalog in English and Swahili.',
+            'text': 'Website or WhatsApp assistants trained on your FAQs or catalog in English and Swahili.',
         },
         {
             'title': 'Operations AI suites',
-            'text': 'Multi-step pipelines connecting WhatsApp, M-Pesa verification, CRM updates, and weekly summaries.',
+            'text': 'Multi step pipelines connecting WhatsApp, M-Pesa verification, CRM updates, and weekly summaries.',
         },
         {
             'title': 'Document and knowledge tools',
-            'text': 'Parse PDFs / receipts into records, or give your team semantic search over uploads.',
+            'text': 'Parse PDFs or receipts into records, or give your team semantic search over uploads.',
         },
     ],
     'packages_heading': 'From one workflow to assistants that run daily.',
@@ -1253,7 +1253,7 @@ AI_AUTOMATION_SERVICE = {
             'price': 'From KSh 25,000',
             'target': 'One clear automation with handover',
             'features': [
-                '1 complete automated workflow (e.g. lead capture → instant WhatsApp follow-up + CRM / Sheets sync, or automated receipt generation)',
+                '1 complete automated workflow (for example lead capture to instant WhatsApp follow up and CRM or Sheets sync, or automated receipt generation)',
                 'Handover docs',
             ],
         },
@@ -1262,7 +1262,7 @@ AI_AUTOMATION_SERVICE = {
             'price': 'From KSh 65,000',
             'target': 'Custom AI on website or WhatsApp',
             'features': [
-                'Trained on your business FAQs / catalog (English & Swahili)',
+                'Trained on your business FAQs or catalog (English and Swahili)',
                 'Lead qualification',
                 'Booking',
                 'Human handoff',
@@ -1272,37 +1272,37 @@ AI_AUTOMATION_SERVICE = {
         {
             'name': 'Operations AI Suite',
             'price': 'From KSh 140,000+',
-            'target': 'Multi-step pipelines across your stack',
+            'target': 'Multi step pipelines across your stack',
             'features': [
-                'Multi-step automation pipelines',
-                'WhatsApp + M-Pesa verification hooks',
-                'Database / CRM updates',
+                'Multi step automation pipelines',
+                'WhatsApp and M-Pesa verification hooks',
+                'Database or CRM updates',
                 'Automated weekly management summaries',
             ],
         },
     ],
-    'boundary_title': 'Automation is scoped, not open-ended',
+    'boundary_title': 'Automation is scoped, not open ended',
     'boundary_body': (
-        'A Single Workflow Sprint covers one end-to-end flow with clear triggers. '
+        'A Single Workflow Sprint covers one complete flow with clear triggers. '
         'AI Support & Lead Agent covers a trained assistant with qualification and handoff. '
         'Operations AI Suite connects WhatsApp, M-Pesa, CRM, and reporting into managed pipelines. '
-        'We write what is in and out before build starts so automation stays measurable, not open-ended.'
+        'We write what is in and out before build starts so automation stays measurable, not open ended.'
     ),
-    'policy_title': 'Standard terms & pass-through costs',
+    'policy_title': 'Standard terms and pass through costs',
     'policy_body': (
         'Payment: 50% deposit, 30% on staging approval, 20% before launch. '
-        'Build fees cover design, integration, testing, and go-live. '
+        'Build fees cover design, integration, testing, and go live. '
         'AI tokens, WhatsApp conversation fees, and SMS credits stay on your provider accounts. '
         'Founding clients who share a testimonial, logo, and brief case study get 15% off the initial build.'
     ),
-    'cta_title': 'Ready to cut the manual follow\u2011ups?',
-    'cta_text': 'Share the repetitive work you want handled — we’ll map a Single Workflow Sprint, AI Support & Lead Agent, or Operations AI Suite.',
+    'cta_title': 'Ready to cut the manual follow ups?',
+    'cta_text': 'Share the repetitive work you want handled. We’ll map a Single Workflow Sprint, AI Support & Lead Agent, or Operations AI Suite.',
     'cta_label': 'Start an automation project',
     'addons': [
-        {'name': 'Additional Automation Flow', 'scope': 'One end-to-end workflow with conditions', 'price': 'KSh 15,000'},
-        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API / BSP', 'price': 'KSh 20,000'},
+        {'name': 'Additional Automation Flow', 'scope': 'One complete workflow with conditions', 'price': 'KSh 15,000'},
+        {'name': 'WhatsApp AI Assistant', 'scope': 'Conversational AI via Meta Cloud API or BSP', 'price': 'KSh 20,000'},
         {'name': 'Web AI Chatbot', 'scope': 'Site widget trained on your business knowledge', 'price': 'KSh 25,000'},
-        {'name': 'AI Document Processing', 'scope': 'Parse PDFs / receipts into structured records', 'price': 'KSh 30,000'},
+        {'name': 'AI Document Processing', 'scope': 'Parse PDFs or receipts into structured records', 'price': 'KSh 30,000'},
         {'name': 'Knowledge Search Engine', 'scope': 'Document upload and semantic search for your team', 'price': 'KSh 40,000'},
         {'name': 'Admin Dashboard', 'scope': 'Logs, usage, and error views for your team', 'price': 'KSh 30,000'},
     ],
@@ -1315,7 +1315,7 @@ VENTURE = {
         'We contribute product and engineering capacity; you lead the business. '
         'Equity is negotiated. We are not a cash fund.'
     ),
-    'reply_sla': '5–7 business days',
+    'reply_sla': '5 to 7 business days',
     'process': [
         {
             'title': 'Apply',
@@ -1334,32 +1334,32 @@ VENTURE = {
         },
         {
             'title': 'Agree',
-            'body': 'Written partnership terms before any build starts — scope, equity, IP, and responsibilities.',
+            'body': 'Written partnership terms before any build starts, scope, equity, IP, and responsibilities.',
         },
         {
             'title': 'Build',
-            'body': 'Milestone-based MVP design and development with clear deliverables and acceptance.',
+            'body': 'Milestone based MVP design and development with clear deliverables and acceptance.',
         },
         {
             'title': 'Launch & stay',
             'body': (
-                'Agreed initial support after launch. Longer-term technical work can continue '
+                'Agreed initial support after launch. Longer term technical work can continue '
                 'under separate terms as the business grows.'
             ),
         },
     ],
     'what_we_bring': [
-        'Expertise for equity — lower upfront cash than a full paid build',
+        'Expertise for equity, lower upfront cash than a full paid build',
         'A technical partner with ownership interest after launch',
         'You lead the business; we focus on product and engineering',
-        'A defined MVP path with milestones — not an open-ended build',
+        'A defined MVP path with milestones, not an open ended build',
         'Written partnership terms before any development starts',
     ],
     'what_we_look_for': [
         'A real problem with credible customer understanding',
-        'Founder commitment to operations and go-to-market',
+        'Founder commitment to operations and go to market',
         'Willingness to share ownership',
-        'A technical product at the core of the business — not a brochure site',
+        'A technical product at the core of the business, not a brochure site',
         'Serious thinking even at idea stage; research strengthens the case',
     ],
     'what_we_expect': [
@@ -1373,7 +1373,7 @@ VENTURE = {
         'Idea assessment, feasibility, and architecture',
         'Product planning and requirements',
         'UI/UX and product design where the build needs it',
-        'MVP development — web, mobile, backend, APIs, and AI as scoped',
+        'MVP development, web, mobile, backend, APIs, and AI as scoped',
         'Deployment, launch support, and agreed initial maintenance',
     ],
     'legal_note': (
@@ -1393,7 +1393,7 @@ VENTURE = {
             'question': 'Do I need an existing company to apply?',
             'answer': (
                 'Not always at the application stage. A company or legal entity is typically needed '
-                'before equity is issued — that structure is defined with counsel before partnership begins.'
+                'before equity is issued, that structure is defined with counsel before partnership begins.'
             ),
         },
         {
@@ -1428,7 +1428,7 @@ VENTURE = {
         {
             'question': 'What happens if the startup does not succeed?',
             'answer': (
-                'Equity may be worthless — that risk is real on both sides. '
+                'Equity may be worthless, that risk is real on both sides. '
                 'Exit terms for closure, acquisition, or departure live in the partnership agreement.'
             ),
         },
@@ -1436,14 +1436,14 @@ VENTURE = {
             'question': 'Do you provide ongoing maintenance?',
             'answer': (
                 'Initial support is as agreed in the partnership. '
-                'Long-term maintenance, new features, and infrastructure costs are often covered '
+                'Long term maintenance, new features, and infrastructure costs are often covered '
                 'under separate arrangements.'
             ),
         },
         {
             'question': 'How long does MVP development take?',
             'answer': (
-                'It depends on scope. Timeline is agreed as milestones with clear deliverables — '
+                'It depends on scope. Timeline is agreed as milestones with clear deliverables. '
                 'we do not publish a blanket delivery promise for every product.'
             ),
         },
@@ -1473,8 +1473,7 @@ VENTURE = {
 ABOUT = {
     'headline': 'About',
     'hero_lede': (
-        'We are a Nairobi studio that builds websites, apps, business software, '
-        'and AI automation your team can run without calling us every week.'
+        'A Nairobi studio that builds websites, apps, software, and AI your team can run.'
     ),
     'story_title': 'Who we are',
     'positioning': (
@@ -1572,49 +1571,49 @@ RETAINERS = {
     'hosting': [
         {
             'name': 'Basic Web Hosting',
-            'price': 'KSh 1,500–3,000 / mo',
+            'price': 'KSh 1,500 to 3,000 / month',
             'scope': 'Managed hosting, SSL renewal, weekly backups, uptime checks',
         },
         {
             'name': 'Business Web Hosting',
-            'price': 'KSh 4,000–8,000 / mo',
+            'price': 'KSh 4,000 to 8,000 / month',
             'scope': 'Faster hosting, daily backups, database snapshots, speed tuning',
         },
         {
             'name': 'Managed Cloud Infrastructure',
-            'price': 'KSh 10,000 / mo',
-            'scope': 'Dedicated VPS / cloud, database care, security patches, containers',
+            'price': 'KSh 10,000 / month',
+            'scope': 'Dedicated VPS or cloud, database care, security patches, containers',
         },
     ],
     'maintenance': [
         {
             'name': 'Basic Web Maintenance',
-            'price': 'KSh 5,000 / mo',
+            'price': 'KSh 5,000 / month',
             'scope': 'Framework updates, security patches, weekly backup checks, minor bug fixes',
         },
         {
             'name': 'Business Web Maintenance',
-            'price': 'KSh 10,000–20,000 / mo',
+            'price': 'KSh 10,000 to 20,000 / month',
             'scope': 'Everything in Basic, plus developer hours for small layout updates and faster turnaround',
         },
         {
             'name': 'Software Care',
-            'price': 'KSh 10,000 / mo',
+            'price': 'KSh 10,000 / month',
             'scope': 'Server monitoring, database health checks, patches, error log reviews',
         },
         {
             'name': 'Business Care',
-            'price': 'KSh 20,000 / mo',
+            'price': 'KSh 20,000 / month',
             'scope': 'Everything in Software Care, plus hours for small improvements and priority response',
         },
         {
             'name': 'Automation Pipeline Care',
-            'price': 'KSh 10,000 / mo',
+            'price': 'KSh 10,000 / month',
             'scope': 'Watch for failed runs, check webhooks, keep APIs current, uptime checks',
         },
         {
             'name': 'AI Knowledge Management',
-            'price': 'KSh 20,000 / mo',
+            'price': 'KSh 20,000 / month',
             'scope': 'Everything in Automation Care, plus prompt checks and knowledge base refreshes',
         },
     ],
@@ -1631,7 +1630,7 @@ JOURNAL_FILTERS = [
 ]
 
 
-# Author posts here. categories = filter ids only.
+# Author posts here, categories = filter ids only.
 # body = Markdown (headings, lists, bold, links).
 # image = path under static/; if the file is missing, the UI shows a black block.
 _JOURNAL_POSTS = [
@@ -1642,18 +1641,18 @@ _JOURNAL_POSTS = [
         'image': 'img/journal/when-a-spreadsheet-stops-being-enough.jpg',
         'categories': ['business', 'process'],
         'excerpt': (
-            'Excel can carry a business a long way — until two people edit the same sheet, '
+            'Excel can carry a business a long way, until two people edit the same sheet, '
             'stock numbers drift, and nobody trusts the totals. Here is how we decide when a '
             'focused system is worth building.'
         ),
         'body': """
-Most operators we meet are not anti-software. They are anti-waste. A spreadsheet that worked for one person becomes fragile the moment the team grows — and the pain usually shows up in the same places.
+Most operators we meet are not anti software. They are anti waste. A spreadsheet that worked for one person becomes fragile the moment the team grows, and the pain usually shows up in the same places.
 
 We still recommend spreadsheets for early work. They are fast, cheap, and familiar. The question is not “Excel versus software.” It is “when does the cost of keeping the sheet exceed the cost of replacing it?”
 
 ## What the sheet was good at
 
-For a sole trader or a tiny team, a well-kept workbook can handle stock, sales, and simple payroll notes. You see every cell. You can change a formula in five minutes. Nobody waits on a developer.
+For a sole trader or a tiny team, a well kept workbook can handle stock, sales, and simple payroll notes. You see every cell. You can change a formula in five minutes. Nobody waits on a developer.
 
 That phase is real. Pushing a custom system too early creates another problem: software nobody opens, licences nobody renews, and a process that still lives in WhatsApp.
 
@@ -1663,8 +1662,8 @@ Watch for these patterns. One of them alone may be noise. Two or three together 
 
 - **Two people editing the same file.** Version conflicts, overwritten rows, or “I thought you saved it.”
 - **Stock counts that never match.** Physical stock and the sheet disagree every week, so people stop trusting either number.
-- **Sales recorded twice — or not at all.** Someone writes in the book, someone else updates the sheet, and month-end becomes archaeology.
-- **Friday-night reporting.** A manager rebuilds the same pivot every week because nobody trusts the dashboard that “almost” works.
+- **Sales recorded twice, or not at all.** Someone writes in the book, someone else updates the sheet, and month end becomes archaeology.
+- **Friday night reporting.** A manager rebuilds the same pivot every week because nobody trusts the dashboard that “almost” works.
 - **Access lives on one laptop.** If that person is away, operations stall.
 
 ## What “enough system” actually means
@@ -1673,17 +1672,17 @@ We do not replace Excel with a giant platform. We replace the *painful* parts wi
 
 Typical first modules:
 
-1. **Stock movements** — in, out, adjustments, with a clear owner for each change
-2. **Sales / invoices** — one place for what was sold, to whom, and whether it was paid
-3. **Simple roles** — who can edit prices, who can only view reports
+1. **Stock movements**, in, out, adjustments, with a clear owner for each change
+2. **Sales / invoices**, one place for what was sold, to whom, and whether it was paid
+3. **Simple roles**, who can edit prices, who can only view reports
 
-Everything else can wait. If the sheet still works for supplier notes or one-off calculations, leave it alone.
+Everything else can wait. If the sheet still works for supplier notes or one off calculations, leave it alone.
 
 ## How we decide with a client
 
-We walk the real week with them — not a wishlist. We ask where time is lost, where money is lost, and where arguments start. Then we write a short boundary: what the first release will do, and what it will *not* do.
+We walk the real week with them, not a wishlist. We ask where time is lost, where money is lost, and where arguments start. Then we write a short boundary: what the first release will do, and what it will *not* do.
 
-That boundary matters. Without it, “just a small system” becomes a year-long rebuild of every spreadsheet habit the business ever had.
+That boundary matters. Without it, “just a small system” becomes a year long rebuild of every spreadsheet habit the business ever had.
 
 ## The outcome we aim for
 
@@ -1703,7 +1702,7 @@ If your sheet still carries the work cleanly, keep it. When it starts costing tr
             'Automation can catch that without replacing how your team already talks to customers.'
         ),
         'body': """
-WhatsApp is where customers actually write. In Kenya and across the region, that is not a trend — it is the default. The problem is not the channel. The problem is that follow-ups, quotes, and “I’ll get back to you” live inside one person’s handset.
+WhatsApp is where customers actually write. In Kenya and across the region, that is not a trend, it is the default. The problem is not the channel. The problem is that follow ups, quotes, and “I’ll get back to you” live inside one person’s handset.
 
 When that person is busy, on leave, or simply overwhelmed, leads go quiet. Nobody can see the backlog. Nobody can measure response time. The business feels the loss weeks later as “slow months,” without a clear trail of what slipped.
 
@@ -1715,7 +1714,7 @@ Many teams have tried “proper” CRM tools. The login sits unused after two we
 - Capturing every field feels heavier than just replying to the customer
 - The CRM was sold as a complete sales machine when the real need was simpler: **do not lose the enquiry**
 
-Forcing a heavy CRM on top of WhatsApp usually creates ghost data — or no data at all.
+Forcing a heavy CRM on top of WhatsApp usually creates ghost data, or no data at all.
 
 ## What works instead
 
@@ -1723,11 +1722,11 @@ Treat WhatsApp as the conversation layer. Put a thin system underneath it for me
 
 ### A practical first flow
 
-1. **Capture** — when a new enquiry arrives (form, ad, or shared business number), log name, contact, and what they asked for
-2. **Acknowledge** — send a clear first reply so the customer knows someone is on it
-3. **Route** — assign the chat or ticket to the right person (sales, bookings, support)
-4. **Follow up** — remind the owner if there is no reply within an agreed window
-5. **Close the loop** — mark won, lost, or needs a call — with a short reason
+1. **Capture**, when a new enquiry arrives (form, ad, or shared business number), log name, contact, and what they asked for
+2. **Acknowledge**, send a clear first reply so the customer knows someone is on it
+3. **Route**, assign the chat or ticket to the right person (sales, bookings, support)
+4. **Follow up**, remind the owner if there is no reply within an agreed window
+5. **Close the loop**, mark won, lost, or needs a call, with a short reason
 
 Staff still talk on WhatsApp. The system remembers what the phone forgets.
 
@@ -1735,16 +1734,16 @@ Staff still talk on WhatsApp. The system remembers what the phone forgets.
 
 - **One flow first.** Pick the enquiry type that loses the most money or time. Automate that path only.
 - **Humans stay in control.** Automation drafts or routes; people handle judgment calls and pricing.
-- **Usage costs stay visible.** WhatsApp Business API conversation fees and any AI usage should sit on the client’s accounts — no surprise middleman bills.
+- **Usage costs stay visible.** WhatsApp Business API conversation fees and any AI usage should sit on the client’s accounts, no surprise middleman bills.
 - **Expand only after trust.** If the first flow saves hours a week and the team leans on it, then add the next step.
 
 ## What this is not
 
-This is not “replace your salespeople with bots.” Customers can smell a dead-end chatbot. The goal is fewer dropped threads, clearer ownership, and a record you can review when something goes wrong.
+This is not “replace your salespeople with bots.” Customers can smell a dead end chatbot. The goal is fewer dropped threads, clearer ownership, and a record you can review when something goes wrong.
 
 ## When to start the conversation with us
 
-If leads regularly die in personal chats, if only one person knows who asked for what, or if you are paying for ads but cannot say what happened after the first message — that is enough signal.
+If leads regularly die in personal chats, if only one person knows who asked for what, or if you are paying for ads but cannot say what happened after the first message, that is enough signal.
 
 We scope a single workflow, wire it to how you already talk to customers, and leave you with accounts and credentials you own. Start small. Measure reply time and closed loops. Grow from there.
 """,
@@ -1760,7 +1759,7 @@ We scope a single workflow, wire it to how you already talk to customers, and le
             'and a form that asks the right questions beat decoration every time.'
         ),
         'body': """
-We measure a website by whether it brings useful conversations — calls, WhatsApp messages, or briefs complete enough to quote. Pretty alone is not a result. A site that looks expensive but buries the phone number is expensive in the wrong way.
+We measure a website by whether it brings useful conversations, calls, WhatsApp messages, or briefs complete enough to quote. Pretty alone is not a result. A site that looks expensive but buries the phone number is expensive in the wrong way.
 
 Operators do not need twelve pages of vague mission language. They need visitors to understand what is offered, who it is for, and how to start a conversation without hunting.
 
@@ -1768,9 +1767,9 @@ Operators do not need twelve pages of vague mission language. They need visitors
 
 Useful enquiries share a few traits:
 
-- The visitor already knows the service category (website, app, software, automation — or your own offer)
+- The visitor already knows the service category (website, app, software, automation, or your own offer)
 - They can reach you in one or two taps from any page
-- The form or WhatsApp prompt asks enough to reply intelligently — not twenty empty fields
+- The form or WhatsApp prompt asks enough to reply intelligently, not twenty empty fields
 
 If your inbox fills with “I saw your site, how much?” and nothing else, the site is attracting attention but not preparing the conversation.
 
@@ -1778,11 +1777,11 @@ If your inbox fills with “I saw your site, how much?” and nothing else, the 
 
 We prefer fewer, stronger pages over a bloated sitemap.
 
-1. **Home** — who you help, what you do, and a clear next step
-2. **Services / offers** — concrete outcomes and starting points, not jargon
-3. **Work / proof** — real projects or before/after outcomes where you have them
-4. **About** — enough trust to feel human, not a novel
-5. **Contact** — phone, WhatsApp, email, and a form that respects the visitor’s time
+1. **Home**, who you help, what you do, and a clear next step
+2. **Services / offers**, concrete outcomes and starting points, not jargon
+3. **Work / proof**, real projects or before/after outcomes where you have them
+4. **About**, enough trust to feel human, not a novel
+5. **Contact**, phone, WhatsApp, email, and a form that respects the visitor’s time
 
 Blog or journal content helps when it answers real objections. It should not delay shipping a site that can already take enquiries.
 
@@ -1807,7 +1806,7 @@ A good form is short and pointed. Ask for:
 
 Skip fields you will never use. Every extra question is a reason to abandon the page.
 
-## Design still matters — in service of the enquiry
+## Design still matters, in service of the enquiry
 
 Typography, spacing, and photography build trust. Slow animation, unclear hierarchy, and decorative clutter compete with the next step.
 
@@ -1828,11 +1827,11 @@ If your current site looks fine but the phone stays quiet, the fix is rarely “
         'categories': ['process', 'websites', 'business', 'culture'],
         'excerpt': (
             'Hosting, domains, and source code should sit under your name. '
-            'If a vendor can lock you out, the relationship already costs too much — '
+            'If a vendor can lock you out, the relationship already costs too much. '
             'even before the invoice arrives.'
         ),
         'body': """
-We hand over repositories, cloud logins, and production credentials. You should be able to move, hire elsewhere, or pause without asking permission. That is not a slogan at the end of a contract — it is how the project is set up from day one.
+We hand over repositories, cloud logins, and production credentials. You should be able to move, hire elsewhere, or pause without asking permission. That is not a slogan at the end of a contract, it is how the project is set up from day one.
 
 Too many businesses discover ownership only when something breaks: the developer stops answering, the agency raises prices, or a domain renewal fails because it sat on someone else’s card.
 
@@ -1840,19 +1839,19 @@ Too many businesses discover ownership only when something breaks: the developer
 
 Ownership is a checklist, not a feeling.
 
-- **Domain** — registered in your name (or your company’s), with renewal alerts you receive
-- **Hosting / cloud** — project lives in *your* AWS, Railway, Vercel, DigitalOcean, or similar account
-- **Source code** — in a repository you control (GitHub, GitLab, etc.), with access you can revoke
-- **Email / DNS** — records you can edit without waiting on a middleman
-- **Third-party tools** — WhatsApp Business, payment providers, analytics: billed to you, documented for you
+- **Domain**, registered in your name (or your company’s), with renewal alerts you receive
+- **Hosting / cloud**, project lives in *your* AWS, Railway, Vercel, DigitalOcean, or similar account
+- **Source code**, in a repository you control (GitHub, GitLab, etc.), with access you can revoke
+- **Email / DNS**, records you can edit without waiting on a middleman
+- **Third party tools**. WhatsApp Business, payment providers, analytics: billed to you, documented for you
 
 If any of those sit only under a vendor’s personal account, you are renting your own operations.
 
 ## Why vendors resist this
 
-Some prefer lock-in because it guarantees renewals. Others simply never thought about handover. Either way, the cost lands on you when you need a change and nobody has the password.
+Some prefer lock in because it guarantees renewals. Others simply never thought about handover. Either way, the cost lands on you when you need a change and nobody has the password.
 
-We work the other way: your accounts, our build, clear documentation. If you keep us on a retainer, it is because the work is useful — not because you are trapped.
+We work the other way: your accounts, our build, clear documentation. If you keep us on a retainer, it is because the work is useful, not because you are trapped.
 
 ## What we deliver at handover
 
@@ -1868,7 +1867,7 @@ You should not need us online to renew a domain or reset a staff password.
 
 ## How this speeds delivery
 
-Paradoxically, clear ownership makes projects *faster*. Nobody waits mid-sprint for “can you share the hosting login?” Access is decided up front. Decisions stay with the people who will live with the system.
+Paradoxically, clear ownership makes projects *faster*. Nobody waits mid sprint for “can you share the hosting login?” Access is decided up front. Decisions stay with the people who will live with the system.
 
 ## Red flags to watch for
 
@@ -1883,7 +1882,7 @@ Any one of these is worth fixing before the relationship gets expensive.
 
 Useful over flashy. Nothing hidden. Proven tools. That includes the unglamorous part: paperwork, logins, and the right to leave.
 
-If you are unsure who owns your current site or system, start there. List domains, hosts, and repos. Put gaps on paper. Then decide whether to fix ownership with your current partner — or bring the next build into accounts that are already yours.
+If you are unsure who owns your current site or system, start there. List domains, hosts, and repos. Put gaps on paper. Then decide whether to fix ownership with your current partner, or bring the next build into accounts that are already yours.
 """,
     },
     {
@@ -1893,11 +1892,11 @@ If you are unsure who owns your current site or system, start there. List domain
         'image': 'img/journal/scope-before-screens.jpg',
         'categories': ['process', 'business'],
         'excerpt': (
-            'Pretty mockups feel like progress. A written boundary — what ships, what waits — '
+            'Pretty mockups feel like progress. A written boundary, what ships, what waits. '
             'is what keeps a build from sprawling.'
         ),
         'body': """
-Teams often ask for screens first. Mood boards, wireframes, a homepage hero. That work has value — later. Before pixels, you need a boundary: who this is for, what problem it solves this month, and what it will not try to solve.
+Teams often ask for screens first. Mood boards, wireframes, a homepage hero. That work has value, later. Before pixels, you need a boundary: who this is for, what problem it solves this month, and what it will not try to solve.
 
 Without that boundary, every stakeholder adds a “small” feature. The small features stack. Launch dates slip. The team ships something nobody fully owns.
 
@@ -1905,23 +1904,23 @@ Without that boundary, every stakeholder adds a “small” feature. The small f
 
 A short document beats a long deck. We aim for something a founder can read in ten minutes:
 
-1. **Outcome** — the change you will feel in operations or revenue
-2. **Users** — who touches the system weekly
-3. **Must-haves** — the path that earns the build
-4. **Out of scope** — named clearly so it does not sneak back in
-5. **Success check** — how you will know week one that it worked
+1. **Outcome**, the change you will feel in operations or revenue
+2. **Users**, who touches the system weekly
+3. **Must haves**, the path that earns the build
+4. **Out of scope**, named clearly so it does not sneak back in
+5. **Success check**, how you will know week one that it worked
 
 If you cannot write those five points, you are not ready to design screens.
 
 ## Why screens early create false confidence
 
-A polished Figma file looks finished. Stakeholders approve colours while the real risk — integrations, data ownership, who updates stock — stays fuzzy. Then build starts and the fuzzy parts become change requests.
+A polished Figma file looks finished. Stakeholders approve colours while the real risk, integrations, data ownership, who updates stock, stays fuzzy. Then build starts and the fuzzy parts become change requests.
 
 We reverse the order: agree the path, then design the screens that serve it.
 
 ## How we run the first conversations
 
-We ask what a normal week looks like. Where time is lost. Where money leaks. Where arguments start. We listen for workarounds — WhatsApp groups, side spreadsheets, “ask James.” Those workarounds are the product brief in disguise.
+We ask what a normal week looks like. Where time is lost. Where money leaks. Where arguments start. We listen for workarounds. WhatsApp groups, side spreadsheets, “ask James.” Those workarounds are the product brief in disguise.
 
 Then we write the boundary back to you in plain language. You edit it. Only after that do we move into UI.
 
@@ -1931,7 +1930,7 @@ Scope is not a cage; it is a traffic light. New ideas go into a later list unles
 
 ## When to push back on us
 
-If we jump to layouts before you have a written outcome, stop us. The same rule applies to any partner. Screens are the reward for clarity — not a substitute for it.
+If we jump to layouts before you have a written outcome, stop us. The same rule applies to any partner. Screens are the reward for clarity, not a substitute for it.
 """,
     },
     {
@@ -1941,11 +1940,11 @@ If we jump to layouts before you have a written outcome, stop us. The same rule 
         'image': 'img/journal/mpesa-in-the-flow-not-bolted-on.jpg',
         'categories': ['websites', 'business'],
         'excerpt': (
-            'Payment should sit inside the same path as the order or booking — '
+            'Payment should sit inside the same path as the order or booking. '
             'not a screenshot ritual after the fact.'
         ),
         'body': """
-In Kenya, M-Pesa is not an optional add-on. It is how money moves. The mistake is treating it as a button stuck on the end of a half-finished process: customer pays, sends a screenshot, someone checks a phone, someone else updates a sheet.
+In Kenya, M-Pesa is not an optional extra. It is how money moves. The mistake is treating it as a button stuck on the end of a half finished process: customer pays, sends a screenshot, someone checks a phone, someone else updates a sheet.
 
 That ritual fails at peak volume. Tickets get marked paid when they were not. Or paid orders sit waiting because nobody saw the message.
 
@@ -1954,7 +1953,7 @@ That ritual fails at peak volume. Tickets get marked paid when they were not. Or
 A useful flow looks like this:
 
 1. Customer commits to an order, booking, or invoice
-2. STK Push or paybill collection starts from *your* shortcode or till — under accounts you own
+2. STK Push or paybill collection starts from *your* shortcode or till, under accounts you own
 3. The provider confirms payment to your backend
 4. Only then does the kitchen, desk, or fulfilment queue see the work
 
@@ -1965,16 +1964,16 @@ Humans still handle exceptions. The default path does not depend on a screenshot
 - Disputes with no trail (“I paid”)
 - Double fulfilment or missed fulfilment
 - Staff arguing over who confirmed what
-- Month-end reconciliation that eats a weekend
+- Month end reconciliation that eats a weekend
 
 If your busiest hours rely on personal phones for proof of payment, you already feel these costs.
 
 ## Design choices that matter
 
-- **Waive path** — managers need a controlled way to mark complementary or cash exceptions without opening every order to edit
-- **Failed STK** — clear retry, not a dead end
-- **Roles** — not everyone should reverse a payment flag
-- **Customer copy** — receipts and status language that match how you talk in the shop
+- **Waive path**, managers need a controlled way to mark complementary or cash exceptions without opening every order to edit
+- **Failed STK**, clear retry, not a dead end
+- **Roles**, not everyone should reverse a payment flag
+- **Customer copy**, receipts and status language that match how you talk in the shop
 
 ## Ownership again
 
@@ -1982,7 +1981,7 @@ Daraja apps, till numbers, and callbacks should live under the business. We wire
 
 ## Start with one journey
 
-Do not “add M-Pesa everywhere.” Pick the journey that loses the most money when payment is fuzzy — dinner orders, clinic deposits, wholesale invoices — and make that path solid. Expand after the team trusts it.
+Do not “add M-Pesa everywhere.” Pick the journey that loses the most money when payment is fuzzy, dinner orders, clinic deposits, wholesale invoices, and make that path solid. Expand after the team trusts it.
 """,
     },
     {
@@ -1992,7 +1991,7 @@ Do not “add M-Pesa everywhere.” Pick the journey that loses the most money w
         'image': 'img/journal/one-workflow-beats-a-platform.jpg',
         'categories': ['automation', 'process', 'news'],
         'excerpt': (
-            'Buy less software. Automate the one path that burns hours every week — '
+            'Buy less software. Automate the one path that burns hours every week. '
             'then decide if you need anything else.'
         ),
         'body': """
@@ -2004,7 +2003,7 @@ We take the opposite bet. Find the workflow that hurts most. Automate that path.
 
 Ask three questions:
 
-1. Where does the team lose a half-day every week?
+1. Where does the team lose a half day every week?
 2. Where does money leak because something was late or forgotten?
 3. Where does only one person know the truth?
 
@@ -2015,7 +2014,7 @@ The intersection of those answers is your first build.
 - Routing new academy leads so nobody sits unanswered overnight
 - Pushing paid guest requests into a hotel desk queue
 - Triaging support tickets so urgent issues surface first
-- Logging farm-coop payments so the treasurer is not the bottleneck
+- Logging farm coop payments so the treasurer is not the bottleneck
 
 None of these need an enterprise suite. They need a clear trigger, a clear owner, and a record.
 
@@ -2029,11 +2028,11 @@ Clarity beats theatre.
 
 ## Expanding without sprawl
 
-After the first workflow sticks, the next one should reuse the same principles: your accounts, written scope, handover you can survive without us. A second workflow is a choice — not an upsell trap baked into month one.
+After the first workflow sticks, the next one should reuse the same principles: your accounts, written scope, handover you can survive without us. A second workflow is a choice, not an upsell trap baked into month one.
 
 ## A simple success test
 
-Two weeks after launch, ask the person who used to do the painful work: “Would you go back?” If the answer is no, you bought the right size of software. If they shrug, shrink the scope and try again — do not buy a bigger platform to hide the miss.
+Two weeks after launch, ask the person who used to do the painful work: “Would you go back?” If the answer is no, you bought the right size of software. If they shrug, shrink the scope and try again, do not buy a bigger platform to hide the miss.
 """,
     },
     {
@@ -2047,7 +2046,7 @@ Two weeks after launch, ask the person who used to do the painful work: “Would
             'Handover belongs on the same timeline as the last feature.'
         ),
         'body': """
-Projects die quietly after “go live.” The site works. The system takes orders. Then a password expires, a staff member leaves, or a domain renews on a card nobody recognises. Panic follows — not because the code failed, but because handover never happened.
+Projects die quietly after “go live.” The site works. The system takes orders. Then a password expires, a staff member leaves, or a domain renews on a card nobody recognises. Panic follows, not because the code failed, but because handover never happened.
 
 We treat handover as a milestone with the same weight as the first deploy.
 
@@ -2057,18 +2056,18 @@ We treat handover as a milestone with the same weight as the first deploy.
 - Where production runs and how to ship a change
 - Environment secrets (shared securely, then your team owns rotation)
 - Domains, DNS, and email notes
-- Third-party consoles: payments, WhatsApp, analytics
-- A one-page “if X breaks, check Y” list for the first month
+- Third party consoles: payments, WhatsApp, analytics
+- A one page “if X breaks, check Y” list for the first month
 
-If that pack is missing, the project is incomplete — even if users are clicking around happily.
+If that pack is missing, the project is incomplete, even if users are clicking around happily.
 
 ## Schedule it early
 
-Do not leave docs for “when we have time.” Time after launch belongs to operations, not archaeology. We block handover tasks in the same plan as features: accounts created up front, access reviewed mid-build, walkthrough before final invoice.
+Do not leave docs for “when we have time.” Time after launch belongs to operations, not archaeology. We block handover tasks in the same plan as features: accounts created up front, access reviewed mid build, walkthrough before final invoice.
 
 ## Train the people who will live with it
 
-A thirty-minute call with the person who updates prices or assigns tickets beats a PDF nobody opens. Show the real screens. Let them click. Record the session if they want it.
+A thirty minute call with the person who updates prices or assigns tickets beats a PDF nobody opens. Show the real screens. Let them click. Record the session if they want it.
 
 ## Retainer is optional; ownership is not
 
@@ -2091,12 +2090,12 @@ Useful over flashy. Nothing hidden. Handover is how those lines become real for 
         'categories': ['business', 'automation', 'news'],
         'excerpt': (
             'If Friday night means exporting three sheets and rebuilding a pivot, '
-            'you do not need more discipline — you need a trusted source of truth.'
+            'you do not need more discipline, you need a trusted source of truth.'
         ),
         'body': """
 Every growing team has a ritual: someone exports sales, cleans stock, pastes into a “master” workbook, and builds the same chart the board saw last month. It feels responsible. It is also a tax on the people who should be deciding, not formatting.
 
-When the ritual fails — wrong week, wrong filter, two versions of truth — trust collapses. Meetings argue about numbers instead of next actions.
+When the ritual fails, wrong week, wrong filter, two versions of truth, trust collapses. Meetings argue about numbers instead of next actions.
 
 ## Why the ritual persists
 
@@ -2119,17 +2118,17 @@ Build a single view that answers that question from the system of record. Make i
 ## Rules for reports people will use
 
 - **One owner** for definitions (what counts as a sale, what counts as paid)
-- **No silent filters** — if the view excludes voids or complimentary, say so on the screen
-- **Mobile-readable** for managers who check between meetings
-- **Export optional** — available, not required for the weekly rhythm
+- **No silent filters**, if the view excludes voids or complimentary, say so on the screen
+- **Mobile readable** for managers who check between meetings
+- **Export optional**, available, not required for the weekly rhythm
 
 ## Automation belongs after trust
 
-Do not auto-email a PDF to twenty people until the number on screen matches what ops already believes. Automating a wrong report just spreads the wrong report faster.
+Do not auto email a PDF to twenty people until the number on screen matches what ops already believes. Automating a wrong report just spreads the wrong report faster.
 
 ## How we approach it
 
-We map the Friday ritual, name the painful question, and wire a first dashboard or digest from data you already capture — or we fix capture first if the data is garbage. Hosting and access stay under your accounts.
+We map the Friday ritual, name the painful question, and wire a first dashboard or digest from data you already capture, or we fix capture first if the data is garbage. Hosting and access stay under your accounts.
 
 If your best people spend their best hours rebuilding the same pivot, that is not hustle. That is a missing product. Fix the source of truth, then give Friday night back.
 """,
