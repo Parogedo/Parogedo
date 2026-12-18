@@ -561,6 +561,58 @@ class ProjectAdmin(admin.ModelAdmin):
             messages.SUCCESS,
         )
 
+class JournalCategoryAdminForm(forms.ModelForm):
+    class Meta:
+        model = JournalCategory
+        fields = '__all__'
+        labels = {
+            'label': 'Category name',
+            'is_published': 'Published on site',
+            'sort_order': 'Display order',
+        }
+        help_texts = {
+            'label': 'Shown on journal filters and article cards.',
+            'slug': 'URL-safe id used by journal filters. Auto-filled from the name.',
+            'sort_order': 'Lower numbers appear first.',
+            'is_published': 'Unpublished categories stay in admin but are hidden on the site.',
+        }
+
+
+@admin.register(JournalCategory)
+class JournalCategoryAdmin(admin.ModelAdmin):
+    form = JournalCategoryAdminForm
+    list_display = ('label', 'slug', 'post_count', 'sort_order', 'is_published')
+    list_filter = ('is_published',)
+    search_fields = ('label', 'slug')
+    list_editable = ('sort_order', 'is_published')
+    prepopulated_fields = {'slug': ('label',)}
+    ordering = ('sort_order', 'label')
+    fieldsets = (
+        (
+            None,
+            {
+                'description': (
+                    'These are the journal filters. Create a category here, then tick it '
+                    'on each article that should appear under that filter.'
+                ),
+                'fields': ('label', 'slug'),
+            },
+        ),
+        (
+            'Publishing',
+            {'fields': ('sort_order', 'is_published')},
+        ),
+    )
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.annotate(_post_count=Count('posts'))
+
+    @admin.display(description='Articles', ordering='_post_count')
+    def post_count(self, obj):
+        return getattr(obj, '_post_count', obj.posts.count())
+
+
 class JournalPostAdminForm(forms.ModelForm):
     class Meta:
         model = JournalPost
@@ -607,6 +659,7 @@ class JournalPostAdmin(admin.ModelAdmin):
     form = JournalPostAdminForm
     list_display = (
         'title',
+        'category_labels',
         'published_at',
         'is_featured',
         'is_published',
@@ -621,6 +674,16 @@ class JournalPostAdmin(admin.ModelAdmin):
     ordering = ('-is_featured', '-published_at', 'title')
     date_hierarchy = 'published_at'
     save_on_top = True
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        return qs.prefetch_related('categories')
+
+    @admin.display(description='Categories')
+    def category_labels(self, obj):
+        labels = [category.label for category in obj.categories.all()]
+        return ', '.join(labels) if labels else '—'
+
     fieldsets = (
         (
             'Article',
