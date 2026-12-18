@@ -24,16 +24,6 @@
  <div class="contact-main__form-wrap">
  <h2 id="contact-form-heading" class="visually-hidden">Contact form</h2>
 
- {% if messages %}
- <ul class="contact-alerts" aria-live="polite">
- {% for message in messages %}
- <li class="contact-alerts__item{% if message.tags %} contact-alerts__item--{{ message.tags }}{% endif %}">
- {{ message }}
- </li>
- {% endfor %}
- </ul>
- {% endif %}
-
  <div class="contact-tabs" role="tablist" aria-label="How to reach us">
  <button
           type="button"
@@ -61,7 +51,7 @@
         {% if active_mode != 'brief' %}hidden{% endif %}
       >
  <p class="contact-panel__hint">Recommended if you already know what you need built.</p>
- <form class="contact-form" method="post" novalidate data-brief-form>
+ <form class="contact-form" method="post" novalidate data-brief-form data-ajax-form>
  {% csrf_token %}
  <input type="hidden" name="intake_mode" value="brief">
 
@@ -147,7 +137,7 @@
  </div>
  </fieldset>
 
- <button class="btn btn--light cta-band__submit" type="submit">Submit project brief</button>
+ <button class="btn btn--light cta-band__submit" type="submit" data-ajax-submit data-default-label="Submit project brief" data-success-label="Message sent">Submit project brief</button>
  </form>
  </div>
 
@@ -157,7 +147,7 @@
         {% if active_mode != 'quick' %}hidden{% endif %}
       >
  <p class="contact-panel__hint">For a short question or intro, we’ll still get back within a day.</p>
- <form class="contact-form contact-form--quick" method="post" novalidate>
+ <form class="contact-form contact-form--quick" method="post" novalidate data-ajax-form>
  {% csrf_token %}
  <input type="hidden" name="intake_mode" value="quick">
 
@@ -189,7 +179,7 @@
  {% if quick_form.problem_scope.errors %}<span class="contact-field-error">{{ quick_form.problem_scope.errors|striptags }}</span>{% endif %}
  </label>
 
- <button class="btn btn--light cta-band__submit" type="submit">Submit</button>
+ <button class="btn btn--light cta-band__submit" type="submit" data-ajax-submit data-default-label="Submit" data-success-label="Message sent">Submit</button>
  </form>
  </div>
  </div>

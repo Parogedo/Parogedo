@@ -8,7 +8,7 @@
  </p>
  </div>
 
- <form class="cta-band__form" method="post" action="{% url 'website:contact' %}">
+ <form class="cta-band__form" method="post" action="{% url 'website:contact' %}" data-cta-form data-ajax-form>
  {% csrf_token %}
  <input type="hidden" name="intake_mode" value="quick">
 
@@ -32,7 +32,7 @@
  <textarea name="quick-problem_scope" rows="5" placeholder="Tell us about your project" required></textarea>
  </label>
 
- <button class="btn btn--light cta-band__submit" type="submit">Submit</button>
+ <button class="btn btn--light cta-band__submit" type="submit" data-cta-submit data-ajax-submit data-default-label="Submit" data-success-label="Message sent">Submit</button>
  </form>
  </div>
 </section>

@@ -378,13 +378,51 @@ def get_work_filters():
 
 
 def get_journal_filters():
-    stored = _page_content('journal_filters', default=[])
-    if isinstance(stored, list) and stored:
-        return list(stored)
+    used_slugs = {
+        slug
+        for slug in JournalPost.objects.filter(
+            is_published=True,
+            categories__is_published=True,
+        )
+        .values_list('categories__slug', flat=True)
+        .distinct()
+        if slug
+    }
 
-    filters = [{'id': 'all', 'label': 'All'}]
-    for category in JournalCategory.objects.filter(is_published=True):
-        filters.append({'id': category.slug, 'label': category.label})
+    stored = _page_content('journal_filters', default=[])
+    labels = {}
+    stored_order = []
+    if isinstance(stored, list):
+        for item in stored:
+            if not isinstance(item, dict):
+                continue
+            filter_id = item.get('id')
+            if not filter_id:
+                continue
+            labels[filter_id] = item.get('label') or filter_id
+            stored_order.append(filter_id)
+
+    filters = [{'id': 'all', 'label': labels.get('all', 'All')}]
+    categories = list(JournalCategory.objects.filter(is_published=True))
+    if stored_order:
+        rank = {filter_id: index for index, filter_id in enumerate(stored_order)}
+        categories.sort(
+            key=lambda category: (
+                rank.get(category.slug, 10_000),
+                category.sort_order,
+                category.label,
+            )
+        )
+
+    for category in categories:
+        if category.slug not in used_slugs:
+            continue
+        filters.append(
+            {
+                'id': category.slug,
+                'label': labels.get(category.slug, category.label),
+            }
+        )
     return filters
 
 

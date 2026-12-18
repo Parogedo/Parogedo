@@ -102,7 +102,7 @@
       revealPage();
     } else {
       const started = performance.now();
-      const minHoldMs = 340;
+      const minHoldMs = 0;
       const finish = () => {
         const wait = Math.max(0, minHoldMs - (performance.now() - started));
         window.setTimeout(revealPage, wait);
@@ -754,19 +754,45 @@
       workBoard.setAttribute("data-active-category", activeCategory);
     };
 
+    const workSkeletonTpl = workBoard.querySelector("[data-work-skeleton]");
+
+    const showWorkSkeleton = ({ append = false } = {}) => {
+      if (!workGrid || !workSkeletonTpl) return;
+      workGrid.classList.add("is-loading");
+      workGrid.classList.remove("is-empty");
+      workGrid.setAttribute("aria-busy", "true");
+      const fragment = document.createDocumentFragment();
+      const count = append ? 2 : 4;
+      for (let i = 0; i < count; i += 1) {
+        fragment.appendChild(workSkeletonTpl.content.cloneNode(true));
+      }
+      if (append) workGrid.appendChild(fragment);
+      else workGrid.replaceChildren(fragment);
+      if (workEmpty) workEmpty.hidden = true;
+      if (!append && moreWrap) moreWrap.hidden = true;
+    };
+
+    const clearWorkSkeleton = () => {
+      workGrid?.querySelectorAll(".page-skeleton__work-card").forEach((card) => card.remove());
+      workGrid?.classList.remove("is-loading");
+      workGrid?.removeAttribute("aria-busy");
+    };
+
     const loadWork = async ({ page = 1, append = false } = {}) => {
       if (!endpoint || loading) return;
       loading = true;
       moreBtn?.setAttribute("aria-busy", "true");
-      if (!append) syncEmpty(workBoard.getAttribute("data-total-count") || 0, { loading: true });
+      const previousHtml = !append ? workGrid?.innerHTML || "" : "";
+      showWorkSkeleton({ append });
       setStatus(statusRoot, {
         wrap: "[data-work-status]",
         copy: "[data-work-status-copy]",
-      }, append ? "Loading more projects…" : "Loading projects…");
+      }, "");
 
       try {
         const url = `${endpoint}?category=${encodeURIComponent(activeCategory)}&page=${page}`;
         const payload = await fetchJson(url);
+        clearWorkSkeleton();
         if (!append) workGrid.innerHTML = payload.items_html || "";
         else workGrid.insertAdjacentHTML("beforeend", payload.items_html || "");
         syncEmpty(payload.total);
@@ -775,20 +801,19 @@
           nextPage = payload.next_page || page + 1;
           moreBtn.setAttribute("data-next-page", String(nextPage));
         }
-        setStatus(statusRoot, {
-          wrap: "[data-work-status]",
-          copy: "[data-work-status-copy]",
-        }, "");
         revealNewCards();
       } catch (err) {
+        clearWorkSkeleton();
         setStatus(
           statusRoot,
           { wrap: "[data-work-status]", copy: "[data-work-status-copy]" },
           err.message || friendlyFetchError,
           { error: true }
         );
-        if (!append) {
-          syncEmpty(workGrid?.querySelectorAll("[data-work-card]").length || 0);
+        if (!append && workGrid) {
+          workGrid.innerHTML = previousHtml;
+          syncEmpty(workGrid.querySelectorAll("[data-work-card]").length);
+          revealNewCards();
         }
       } finally {
         loading = false;
@@ -900,21 +925,45 @@
       journalRoot.setAttribute("data-active-category", filterId);
     };
 
+    const skeletonTpl = journalRoot.querySelector("[data-journal-skeleton]");
+
+    const showJournalSkeleton = ({ append = false } = {}) => {
+      if (!journalGrid || !skeletonTpl) return;
+      journalGrid.classList.add("is-loading");
+      journalGrid.classList.remove("is-empty");
+      journalGrid.setAttribute("aria-busy", "true");
+      const fragment = document.createDocumentFragment();
+      const count = append ? 3 : 6;
+      for (let i = 0; i < count; i += 1) {
+        fragment.appendChild(skeletonTpl.content.cloneNode(true));
+      }
+      if (append) journalGrid.appendChild(fragment);
+      else journalGrid.replaceChildren(fragment);
+      if (empty) empty.setAttribute("hidden", "");
+      if (!append && moreWrap) moreWrap.hidden = true;
+    };
+
+    const clearJournalSkeleton = () => {
+      journalGrid?.querySelectorAll(".page-skeleton__journal-card").forEach((card) => card.remove());
+      journalGrid?.classList.remove("is-loading");
+      journalGrid?.removeAttribute("aria-busy");
+    };
+
     const loadJournal = async ({ page = 1, append = false } = {}) => {
       if (!endpoint || loading) return;
       loading = true;
       moreBtn?.setAttribute("aria-busy", "true");
-      if (!append) {
-        syncEmpty(journalRoot.getAttribute("data-total-count") || 0, { loading: true });
-      }
+      const previousHtml = !append ? journalGrid?.innerHTML || "" : "";
+      showJournalSkeleton({ append });
       setStatus(
         journalRoot,
         { wrap: "[data-journal-status]", copy: "[data-journal-status-copy]" },
-        append ? "Loading more articles…" : "Loading articles…"
+        ""
       );
       try {
         const url = `${endpoint}?category=${encodeURIComponent(filterId)}&page=${page}`;
         const payload = await fetchJson(url);
+        clearJournalSkeleton();
         if (!append) journalGrid.innerHTML = payload.items_html || "";
         else journalGrid.insertAdjacentHTML("beforeend", payload.items_html || "");
         syncEmpty(payload.total);
@@ -930,6 +979,7 @@
         );
         updateCardRhythm();
       } catch (err) {
+        clearJournalSkeleton();
         setStatus(
           journalRoot,
           { wrap: "[data-journal-status]", copy: "[data-journal-status-copy]" },
@@ -937,7 +987,8 @@
           { error: true }
         );
         if (!append) {
-          syncEmpty(journalGrid?.querySelectorAll("[data-journal-card]").length || 0);
+          if (journalGrid) journalGrid.innerHTML = "";
+          syncEmpty(0);
         }
       } finally {
         loading = false;
@@ -1361,3 +1412,124 @@
     if (event.key === "Escape") closeAllCustomSelects();
   });
 })();
+
+  const toastHost = document.querySelector("[data-toast-host]");
+  const TOAST_MS = 8000;
+  const dismissToast = (toast) => {
+    toast?.remove();
+  };
+  const armToast = (toast) => {
+    if (!toast) return;
+    let hideTimer = 0;
+    const scheduleHide = (delay) => {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => dismissToast(toast), delay);
+    };
+    toast.querySelector("[data-toast-close]")?.addEventListener("click", () => {
+      window.clearTimeout(hideTimer);
+      dismissToast(toast);
+    });
+    toast.addEventListener("mouseenter", () => window.clearTimeout(hideTimer));
+    toast.addEventListener("mouseleave", () => scheduleHide(2400));
+    toast.addEventListener("focusin", () => window.clearTimeout(hideTimer));
+    toast.addEventListener("focusout", () => scheduleHide(2400));
+    scheduleHide(TOAST_MS);
+  };
+  const showToast = (message, { error = false } = {}) => {
+    if (!toastHost || !message) return;
+    toastHost.querySelectorAll(".site-toast").forEach((toast) => dismissToast(toast));
+    const toast = document.createElement("div");
+    toast.className = `site-toast ${error ? "site-toast--error" : "site-toast--success"}`;
+    toast.setAttribute("role", "status");
+    toast.innerHTML = `<p class="site-toast__copy"></p><button type="button" class="site-toast__close" data-toast-close aria-label="Dismiss message">×</button>`;
+    toast.querySelector(".site-toast__copy").textContent = message;
+    toastHost.appendChild(toast);
+    armToast(toast);
+  };
+  toastHost?.querySelectorAll(".site-toast").forEach(armToast);
+
+  const clearAjaxErrors = (form) => {
+    form.querySelectorAll("[data-ajax-error]").forEach((node) => node.remove());
+  };
+
+  const showAjaxErrors = (form, errors) => {
+    clearAjaxErrors(form);
+    if (!errors) return;
+    Object.entries(errors).forEach(([name, message]) => {
+      if (!message || name === "__all__") return;
+      const field = form.querySelector(`[name="${CSS.escape(name)}"]`);
+      if (!field) return;
+      const note = document.createElement("span");
+      note.className = "contact-field-error";
+      note.dataset.ajaxError = "true";
+      note.textContent = message;
+      (field.closest("label, fieldset") || field.parentElement)?.appendChild(note);
+    });
+  };
+
+  document.querySelectorAll("[data-ajax-form], [data-cta-form]").forEach((form) => {
+    const submit = form.querySelector("[data-ajax-submit], [data-cta-submit]");
+    const defaultLabel = submit?.getAttribute("data-default-label") || submit?.textContent || "Submit";
+    const successLabel = submit?.getAttribute("data-success-label") || "Message sent";
+    let sending = false;
+    let sentTimer = 0;
+
+    const setSubmitState = (state) => {
+      if (!submit) return;
+      submit.classList.toggle("is-sent", state === "sent");
+      submit.disabled = state === "sending" || state === "sent";
+      if (state === "sending") submit.textContent = "Sending…";
+      else if (state === "sent") submit.textContent = successLabel;
+      else submit.textContent = defaultLabel;
+    };
+
+    const resetSentState = () => {
+      window.clearTimeout(sentTimer);
+      if (submit?.classList.contains("is-sent")) setSubmitState("idle");
+    };
+    form.addEventListener("input", resetSentState);
+    form.addEventListener("change", resetSentState);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      if (!form.reportValidity()) return;
+      sending = true;
+      clearAjaxErrors(form);
+      setSubmitState("sending");
+      try {
+        const response = await fetch(form.getAttribute("action") || window.location.href, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+          },
+        });
+        let payload = null;
+        try {
+          payload = await response.json();
+        } catch (_err) {
+          payload = null;
+        }
+        if (!response.ok || !payload?.ok) {
+          showAjaxErrors(form, payload?.errors);
+          throw new Error(payload?.error || "We could not send your message just now. Please try again.");
+        }
+        form.reset();
+        setSubmitState("sent");
+        showToast(payload.message || "Message received. We review all briefs within 24 business hours.");
+        window.clearTimeout(sentTimer);
+        sentTimer = window.setTimeout(() => {
+          if (submit?.classList.contains("is-sent")) setSubmitState("idle");
+        }, 1000);
+      } catch (err) {
+        setSubmitState("idle");
+        showToast(err.message || "We could not send your message just now. Please try again.", {
+          error: true,
+        });
+      } finally {
+        sending = false;
+      }
+    });
+  });

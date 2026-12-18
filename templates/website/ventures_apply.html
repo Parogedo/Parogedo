@@ -26,17 +26,7 @@
  <div class="contact-main__form-wrap apply-form-wrap">
  <h2 id="apply-form-heading" class="visually-hidden">Venture application form</h2>
 
- {% if messages %}
- <ul class="contact-alerts" aria-live="polite">
- {% for message in messages %}
- <li class="contact-alerts__item{% if message.tags %} contact-alerts__item--{{ message.tags }}{% endif %}">
- {{ message }}
- </li>
- {% endfor %}
- </ul>
- {% endif %}
-
- <form class="contact-form apply-form" method="post" enctype="multipart/form-data" novalidate>
+ <form class="contact-form apply-form" method="post" enctype="multipart/form-data" novalidate data-ajax-form>
  {% csrf_token %}
 
  {% if form.non_field_errors %}
@@ -192,7 +182,7 @@
  <a href="{% url 'website:privacy' %}">Privacy Policy</a>.
  We treat applications as confidential for evaluation.
  </p>
- <button class="btn btn--light cta-band__submit" type="submit">Submit application</button>
+ <button class="btn btn--light cta-band__submit" type="submit" data-ajax-submit data-default-label="Submit application" data-success-label="Application sent">Submit application</button>
  </div>
  </form>
  </div>

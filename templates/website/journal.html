@@ -13,6 +13,10 @@
 <style>
  html.has-skeleton [data-page-skeleton]{display:block}
  html.has-skeleton [data-page-content]{position:absolute;width:100%;opacity:0;pointer-events:none}
+ .sk{display:block;border-radius:.25rem;background:rgba(212,219,232,.12)}
+ .sk--media{width:100%}
+ .sk--media-square{aspect-ratio:1/1}
+ .page-skeleton__work-card,.page-skeleton__journal-card{display:grid;gap:.75rem}
 </style>
 <script>document.documentElement.classList.add("has-skeleton");</script>
 {% endblock %}
@@ -62,6 +66,13 @@
  <ul class="journal-grid" data-journal-grid>
  {% include "website/partials/journal_cards.html" with posts=posts start_index=0 %}
  </ul>
+ <template data-journal-skeleton>
+ <li class="page-skeleton__journal-card" aria-hidden="true">
+ <span class="sk sk--media sk--media-square"></span>
+ <span class="sk sk--chip"></span>
+ <span class="sk sk--card-title"></span>
+ </li>
+ </template>
 
  <div class="empty-state" data-journal-empty {% if total_count %}hidden{% endif %}>
  <p class="empty-state__title">No posts in this category yet</p>

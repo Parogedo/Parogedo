@@ -14,6 +14,10 @@
  /* Critical: show skeleton before first paint if main CSS is cached mid-parse */
  html.has-skeleton [data-page-skeleton]{display:block}
  html.has-skeleton [data-page-content]{position:absolute;width:100%;opacity:0;pointer-events:none}
+ .sk{display:block;border-radius:.25rem;background:rgba(212,219,232,.12)}
+ .sk--media{width:100%}
+ .sk--media-wide{aspect-ratio:3/2}
+ .page-skeleton__work-card,.page-skeleton__journal-card{display:grid;gap:.75rem}
 </style>
 <script>document.documentElement.classList.add("has-skeleton");</script>
 {% endblock %}

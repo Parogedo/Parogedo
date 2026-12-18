@@ -382,28 +382,60 @@ def ventures(request):
     )
 
 
+def _wants_json(request):
+    requested = (request.headers.get('X-Requested-With') or '').lower()
+    accept = request.headers.get('Accept') or ''
+    return requested == 'xmlhttprequest' or 'application/json' in accept
+
+
+def _form_error_message(form):
+    if form.non_field_errors():
+        return form.non_field_errors()[0]
+    for field in form:
+        if field.errors:
+            return field.errors[0]
+    return 'Please check the form and try again.'
+
+
+def _form_error_payload(form):
+    errors = {}
+    if form.non_field_errors():
+        errors['__all__'] = form.non_field_errors()[0]
+    for field in form:
+        if field.errors:
+            errors[field.html_name] = field.errors[0]
+    return {
+        'ok': False,
+        'error': _form_error_message(form),
+        'errors': errors,
+    }
+
+
 def venture_apply(request):
     venture = catalog.get_venture()
     form = VentureApplicationForm()
+    wants_json = _wants_json(request)
     if request.method == 'POST':
         form = VentureApplicationForm(request.POST, request.FILES)
         if form.is_valid():
             try:
                 form.save()
             except Exception:
-                messages.error(
-                    request,
-                    'We could not submit your application just now. Please try again in a moment.',
-                )
+                error = 'We could not submit your application just now. Please try again in a moment.'
+                if wants_json:
+                    return JsonResponse({'ok': False, 'error': error}, status=500)
+                messages.error(request, error)
             else:
-                messages.success(
-                    request,
-                    (
-                        'Application received. We review selectively and reply within '
-                        f'{venture.get("reply_sla", "5–7 business days")}.'
-                    ),
+                success = (
+                    'Application received. We review selectively and reply within '
+                    f'{venture.get("reply_sla", "5–7 business days")}.'
                 )
+                if wants_json:
+                    return JsonResponse({'ok': True, 'message': success})
+                messages.success(request, success)
                 return redirect('website:venture_apply')
+        elif wants_json:
+            return JsonResponse(_form_error_payload(form), status=400)
     return render(
         request,
         'website/ventures_apply.html',
@@ -421,6 +453,7 @@ def contact(request):
 
     quick_form = QuickMessageForm(prefix='quick')
     brief_form = ProjectBriefForm(prefix='brief')
+    wants_json = _wants_json(request)
 
     if request.method == 'POST':
         if active_mode == 'quick':
@@ -429,33 +462,39 @@ def contact(request):
                 try:
                     quick_form.save()
                 except Exception:
-                    messages.error(
-                        request,
-                        'We could not send your message just now. Please try again in a moment.',
-                    )
+                    error = 'We could not send your message just now. Please try again in a moment.'
+                    if wants_json:
+                        return JsonResponse({'ok': False, 'error': error}, status=500)
+                    messages.error(request, error)
                 else:
-                    messages.success(
-                        request,
-                        'Message received. We review all briefs within 24 business hours.',
-                    )
+                    success = 'Message received. We review all briefs within 24 business hours.'
+                    if wants_json:
+                        return JsonResponse({'ok': True, 'message': success})
+                    messages.success(request, success)
                     return redirect('website:contact')
+            elif wants_json:
+                return JsonResponse(_form_error_payload(quick_form), status=400)
         else:
             brief_form = ProjectBriefForm(request.POST, prefix='brief')
             if brief_form.is_valid():
                 try:
                     brief_form.save()
                 except Exception:
-                    messages.error(
-                        request,
-                        'We could not send your brief just now. Please try again in a moment.',
-                    )
+                    error = 'We could not send your brief just now. Please try again in a moment.'
+                    if wants_json:
+                        return JsonResponse({'ok': False, 'error': error}, status=500)
+                    messages.error(request, error)
                 else:
-                    messages.success(
-                        request,
+                    success = (
                         'Project brief received. We will respond within 24 business hours '
-                        'with an initial technical assessment.',
+                        'with an initial technical assessment.'
                     )
+                    if wants_json:
+                        return JsonResponse({'ok': True, 'message': success})
+                    messages.success(request, success)
                     return redirect('website:contact')
+            elif wants_json:
+                return JsonResponse(_form_error_payload(brief_form), status=400)
             active_mode = 'brief'
 
     return render(
