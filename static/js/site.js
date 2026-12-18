@@ -5,6 +5,37 @@
   const menuToggle = document.querySelector("[data-menu-toggle]");
   let menuScrollLock = null;
 
+  // Keep the homepage hero video + copy inside short large-screen viewports.
+  const hero = document.querySelector(".hero");
+  const heroCopy = document.querySelector(".hero__top");
+  const heroInner = document.querySelector(".hero__inner");
+  if (hero && heroCopy && heroInner) {
+    const desktopHero = window.matchMedia("(min-width: 1100px)");
+    const fitHeroMedia = () => {
+      if (!desktopHero.matches) {
+        hero.style.removeProperty("--hero-media-max-h");
+        return;
+      }
+      const styles = getComputedStyle(hero);
+      const padTop = parseFloat(styles.paddingTop) || 0;
+      const gap = parseFloat(getComputedStyle(heroInner).rowGap || getComputedStyle(heroInner).gap) || 0;
+      const copyH = heroCopy.getBoundingClientRect().height;
+      const minH = 64;
+      const available = window.innerHeight - padTop - gap - copyH;
+      hero.style.setProperty("--hero-media-max-h", `${Math.max(minH, available)}px`);
+    };
+    fitHeroMedia();
+    window.addEventListener("resize", fitHeroMedia);
+    if (typeof desktopHero.addEventListener === "function") {
+      desktopHero.addEventListener("change", fitHeroMedia);
+    } else if (typeof desktopHero.addListener === "function") {
+      desktopHero.addListener(fitHeroMedia);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitHeroMedia).catch(() => {});
+    }
+  }
+
   // Defer the homepage hero reel until near viewport; skip on slow links / reduced motion
   const heroVideo = document.querySelector("[data-hero-video]");
   if (heroVideo) {
