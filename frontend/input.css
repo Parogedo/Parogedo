@@ -7,6 +7,8 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #0f172a;
   }
 
   body {
@@ -34,6 +36,31 @@
 
   ::selection {
     @apply bg-accent text-content;
+  }
+
+  /* Chromium / Safari / Edge */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #334155;
+    border-radius: 999px;
+    border: 2px solid #0f172a;
+    background-clip: padding-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #64748b;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: #0f172a;
   }
 }
 
@@ -2183,6 +2210,8 @@
 
   .studio-card h3 {
     margin: 0.75rem 0 0;
+    width: max-content;
+    max-width: 100%;
     font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.95rem, 3.6vw, 3.2rem);
     font-weight: 500;
@@ -2190,6 +2219,16 @@
     line-height: 1.08;
     text-transform: uppercase;
     color: #fff;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.16em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.3s var(--nav-ease);
+  }
+
+  .studio-card:hover h3,
+  .studio-card:focus-within h3 {
+    text-decoration-color: currentColor;
   }
 
   .studio-card p {
@@ -3299,6 +3338,8 @@
 
   .work-card__meta h3 {
     margin: 0.75rem 0 0;
+    width: max-content;
+    max-width: 100%;
     font-family: "Satoshi", theme('fontFamily.sans');
     font-size: clamp(1.95rem, 3.6vw, 3.2rem);
     font-weight: 500;
@@ -3306,6 +3347,16 @@
     line-height: 1.08;
     text-transform: uppercase;
     color: #fff;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.16em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.3s var(--nav-ease);
+  }
+
+  .work-card:hover .work-card__meta h3,
+  .work-card:focus-within .work-card__meta h3 {
+    text-decoration-color: currentColor;
   }
 
   .work-card__external {
@@ -7373,6 +7424,7 @@
   z-index: 45;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.625rem;
   opacity: 0;
   visibility: hidden;
@@ -7403,6 +7455,26 @@
     right: 1.5rem;
     bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px) + var(--float-clearance));
     gap: 0.75rem;
+  }
+}
+
+/* Match site shell max-width on large screens; keep mobile edge inset. */
+@media (min-width: 901px) {
+  .float-contact {
+    left: 50%;
+    right: auto;
+    width: var(--nav-shell);
+    max-width: 100%;
+    box-sizing: border-box;
+    transform: translate3d(-50%, 0.75rem, 0);
+  }
+
+  .float-contact.is-visible {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .float-contact.is-footer-hidden {
+    transform: translate3d(-50%, 0.75rem, 0);
   }
 }
 
