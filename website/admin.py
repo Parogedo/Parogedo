@@ -250,10 +250,11 @@ class ProjectAdminForm(forms.ModelForm):
             'hero_video': _optional('Optional cover video (mp4/webm).'),
             'hero_video_path': _optional('Fallback static video path under static/.'),
             'client': _optional(
-                'Link to a Clients & partners record. Used when no override partner name is set.'
+                'The paying client for this project. This name is not shown as a partnership.'
             ),
             'partnership_name': _optional(
-                'Name shown as “In partnership with …”. Leave blank for demos.'
+                'Collaborating company on this project. Shown as “In partnership with …”. '
+                'Leave blank when Parogedo delivered the work alone. Do not enter the client name.'
             ),
             'partnership_url': _optional(
                 'Makes the partner name clickable. Example: https://partner.co.ke'
@@ -309,12 +310,12 @@ class ProjectAdminForm(forms.ModelForm):
         if kind == Project.Kind.DEMO and partner_name:
             self.add_error(
                 'partnership_name',
-                'Demo products should not list a client partnership. Clear this or switch type to Client.',
+                'Demo products should not list a partner company. Clear this or switch type to Client.',
             )
-        if partner_url and not partner_name and not cleaned.get('client'):
+        if partner_url and not partner_name:
             self.add_error(
                 'partnership_url',
-                'Add a partner name (or select a client) before setting a partner link.',
+                'Add a partner name before setting a partner link.',
             )
         if kind == Project.Kind.DEMO and live_url and not demo_url:
             cleaned['demo_url'] = live_url
@@ -415,14 +416,24 @@ class ProjectAdmin(admin.ModelAdmin):
             },
         ),
         (
-            'Partnership',
+            'Client',
             {
                 'description': (
-                    'Optional. Show a partner name on the project page. '
-                    'Add a URL only if the name should be clickable. No logo required.'
+                    'Optional. The client this project was delivered for. '
+                    'Client names are not shown as “In partnership with”.'
+                ),
+                'fields': ('client',),
+            },
+        ),
+        (
+            'Partner company',
+            {
+                'description': (
+                    'Optional. Use only when another company worked with Parogedo on this project. '
+                    'This is separate from the client and from a venture. '
+                    'Add a URL only if the partner name should be clickable.'
                 ),
                 'fields': (
-                    'client',
                     'partnership_name',
                     'partnership_url',
                 ),

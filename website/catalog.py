@@ -35,6 +35,15 @@ _JOURNAL_CARD_COLORS = (
 )
 
 
+def _same_party(left: str, right: str) -> bool:
+    def _norm(value: str) -> str:
+        return ''.join(ch for ch in (value or '').casefold() if ch.isalnum())
+
+    left_key = _norm(left)
+    right_key = _norm(right)
+    return bool(left_key) and left_key == right_key
+
+
 def _static_file_exists(path: str | None) -> bool:
     if not path:
         return False
@@ -262,18 +271,15 @@ def _serialize_project(project: Project) -> dict:
         data.pop('partnership', None)
     else:
         partner_name = (project.partnership_name or '').strip()
-        if not partner_name and project.client_id:
-            partner_name = project.client.name
+        client_name = project.client.name if project.client_id else ''
+        if partner_name and _same_party(partner_name, client_name):
+            partner_name = ''
         if partner_name:
             partner_url = (project.partnership_url or '').strip() or None
             data['partnership'] = {
                 'name': partner_name,
                 'url': partner_url,
-                'logo': _resolve_media(
-                    None,
-                    project.partnership_logo_path
-                    or (project.client.logo_path if project.client_id else ''),
-                ),
+                'logo': _resolve_media(None, project.partnership_logo_path),
             }
 
     return data

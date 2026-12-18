@@ -42,15 +42,5 @@
  <p>{{ project.outcome|default:project.problem }}</p>
  </div>
  </a>
- {% if project.external_url %}
- <a
-        class="work-card__external"
-        href="{{ project.external_url }}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
- {{ project.external_label }}
- </a>
- {% endif %}
  </li>
 {% endfor %}

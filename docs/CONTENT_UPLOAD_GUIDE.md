@@ -96,7 +96,7 @@ Optional `hero_video`: short silent loop, same framing idea, mp4/webm, keep file
 | **card_color** | Hex fallback | see table above |
 | **Demo URL / Live URL** | Demos → Demo URL. Clients → Live URL. Leave blank if not public. | — |
 | **External label** | Optional button text. Else defaults to Explore demo / View live site. | 2 to 4 words |
-| **Partnership** | Client projects only. Name + optional URL. | — |
+| **Partnership** | Another company that worked with Parogedo on the project. Not the client, and not a venture. Name + optional URL. Leave blank if there was no partner company. | — |
 | **is_venture / is_featured / published** | Tick only when true. Featured appears on home. | — |
 | **Industry** | Plain sector label | e.g. Restaurants |
 | **Location** | City or region if relevant; optional | e.g. Nairobi |
