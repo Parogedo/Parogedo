@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static site_extras %}
 
 {% block title %}Services | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}Websites, app development, business software, and AI automation. Clear packages for how your business actually runs.{% endblock %}
@@ -57,10 +57,10 @@
                     href="{% url 'website:work_detail' service.feature_project.slug %}"
                     aria-label="View {{ service.feature_project.title }}"
                   >
- {% if service.feature_project.hero_image %}
- <img
+                    {% if service.feature_project.hero_image %}
+                      <img
                         class="services-hub__project-media"
-                        src="{% static service.feature_project.hero_image %}"
+                        src="{% asset_url service.feature_project.hero_image %}"
                         alt=""
                         width="640"
                         height="360"
